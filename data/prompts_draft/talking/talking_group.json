@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "category": "Group",
+    "scene": "two speakers overlap / interruption",
+    "language": "普通话",
+    "script": "unscripted",
+    "prompt": "两位说话人讨论同一话题，出现重叠说话与打断，语气自然，节奏较快。"
+  },
+  {
+    "id": 2,
+    "category": "Group",
+    "scene": "群体讨论",
+    "language": "普通话",
+    "script": "scripted",
+    "prompt": "多人围绕一个明确议题进行群体讨论，每人轮流发言，观点清晰。"
+  },
+  {
+    "id": 3,
+    "category": "Group",
+    "scene": "上课",
+    "language": "英语",
+    "script": "scripted",
+    "prompt": "A classroom interaction in English with one teacher and multiple students, short exchanges and guided responses."
+  },
+  {
+    "id": 4,
+    "category": "Group",
+    "scene": "报告",
+    "language": "英语",
+    "script": "scripted",
+    "prompt": "An English group report where one presenter speaks and teammates add brief supporting points."
+  },
+  {
+    "id": 5,
+    "category": "Group",
+    "scene": "演讲",
+    "language": "普通话",
+    "script": "scripted",
+    "prompt": "一个人进行正式演讲，台下有少量听众反应音，内容完整连贯。"
+  }
+]

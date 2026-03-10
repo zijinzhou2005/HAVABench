@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "category": "Emotion",
+    "emotion": "neutral",
+    "gender": "male",
+    "language": "普通话",
+    "script": "scripted",
+    "prompt": "男声使用普通话中性语气陈述事实，语调平稳、情绪克制。"
+  },
+  {
+    "id": 2,
+    "category": "Emotion",
+    "emotion": "happy",
+    "gender": "female",
+    "language": "普通话",
+    "script": "unscripted",
+    "prompt": "女声使用普通话表达开心情绪，语气轻快，自然分享好消息。"
+  },
+  {
+    "id": 3,
+    "category": "Emotion",
+    "emotion": "sad",
+    "gender": "male",
+    "language": "英语",
+    "script": "scripted",
+    "prompt": "A male English monologue with a sad tone, slower pace, and emotionally restrained delivery."
+  },
+  {
+    "id": 4,
+    "category": "Emotion",
+    "emotion": "angry",
+    "gender": "female",
+    "language": "英语",
+    "script": "unscripted",
+    "prompt": "A female speaker in English expresses anger in an unscripted complaint, sharp tone and strong emphasis."
+  },
+  {
+    "id": 5,
+    "category": "Emotion",
+    "emotion": "surprised",
+    "gender": "male",
+    "language": "普通话",
+    "script": "unscripted",
+    "prompt": "男声普通话表达惊讶反应，出现短暂停顿和上扬语调。"
+  },
+  {
+    "id": 6,
+    "category": "Emotion",
+    "emotion": "excited",
+    "gender": "female",
+    "language": "英语",
+    "script": "scripted",
+    "prompt": "A female English scripted speech with an excited tone, energetic pace, and clear emphasis on key words."
+  }
+]
