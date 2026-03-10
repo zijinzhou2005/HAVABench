@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "category": "特殊音频",
+    "audio_type": "far-field",
+    "language": "普通话",
+    "script": "scripted",
+    "prompt": "远场拾音场景，普通话说话人与麦克风距离较远，混有房间环境声。"
+  },
+  {
+    "id": 2,
+    "category": "特殊音频",
+    "audio_type": "noisy environment",
+    "language": "英语",
+    "script": "unscripted",
+    "prompt": "An unscripted English clip recorded in a noisy environment with clear background interference."
+  },
+  {
+    "id": 3,
+    "category": "特殊音频",
+    "audio_type": "echo",
+    "language": "普通话",
+    "script": "unscripted",
+    "prompt": "带明显混响回声的普通话口播，语音尾音可听到反射。"
+  },
+  {
+    "id": 4,
+    "category": "特殊音频",
+    "audio_type": "echo",
+    "language": "英语",
+    "script": "scripted",
+    "prompt": "A scripted English utterance with noticeable room echo and reverberation."
+  }
+]

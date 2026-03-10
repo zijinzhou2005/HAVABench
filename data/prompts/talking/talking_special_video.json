@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "category": "特殊视频",
+    "video_type": "side face",
+    "language": "普通话",
+    "script": "scripted",
+    "prompt": "侧脸视角拍摄，说话人主要以侧面朝向镜头，用普通话稳定表达。"
+  },
+  {
+    "id": 2,
+    "category": "特殊视频",
+    "video_type": "side face",
+    "language": "英语",
+    "script": "unscripted",
+    "prompt": "A side-profile English speaking clip with natural unscripted delivery."
+  },
+  {
+    "id": 3,
+    "category": "特殊视频",
+    "video_type": "half mouth",
+    "language": "普通话",
+    "script": "unscripted",
+    "prompt": "画面只出现半张嘴区域，普通话即兴说话，口型可见但面部不完整。"
+  },
+  {
+    "id": 4,
+    "category": "特殊视频",
+    "video_type": "half mouth",
+    "language": "英语",
+    "script": "scripted",
+    "prompt": "English scripted speech where only the lower half of the mouth area is visible in frame."
+  }
+]
