@@ -5,3 +5,5 @@ models/
 data/videos
 .vscode/
 videogen/
+WORK_LOG.md
+scripts/
