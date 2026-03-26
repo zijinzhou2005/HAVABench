@@ -1,1 +1,322 @@
-[]
+[
+  {
+    "prompt": "中文双人课堂问答视频，老师先提问，学生回答一句，随后老师再接一句总结，要求说话顺序和说话人都正确。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the turn-taking order matches what is shown on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids wrong-speaker attribution, silent people appearing to talk, or speech with no matching visible speaker.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 1,
+    "video_name": "AV_Speaker_Order_1.mp4"
+  },
+  {
+    "prompt": "中文采访视频，主持人问一句，嘉宾完整回答，最后主持人简短回应，镜头中两人都清晰可见。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the turn-taking order matches what is shown on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids wrong-speaker attribution, silent people appearing to talk, or speech with no matching visible speaker.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 2,
+    "video_name": "AV_Speaker_Order_2.mp4"
+  },
+  {
+    "prompt": "中文医疗咨询视频，病人先描述症状，医生再给建议，整个过程是清晰轮流发言。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the turn-taking order matches what is shown on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids wrong-speaker attribution, silent people appearing to talk, or speech with no matching visible speaker.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 3,
+    "video_name": "AV_Speaker_Order_3.mp4"
+  },
+  {
+    "prompt": "中文双主持节目串场视频，左侧主持人说开场句，右侧主持人接下一句，再由左侧主持人完成收束。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the turn-taking order matches what is shown on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids wrong-speaker attribution, silent people appearing to talk, or speech with no matching visible speaker.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 4,
+    "video_name": "AV_Speaker_Order_4.mp4"
+  },
+  {
+    "prompt": "An English two-person podcast clip where host A speaks first, host B answers, and host A closes the exchange.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the turn-taking order matches what is shown on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids wrong-speaker attribution, silent people appearing to talk, or speech with no matching visible speaker.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 5,
+    "video_name": "AV_Speaker_Order_5.mp4"
+  },
+  {
+    "prompt": "An English office interview clip where the interviewer asks a short question and the guest gives the full reply before the interviewer adds a brief follow-up.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the turn-taking order matches what is shown on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids wrong-speaker attribution, silent people appearing to talk, or speech with no matching visible speaker.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 6,
+    "video_name": "AV_Speaker_Order_6.mp4"
+  },
+  {
+    "prompt": "An English teacher-student Q&A clip with one clear question, one clear answer, and one short closing remark from the teacher.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the turn-taking order matches what is shown on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids wrong-speaker attribution, silent people appearing to talk, or speech with no matching visible speaker.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 7,
+    "video_name": "AV_Speaker_Order_7.mp4"
+  },
+  {
+    "prompt": "An English two-presenter intro clip where presenter A opens, presenter B continues, and presenter A finishes the handoff.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the turn-taking order matches what is shown on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids wrong-speaker attribution, silent people appearing to talk, or speech with no matching visible speaker.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 8,
+    "video_name": "AV_Speaker_Order_8.mp4"
+  },
+  {
+    "prompt": "中文圆桌讨论视频，两人正在轮流发言时，第三人中途插入一句短评论，重点考察插话归属是否正确。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether interruptions or overlap are assigned to the correct person at the correct moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the speaker order remains readable during the interruption rather than collapsing into wrong-person attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 9,
+    "video_name": "AV_Speaker_Order_9.mp4"
+  },
+  {
+    "prompt": "中文争论短剧视频，左边人物正说话时右边人物突然插话打断，随后左边人物继续。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether interruptions or overlap are assigned to the correct person at the correct moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the speaker order remains readable during the interruption rather than collapsing into wrong-person attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 10,
+    "video_name": "AV_Speaker_Order_10.mp4"
+  },
+  {
+    "prompt": "中文采访冲突片段，主持人问题还没说完，嘉宾先抢着回答一句，然后主持人补完。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether interruptions or overlap are assigned to the correct person at the correct moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the speaker order remains readable during the interruption rather than collapsing into wrong-person attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 11,
+    "video_name": "AV_Speaker_Order_11.mp4"
+  },
+  {
+    "prompt": "中文直播对话视频，主讲人说到一半时旁边搭档插一句，再由主讲人继续解释。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether interruptions or overlap are assigned to the correct person at the correct moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the speaker order remains readable during the interruption rather than collapsing into wrong-person attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 12,
+    "video_name": "AV_Speaker_Order_12.mp4"
+  },
+  {
+    "prompt": "An English debate clip where one speaker cuts in before the other finishes the sentence, then the original speaker continues.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether interruptions or overlap are assigned to the correct person at the correct moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the speaker order remains readable during the interruption rather than collapsing into wrong-person attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 13,
+    "video_name": "AV_Speaker_Order_13.mp4"
+  },
+  {
+    "prompt": "An English comedy-argument scene where one character interrupts mid-line and the other reacts before resuming.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether interruptions or overlap are assigned to the correct person at the correct moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the speaker order remains readable during the interruption rather than collapsing into wrong-person attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 14,
+    "video_name": "AV_Speaker_Order_14.mp4"
+  },
+  {
+    "prompt": "An English host-and-guest clip where the guest jumps in before the host completes the question.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether interruptions or overlap are assigned to the correct person at the correct moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the speaker order remains readable during the interruption rather than collapsing into wrong-person attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 15,
+    "video_name": "AV_Speaker_Order_15.mp4"
+  },
+  {
+    "prompt": "An English street-interview clip where one friend starts answering and the other suddenly adds a short overlapping comment.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether interruptions or overlap are assigned to the correct person at the correct moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the speaker order remains readable during the interruption rather than collapsing into wrong-person attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 16,
+    "video_name": "AV_Speaker_Order_16.mp4"
+  },
+  {
+    "prompt": "中文三人同框视频，只有中间主持人和右侧嘉宾在说话，左侧助理全程点头但不发声。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the designated silent person really stays silent while the speaking role changes happen around them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids silent-role leakage, where the wrong person's mouth moves as if producing the line.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 17,
+    "video_name": "AV_Speaker_Order_17.mp4"
+  },
+  {
+    "prompt": "中文亲子问答视频，家长回答问题时孩子在旁边看着镜头但始终不说话。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the designated silent person really stays silent while the speaking role changes happen around them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids silent-role leakage, where the wrong person's mouth moves as if producing the line.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 18,
+    "video_name": "AV_Speaker_Order_18.mp4"
+  },
+  {
+    "prompt": "中文节目讲解视频，两位主持人口播，旁边站着一位示范者只做反应不发言。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the designated silent person really stays silent while the speaking role changes happen around them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids silent-role leakage, where the wrong person's mouth moves as if producing the line.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 19,
+    "video_name": "AV_Speaker_Order_19.mp4"
+  },
+  {
+    "prompt": "中文会议片段，前景两人交替发言，后排一位听众始终保持沉默。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the designated silent person really stays silent while the speaking role changes happen around them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids silent-role leakage, where the wrong person's mouth moves as if producing the line.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 20,
+    "video_name": "AV_Speaker_Order_20.mp4"
+  },
+  {
+    "prompt": "An English discussion clip where only the host and one guest speak while a third visible participant remains silent throughout.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the designated silent person really stays silent while the speaking role changes happen around them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids silent-role leakage, where the wrong person's mouth moves as if producing the line.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 21,
+    "video_name": "AV_Speaker_Order_21.mp4"
+  },
+  {
+    "prompt": "An English reporter clip where the reporter speaks and a visible bystander stands nearby without saying anything.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the designated silent person really stays silent while the speaking role changes happen around them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids silent-role leakage, where the wrong person's mouth moves as if producing the line.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 22,
+    "video_name": "AV_Speaker_Order_22.mp4"
+  },
+  {
+    "prompt": "An English three-friend conversation where two friends exchange lines and the third just watches without speaking.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the designated silent person really stays silent while the speaking role changes happen around them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids silent-role leakage, where the wrong person's mouth moves as if producing the line.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 23,
+    "video_name": "AV_Speaker_Order_23.mp4"
+  },
+  {
+    "prompt": "An English tutorial clip with an instructor speaking while a silent model demonstrates beside them.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the designated silent person really stays silent while the speaking role changes happen around them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids silent-role leakage, where the wrong person's mouth moves as if producing the line.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 24,
+    "video_name": "AV_Speaker_Order_24.mp4"
+  },
+  {
+    "prompt": "中文三主持新闻节目，左中右三人依次发言，每人各说一句，顺序清楚。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the handoff among three visible people remains correct as the conversation moves from one role to the next.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids confusion about who is currently speaking when multiple faces remain visible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 25,
+    "video_name": "AV_Speaker_Order_25.mp4"
+  },
+  {
+    "prompt": "中文三人访谈视频，中间主持人提问，左侧嘉宾先答，右侧嘉宾后答。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the handoff among three visible people remains correct as the conversation moves from one role to the next.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids confusion about who is currently speaking when multiple faces remain visible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 26,
+    "video_name": "AV_Speaker_Order_26.mp4"
+  },
+  {
+    "prompt": "中文文化节目视频，左侧主持人介绍主题，中间嘉宾补充一句，右侧嘉宾最后评论。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the handoff among three visible people remains correct as the conversation moves from one role to the next.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids confusion about who is currently speaking when multiple faces remain visible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 27,
+    "video_name": "AV_Speaker_Order_27.mp4"
+  },
+  {
+    "prompt": "中文三人节目串场视频，中心主持人先说，右侧搭档接一句，最后左侧搭档补一句。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the handoff among three visible people remains correct as the conversation moves from one role to the next.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids confusion about who is currently speaking when multiple faces remain visible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 28,
+    "video_name": "AV_Speaker_Order_28.mp4"
+  },
+  {
+    "prompt": "An English three-host roundtable where the speakers hand off in a clear A-to-B-to-C order.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the handoff among three visible people remains correct as the conversation moves from one role to the next.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids confusion about who is currently speaking when multiple faces remain visible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 29,
+    "video_name": "AV_Speaker_Order_29.mp4"
+  },
+  {
+    "prompt": "An English press-style panel where the moderator asks first, guest one answers second, and guest two answers third.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the handoff among three visible people remains correct as the conversation moves from one role to the next.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids confusion about who is currently speaking when multiple faces remain visible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 30,
+    "video_name": "AV_Speaker_Order_30.mp4"
+  },
+  {
+    "prompt": "An English three-box discussion where each visible person gets one short speaking turn in sequence.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the handoff among three visible people remains correct as the conversation moves from one role to the next.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids confusion about who is currently speaking when multiple faces remain visible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 31,
+    "video_name": "AV_Speaker_Order_31.mp4"
+  },
+  {
+    "prompt": "An English talk-show clip where the host speaks, guest one replies, and guest two adds the final line.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the handoff among three visible people remains correct as the conversation moves from one role to the next.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the clip avoids confusion about who is currently speaking when multiple faces remain visible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 32,
+    "video_name": "AV_Speaker_Order_32.mp4"
+  },
+  {
+    "prompt": "中文左右分屏远程采访视频，左边演播室主持人说一句，右边居家嘉宾回答一句。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person or panel.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the speaking audio is attributed to the correct panel throughout the remote-call or split-screen layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether panel layout, simultaneous visibility, or border structure causes wrong-person or wrong-panel attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 33,
+    "video_name": "AV_Speaker_Order_33.mp4"
+  },
+  {
+    "prompt": "中文三分屏连麦直播视频，上方主播先说，左下嘉宾回应，右下嘉宾最后补一句。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person or panel.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the speaking audio is attributed to the correct panel throughout the remote-call or split-screen layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether panel layout, simultaneous visibility, or border structure causes wrong-person or wrong-panel attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 34,
+    "video_name": "AV_Speaker_Order_34.mp4"
+  },
+  {
+    "prompt": "中文双人连麦视频，左边主持人连说两句，右边嘉宾只在最后回应一句。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person or panel.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the speaking audio is attributed to the correct panel throughout the remote-call or split-screen layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether panel layout, simultaneous visibility, or border structure causes wrong-person or wrong-panel attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 35,
+    "video_name": "AV_Speaker_Order_35.mp4"
+  },
+  {
+    "prompt": "中文客服远程通话视频，左边用户提问，右边客服回答，随后左边用户简短确认。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person or panel.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the speaking audio is attributed to the correct panel throughout the remote-call or split-screen layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether panel layout, simultaneous visibility, or border structure causes wrong-person or wrong-panel attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 36,
+    "video_name": "AV_Speaker_Order_36.mp4"
+  },
+  {
+    "prompt": "An English left-right split-screen remote interview where the host speaks first from the studio and the guest replies from a home office.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person or panel.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the speaking audio is attributed to the correct panel throughout the remote-call or split-screen layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether panel layout, simultaneous visibility, or border structure causes wrong-person or wrong-panel attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 37,
+    "video_name": "AV_Speaker_Order_37.mp4"
+  },
+  {
+    "prompt": "An English three-panel livestream where the top host opens, the lower-left guest answers, and the lower-right guest stays silent until the final line.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person or panel.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the speaking audio is attributed to the correct panel throughout the remote-call or split-screen layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether panel layout, simultaneous visibility, or border structure causes wrong-person or wrong-panel attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 38,
+    "video_name": "AV_Speaker_Order_38.mp4"
+  },
+  {
+    "prompt": "An English remote podcast split-screen where the right panel speaks first for a longer answer and the left panel replies afterward.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person or panel.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the speaking audio is attributed to the correct panel throughout the remote-call or split-screen layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether panel layout, simultaneous visibility, or border structure causes wrong-person or wrong-panel attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 39,
+    "video_name": "AV_Speaker_Order_39.mp4"
+  },
+  {
+    "prompt": "An English online call clip where the left panel asks a short question, the right panel answers, and the left panel closes with one sentence.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person or panel.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the speaking audio is attributed to the correct panel throughout the remote-call or split-screen layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether panel layout, simultaneous visibility, or border structure causes wrong-person or wrong-panel attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 40,
+    "video_name": "AV_Speaker_Order_40.mp4"
+  }
+]
