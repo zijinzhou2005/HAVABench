@@ -10,7 +10,7 @@ What it generates:
 - `data/prompts/AT/AT_Text_Recall.json`
 - `data/prompts/AT/AT_Language_Intelligibility.json`
 - `data/prompts/AT/AT_Content_Richness.json`
-- matching markdown ledgers under `agents/prompt_agent/ledgers/`
+- matching markdown ledgers under `agents/ledgers/`
 
 Important scope limit:
 - this is a metric-specific generator for the AT family
@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 AT_DIR = ROOT / "data" / "prompts" / "AT"
-LEDGER_DIR = ROOT / "agents" / "prompt_agent" / "ledgers"
+LEDGER_DIR = ROOT / "agents" / "ledgers"
 
 
 def choice_block(question: str) -> str:
