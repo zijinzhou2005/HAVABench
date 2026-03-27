@@ -1,1 +1,394 @@
-[]
+[
+  {
+    "id": 1,
+    "video_name": "A_Timbre_Correctness_1.mp4",
+    "prompt": "一个七八岁的小男孩在家里兴奋地给妈妈讲今天在学校足球比赛中进球的事情，语速稍快，带着真实的儿童嗓音和明显的开心情绪。",
+    "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the voice sounds like a real young boy, rather than an adult voice simply pitched higher or an unnatural synthetic child voice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the timbre matches the described emotional state of an excited child, including lively brightness and youthful energy, without sounding flat or mismatched.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the voice remains physically plausible and human-like throughout, without obvious timbre instability, age mismatch, or synthetic child-like artifacts.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 2,
+    "video_name": "A_Timbre_Correctness_2.mp4",
+    "prompt": "一个十岁左右的小女孩在教室里认真回答老师的问题，声音清亮、稚嫩但自然，语速正常，带一点思考时的停顿。",
+    "Q1": "Please ignore the spoken content and judge only from the audio itself. Determine whether the speaker sounds like a real young girl, with a natural child timbre rather than an adult female voice made thinner or higher.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the classroom-answering style matches the described speaker identity, sounding like a child responding carefully rather than a mature presenter or announcer.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the voice has a coherent and realistic child timbre across the whole utterance, without abrupt shifts toward adult-like resonance or artificial sharpness.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 3,
+    "video_name": "A_Timbre_Correctness_3.mp4",
+    "prompt": "一位十六七岁的男高中生在走廊里和同学讨论高考志愿，声音还带一点少年感，但已经接近成年男性，语气认真。",
+    "Q1": "Please ignore the semantic content and judge only from the audio itself. Determine whether the voice sounds like a teenage boy in late adolescence, rather than a child or a fully mature adult man.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the timbre appropriately captures the in-between age characteristics of an older teenage male, including partial maturity without losing youthful quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the voice identity stays consistent and believable for the described age group, without drifting into an obviously adult broadcast voice or an overly childish sound.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 4,
+    "video_name": "A_Timbre_Correctness_4.mp4",
+    "prompt": "一位十六岁的女生在宿舍里半认真半随意地评论最近的校园活动，声音青春自然，带一点轻松的笑意。",
+    "Q1": "Please ignore the spoken content and judge only from the audio itself. Determine whether the speaker sounds like a real teenage girl rather than a fully mature adult woman or an exaggeratedly childish voice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the timbre conveys the intended youthful and relaxed personality, including a natural teenage brightness without sounding overly polished or voice-acted.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the laughter-like lightness and casual speaking style remain compatible with the same speaker identity, without unnatural timbre shifts or synthetic tonal coloring.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 5,
+    "video_name": "A_Timbre_Correctness_5.mp4",
+    "prompt": "一位二十多岁的成年男性在安静办公室里做简短自我介绍，声音自然、清晰，带有真实成年男声的厚度，但不过分低沉。",
+    "Q1": "Please ignore whether the content is correct and judge only from the audio itself. Determine whether the voice sounds like a realistic young adult male, with appropriate masculine resonance rather than an artificial deepened voice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the timbre matches the described age group of a young adult man, without sounding too old, too adolescent, or overly stylized.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the office self-introduction setting sounds plausible for this speaker, including a natural everyday male timbre rather than a theatrical narrator-like tone.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 6,
+    "video_name": "A_Timbre_Correctness_6.mp4",
+    "prompt": "一位二十多岁的成年女性在客厅里给朋友解释自己为什么想换工作，声音自然温和，属于真实普通年轻女性的说话音色。",
+    "Q1": "Please ignore the content and judge only from the audio itself. Determine whether the voice sounds like a realistic young adult woman, rather than a child-like, overly sharp, or announcer-like female voice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the timbre fits the described emotional and social situation of a casual personal explanation to a friend, sounding intimate and believable rather than staged.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the female timbre remains consistent and human-like throughout, without unnatural breathiness, metallic coloration, or identity drift.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 7,
+    "video_name": "A_Timbre_Correctness_7.mp4",
+    "prompt": "一位四十岁左右的中年男性在会议室里严肃地说明项目延期原因，声音稳重、成熟，带有职场管理者的气质。",
+    "Q1": "Please ignore the linguistic content and judge only from the audio itself. Determine whether the voice sounds like a believable middle-aged man rather than a young man artificially lowered in pitch.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the timbre matches the role of a serious workplace manager, including mature vocal weight and authority without sounding exaggerated or theatrical.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the voice preserves a consistent middle-aged male identity across the utterance, without unnatural youthfulness, flattening, or synthetic vocal texture.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 8,
+    "video_name": "A_Timbre_Correctness_8.mp4",
+    "prompt": "一位四十多岁的中年女性在厨房里自然地讲述自己平时如何安排家庭和工作，声音成熟、平稳，带一点生活感。",
+    "Q1": "Please ignore content correctness and judge only from the audio itself. Determine whether the voice sounds like a believable middle-aged woman rather than a very young female voice or an overly acted maternal stereotype.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the timbre matches the described everyday domestic speaking context, sounding natural and lived-in rather than like a studio narrator.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the maturity and gender cues in the voice are appropriate and stable, without obvious age mismatch, artificial softness, or timbre instability.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 9,
+    "video_name": "A_Timbre_Correctness_9.mp4",
+    "prompt": "一位七十多岁的老人坐在阳台上慢慢讲自己年轻时的故事，声音略沙哑、松弛，有明显老年人的气息和共鸣特征。",
+    "Q1": "Please ignore whether the story content is correct and judge only from the audio itself. Determine whether the speaker truly sounds elderly, rather than like a younger adult voice with only a slower pace or lowered energy.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the vocal timbre includes realistic age-related qualities such as looseness, breath support changes, or mild raspiness, without sounding artificially degraded.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the old-age vocal identity remains physically plausible and consistent, without turning into generic hoarseness, distortion, or a fake old-person acting voice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 10,
+    "video_name": "A_Timbre_Correctness_10.mp4",
+    "prompt": "一位年长女性在家中温柔地安慰正在难过的孙女，声音偏老年、温和、带一点气息感，但听起来仍然真实自然。",
+    "Q1": "Please ignore the spoken content and judge only from the audio itself. Determine whether the speaker sounds like an elderly woman rather than a younger woman speaking softly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the comforting emotional tone is reflected through the timbre itself, including warmth and softness, while still preserving believable elderly vocal characteristics.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the voice avoids artificial whisperiness, synthetic fragility, or exaggerated grandmother-like acting, and instead sounds physically credible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 11,
+    "video_name": "A_Timbre_Correctness_11.mp4",
+    "prompt": "一位小学老师在教室里耐心地讲解一道数学题，声音亲切、清楚，带有适合面对孩子讲话的真实教师音色。",
+    "Q1": "Please ignore the actual explanation content and judge only from the audio itself. Determine whether the voice timbre fits the role of a real teacher speaking to children, rather than a generic presenter or AI narrator.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the voice sounds socially and professionally appropriate for a classroom teaching context, including warmth, clarity, and believable adult identity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the teacher-like timbre remains natural and stable, without sounding overly broadcast-like, childlike, or artificially sweetened.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 12,
+    "video_name": "A_Timbre_Correctness_12.mp4",
+    "prompt": "一位电台主持人在录音棚里播报节目开场白，声音自信、圆润、控制良好，具有真实主持人口播的职业音色。",
+    "Q1": "Please ignore the spoken text and judge only from the audio itself. Determine whether the timbre matches a professional radio host, with polished but believable vocal control rather than a generic synthetic voice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the speaker sounds like a real adult broadcaster with appropriate resonance and microphone-style presence, not merely louder or more formal speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the broadcast-quality timbre remains physically plausible and human, without sounding overly perfect, metallic, or voice-cloned.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 13,
+    "video_name": "A_Timbre_Correctness_13.mp4",
+    "prompt": "一位街头记者在有轻微车流声的环境中做现场报道，声音需要带一点户外口播感，但人声主体仍然真实清晰。",
+    "Q1": "Please ignore the report content and judge only from the audio itself. Determine whether the speaker sounds like a believable field reporter outdoors rather than a clean studio voice pasted onto a noisy background.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the voice timbre appropriately reflects the outdoor speaking condition, including slight environmental influence while preserving a realistic human vocal identity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the reporter-like speaking presence and timbre remain natural and coherent, without artificial separation between voice and environment or obvious timbre mismatch.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 14,
+    "video_name": "A_Timbre_Correctness_14.mp4",
+    "prompt": "一位客服人员通过电话向用户耐心解释退款流程，声音礼貌、克制，带一点电话通话的压缩感，但仍然应保持真实人声特征。",
+    "Q1": "Please ignore the semantic correctness and judge only from the audio itself. Determine whether the voice sounds like a believable customer service agent speaking through a phone channel, rather than a full-band studio voice or a robotic assistant.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the telephone-like timbre is physically plausible, including appropriate bandwidth limitation without losing human identity or sounding broken.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the polite service-role vocal style is expressed through timbre and delivery in a believable way, rather than feeling generic, flat, or synthetic.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 15,
+    "video_name": "A_Timbre_Correctness_15.mp4",
+    "prompt": "一位母亲在晚上轻声哄孩子睡觉，声音很轻、很柔和，但依然应保留真实成年女性的人声质感，而不是气声化或虚假耳语。",
+    "Q1": "Please ignore what is being said and judge only from the audio itself. Determine whether the speaker still sounds like a real adult woman when speaking very softly, rather than turning into an artificial whisper or a breathy synthetic texture.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the lullaby-like comforting mood is conveyed through a warm and believable timbre, without losing vocal body or sounding detached from a human speaker.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the low-volume speaking maintains the same speaker identity and physical plausibility throughout, without sudden timbre thinning, instability, or whisper artifacts.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 16,
+    "video_name": "A_Timbre_Correctness_16.mp4",
+    "prompt": "一位年轻男性边走边说，分享自己刚跑完步的感受，声音略带喘息，句子间有轻微换气，但整体仍应像同一个人自然说话。",
+    "Q1": "Please ignore content correctness and judge only from the audio itself. Determine whether the speaker still sounds like the same young man while talking with slight breathiness after exercise, rather than switching into an unrelated or synthetic timbre.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the post-running vocal state is physically plausible, including realistic breath support and mild exertion, rather than fake breathing pasted onto normal speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether motion and exertion affect the voice in a believable way without causing unnatural metallicity, timbre drift, or broken human identity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 17,
+    "video_name": "A_Timbre_Correctness_17.mp4",
+    "prompt": "一位年轻女性隔着几米距离在房间另一头回答问题，声音略远但仍然应该保留她本人的音色，而不是变成失真或空洞的陌生声音。",
+    "Q1": "Please ignore the semantic content and judge only from the audio itself. Determine whether the speaker sounds like a real person talking from a farther distance, rather than a close-up voice artificially filtered to sound far away.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the far-field condition preserves the same underlying speaker identity and gender cues, instead of turning the voice into an unclear or mismatched timbre.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the spatially distant voice remains physically believable, with appropriate room effect and attenuation, without unnatural hollowness or synthetic filtering.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 18,
+    "video_name": "A_Timbre_Correctness_18.mp4",
+    "prompt": "一位年轻男子突然提高音量喊一句“等一下”，然后恢复正常语气继续说话，整个过程中应保持同一人的音色一致。",
+    "Q1": "Please ignore the spoken words and judge only from the audio itself. Determine whether the speaker remains the same person when shifting briefly from normal speech to a louder shout and back.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the shouted part has a physically plausible louder human timbre, rather than clipping, distortion, or switching into a different voice identity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the transition between normal speaking and elevated vocal intensity is smooth and realistic in timbre, not just a volume change.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 19,
+    "video_name": "A_Timbre_Correctness_19.mp4",
+    "prompt": "一位女生在说话时忍不住笑了出来，然后继续把故事讲完，笑声和说话声都应像同一个年轻女性自然发出。",
+    "Q1": "Please ignore the story content and judge only from the audio itself. Determine whether the laughter and speech sound like they come from the same person, rather than from separately generated or mismatched sources.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the laugh itself sounds like a natural human laugh with appropriate gender and age cues, rather than a generic or artificial giggle effect.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the transition between laughing and speaking preserves the same vocal timbre and physical plausibility throughout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 20,
+    "video_name": "A_Timbre_Correctness_20.mp4",
+    "prompt": "一位年轻女性有些哽咽地讲述自己和朋友分别时的场景，声音带一点哭腔和吸气，但不能变成机械断裂或假装哭泣的音效。",
+    "Q1": "Please ignore the semantic content and judge only from the audio itself. Determine whether the crying-edge vocal timbre sounds like a physically plausible human emotional state rather than a normal voice with artificial trembling added.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the same speaker identity is preserved while the voice becomes slightly choked or tearful, without changing into another voice or losing age and gender cues.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the emotional timbre avoids exaggerated synthetic sobbing, broken fragments, or non-human vocal textures.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 21,
+    "video_name": "A_Timbre_Correctness_21.mp4",
+    "prompt": "一位感冒中的男性带着明显鼻音解释自己今天为什么请假，声音应像真实鼻塞状态下的人声，而不是单纯滤波后的怪异音色。",
+    "Q1": "Please ignore the meaning and judge only from the audio itself. Determine whether the speaker sounds like a real person with a mild cold or nasal congestion, rather than a normal voice processed with an artificial nasal effect.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the nasal quality remains compatible with a realistic adult male voice, preserving normal human resonance and speaker identity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the illness-related vocal change sounds physically coherent and stable, without metallic filtering, hollowness, or cartoon-like sickness cues.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 22,
+    "video_name": "A_Timbre_Correctness_22.mp4",
+    "prompt": "一名钢琴学生在安静房间里弹一小段柔和的古典旋律，声音应具有真实钢琴的敲击感、木质共鸣和自然衰减，而不是电子键盘感。",
+    "Q1": "Please ignore melody quality and judge only from the audio itself. Determine whether the instrument timbre sounds like a real acoustic piano rather than an electronic keyboard or generic synthesized tonal sound.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the note attacks and decays show realistic piano mechanics, including percussive onset and natural resonance, instead of flat MIDI-like playback.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the overall piano sound has believable physical body and room interaction, without sounding hollow, plasticky, or digitally smoothed.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 23,
+    "video_name": "A_Timbre_Correctness_23.mp4",
+    "prompt": "一个人坐在木椅上轻轻拨动木吉他，弹一段简单和弦，声音要有真实木吉他的木质感、拨弦感和箱体共鸣。",
+    "Q1": "Please ignore the chord progression and judge only from the audio itself. Determine whether the instrument sounds like a real acoustic guitar with wooden resonance, rather than a generic string pad or thin synthetic pluck.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the string-plucking texture is physically plausible, including realistic attack detail and finger-driven excitation rather than uniform electronic triggering.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the guitar timbre has believable body resonance and material character, without sounding metallic in the wrong way or lacking acoustic depth.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 24,
+    "video_name": "A_Timbre_Correctness_24.mp4",
+    "prompt": "一个人站在房间里连续鼓掌三下，声音应体现真实手掌拍击的肉感、瞬态和轻微空间反射，而不是像点击音效。",
+    "Q1": "Please ignore timing and judge only from the audio itself. Determine whether the sound truly resembles human hand claps, with realistic palm impact and body-related texture rather than a generic click or snap effect.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether each clap has plausible transient shape and slight natural variation, instead of identical repeated samples or artificial copy-paste sound.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the clap sound carries believable material and physical characteristics of two human hands meeting in indoor space.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 25,
+    "video_name": "A_Timbre_Correctness_25.mp4",
+    "prompt": "一个人在安静书房里翻动一本较厚的纸质书，连续翻过几页，声音应像真实纸张摩擦和翻页，而不是塑料或布料声音。",
+    "Q1": "Please ignore the exact number of pages and judge only from the audio itself. Determine whether the sound resembles real paper pages being turned, rather than plastic-like rustling or generic noise texture.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the material character is appropriate for a fairly thick paper book, including light friction, page separation, and natural variation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the page-turning sound feels physically grounded and human-triggered, rather than like a repeated stock effect or an undefined rustle.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 26,
+    "video_name": "A_Timbre_Correctness_26.mp4",
+    "prompt": "一个人穿着硬底鞋在木地板上走过房间，脚步声应能体现木地板材质、鞋底触地感和连续行走的真实物理感。",
+    "Q1": "Please ignore the exact walking rhythm and judge only from the audio itself. Determine whether the footsteps sound like a real person walking in hard-soled shoes on wooden flooring, rather than generic taps on an undefined surface.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the sound correctly reflects the material of wood, including its characteristic impact response and resonance, instead of metal, tile, or hollow synthetic sound.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the footsteps have believable human gait variation and continuous physical consistency, without repeating identical samples or unnatural spacing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 27,
+    "video_name": "A_Timbre_Correctness_27.mp4",
+    "prompt": "A seven-year-old girl excitedly tells her father about a butterfly she caught in the garden, speaking quickly with a bright and natural child-like voice.",
+    "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the speaker sounds like a real young girl, rather than an adult female voice shifted upward or an artificial cartoon-like child voice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the timbre matches the emotional state of an excited child, including youthful brightness and natural energy, rather than sounding flat or generic.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the child-like timbre stays physically plausible and consistent throughout, without unstable pitch shaping or synthetic child-voice artifacts.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 28,
+    "video_name": "A_Timbre_Correctness_28.mp4",
+    "prompt": "A teenage boy in a school hallway talks to his friend about choosing university majors, with a voice that still has some youthfulness but is close to a young adult male.",
+    "Q1": "Please ignore the meaning and judge only from the audio itself. Determine whether the speaker sounds like an older teenage boy, rather than a child or a fully mature adult man.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the timbre captures a believable late-adolescent male voice with partial maturity and lingering youth, instead of a generic adult male template.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the voice remains age-appropriate and consistent, without drifting toward a broadcast adult tone or an overly childish sound.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 29,
+    "video_name": "A_Timbre_Correctness_29.mp4",
+    "prompt": "A young adult woman in a quiet living room casually explains why she wants to move to another city, using a natural everyday female speaking voice.",
+    "Q1": "Please ignore the spoken content and judge only from the audio itself. Determine whether the voice sounds like a realistic young adult woman, not a child-like female, exaggeratedly sweet voice, or announcer-like performance.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the timbre fits the described casual, personal conversation setting, sounding intimate and believable rather than formally performed.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the female vocal identity remains stable and human-like across the utterance, without metallic coloration, artificial breathiness, or timbre drift.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 30,
+    "video_name": "A_Timbre_Correctness_30.mp4",
+    "prompt": "A young adult man in an office introduces himself to a new team, speaking clearly and naturally with the timbre of a normal professional adult male.",
+    "Q1": "Please ignore whether the content is correct and judge only from the audio itself. Determine whether the voice sounds like a believable young adult male with natural masculine resonance, rather than an artificially deepened or stylized voice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the timbre fits the social role of a real office worker introducing himself, rather than a dramatic narrator or synthetic assistant.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the age, gender, and identity cues remain coherent and consistent throughout the utterance.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 31,
+    "video_name": "A_Timbre_Correctness_31.mp4",
+    "prompt": "A middle-aged woman in a kitchen talks about how she balances work and family, with a mature, stable, and realistic everyday female timbre.",
+    "Q1": "Please ignore the semantic content and judge only from the audio itself. Determine whether the speaker sounds like a believable middle-aged woman rather than a very young woman or an exaggerated maternal stereotype.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the timbre matches the described home-life speaking context, sounding lived-in and natural instead of studio-polished or role-played.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the maturity and gender characteristics remain stable, without sounding age-mismatched, artificially softened, or vocally inconsistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 32,
+    "video_name": "A_Timbre_Correctness_32.mp4",
+    "prompt": "An elderly man slowly tells a story about his youth while sitting on a porch, with mild raspiness, looseness, and clear age-related vocal qualities.",
+    "Q1": "Please ignore the story content and judge only from the audio itself. Determine whether the speaker genuinely sounds elderly, rather than like a younger adult speaking more slowly or weakly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the timbre includes realistic age-related vocal features such as mild roughness, changed breath support, or loosened resonance, without sounding artificially degraded.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the elderly vocal identity remains plausible and consistent, without turning into generic hoarseness, distortion, or caricature-like old-person acting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 33,
+    "video_name": "A_Timbre_Correctness_33.mp4",
+    "prompt": "An older woman gently comforts her granddaughter at home, using a warm elderly female voice with softness and a little breath, but still sounding clearly human and natural.",
+    "Q1": "Please ignore the spoken content and judge only from the audio itself. Determine whether the voice sounds like a believable elderly woman, rather than a younger woman simply speaking softly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the comforting emotional tone is reflected in the timbre itself while preserving realistic old-age vocal characteristics.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the voice avoids artificial whisperiness, fragile synthetic texture, or exaggerated grandmother-like acting, and instead remains physically credible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 34,
+    "video_name": "A_Timbre_Correctness_34.mp4",
+    "prompt": "A primary school teacher explains a math problem to children in class, with a clear, warm, and teacher-like speaking voice that feels real rather than theatrical.",
+    "Q1": "Please ignore the explanation content and judge only from the audio itself. Determine whether the voice timbre fits a real teacher speaking to children, rather than a generic presenter or synthetic narrator.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the timbre sounds socially appropriate for classroom teaching, including believable adult identity, warmth, and clarity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the teacher-like voice remains natural and stable, without sounding overly sweetened, child-like, or like a polished broadcast performance.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 35,
+    "video_name": "A_Timbre_Correctness_35.mp4",
+    "prompt": "A radio host in a studio delivers the opening lines of a program, with a confident, rounded, professionally controlled voice that still sounds like a real person.",
+    "Q1": "Please ignore the actual words and judge only from the audio itself. Determine whether the timbre matches a believable professional radio host, rather than a generic polished synthetic voice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the broadcaster-like vocal presence is supported by appropriate human resonance and microphone-style delivery, not just louder or more formal speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the host timbre remains physically plausible and human, without sounding metallic, over-perfect, or cloned.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 36,
+    "video_name": "A_Timbre_Correctness_36.mp4",
+    "prompt": "A street reporter gives a short live update outdoors with light traffic noise in the background, and the voice should sound like real field speech rather than a studio recording placed outside.",
+    "Q1": "Please ignore the report content and judge only from the audio itself. Determine whether the speaker sounds like a believable field reporter outdoors instead of a clean studio voice pasted onto background noise.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the outdoor condition affects the timbre in a realistic way while preserving clear human identity and role-appropriate speaking presence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the voice and environment feel physically integrated, without obvious timbre mismatch, separation, or artificial layering.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 37,
+    "video_name": "A_Timbre_Correctness_37.mp4",
+    "prompt": "A customer service representative explains a refund policy over the phone, with a polite and restrained tone and a believable telephone-band human voice.",
+    "Q1": "Please ignore content correctness and judge only from the audio itself. Determine whether the voice sounds like a real customer service agent speaking through a phone channel, rather than a robotic assistant or a full-band studio voice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the telephone-style timbre is physically plausible, including proper bandwidth limitation without losing speaker identity or sounding damaged.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the polite service-role quality is reflected through the timbre and delivery in a believable way, not just through wording or flat synthetic speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 38,
+    "video_name": "A_Timbre_Correctness_38.mp4",
+    "prompt": "A mother softly sings and speaks to help her child fall asleep at night, and her very quiet voice should still sound like a real adult woman rather than artificial whispering.",
+    "Q1": "Please ignore the actual words and judge only from the audio itself. Determine whether the speaker still sounds like a real adult woman when speaking very softly, instead of turning into an artificial whisper or breathy synthetic texture.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the comforting bedtime mood is conveyed through warm and believable vocal timbre without losing vocal body or human presence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the low-volume voice keeps a stable speaker identity and physical plausibility throughout, without sudden thinning, whisper artifacts, or unstable timbre.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 39,
+    "video_name": "A_Timbre_Correctness_39.mp4",
+    "prompt": "A young man speaks while walking after a run, describing how tired but satisfied he feels, with mild breathiness and natural recovery breaths between phrases.",
+    "Q1": "Please ignore the semantic content and judge only from the audio itself. Determine whether the speaker still sounds like the same young man while slightly out of breath, rather than shifting into another or synthetic timbre.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the post-exercise vocal state sounds physically plausible, including realistic breath support and exertion, instead of fake breathing added onto normal speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether motion and exertion influence the voice in a believable way without causing metallic texture, timbre drift, or a loss of human identity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 40,
+    "video_name": "A_Timbre_Correctness_40.mp4",
+    "prompt": "A young woman answers a question from several meters away across a room, and her voice should sound distant but still clearly like the same person.",
+    "Q1": "Please ignore the meaning and judge only from the audio itself. Determine whether the speaker sounds like a real person speaking from a farther distance, rather than a close-up voice artificially filtered to sound far away.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the far-field condition preserves the same underlying speaker identity and gender cues instead of turning the voice into an unclear or mismatched timbre.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the spatially distant voice remains physically believable, with appropriate attenuation and room effect, without unnatural hollowness or synthetic filtering.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 41,
+    "video_name": "A_Timbre_Correctness_41.mp4",
+    "prompt": "A young man suddenly raises his voice to shout “Wait a second!” and then returns to normal speech, while keeping the same vocal identity throughout.",
+    "Q1": "Please ignore the words and judge only from the audio itself. Determine whether the speaker remains the same person when shifting from normal speech to a brief shout and back.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the shouted part has a physically plausible louder human timbre, instead of clipping, distortion, or switching into a different voice identity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the transition between normal speaking and elevated vocal intensity is smooth and realistic in timbre, not merely a volume jump.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 42,
+    "video_name": "A_Timbre_Correctness_42.mp4",
+    "prompt": "A woman starts laughing in the middle of telling a story and then continues speaking, and both the laughter and speech should sound like the same young adult female.",
+    "Q1": "Please ignore the story content and judge only from the audio itself. Determine whether the laughter and speech sound like they come from the same person rather than separate or mismatched sources.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the laugh itself sounds like a natural human laugh with appropriate age and gender cues, not a generic synthetic giggle.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the transition between laughter and speech preserves the same speaker identity and physical plausibility throughout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 43,
+    "video_name": "A_Timbre_Correctness_43.mp4",
+    "prompt": "A young woman speaks with a slightly tearful voice while describing saying goodbye to a close friend, with a mild choking quality but no artificial sobbing effects.",
+    "Q1": "Please ignore the semantic content and judge only from the audio itself. Determine whether the emotional, near-crying timbre sounds like a physically plausible human state rather than a normal voice with synthetic trembling added.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the same speaker identity is preserved while the voice becomes slightly choked or tearful, without losing age and gender cues.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the emotional timbre avoids exaggerated synthetic sobbing, broken fragments, or non-human vocal texture.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 44,
+    "video_name": "A_Timbre_Correctness_44.mp4",
+    "prompt": "A man with a cold explains why he is taking the day off, and his voice should sound like a realistically congested adult male rather than a filtered or cartoonish sick voice.",
+    "Q1": "Please ignore the content and judge only from the audio itself. Determine whether the speaker sounds like a real adult man with mild nasal congestion, rather than a normal voice processed with an artificial nasal effect.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the nasal quality remains compatible with a believable adult male timbre, preserving natural resonance and speaker identity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the illness-related vocal change sounds physically coherent and stable, without metallic filtering, hollowness, or exaggerated sickness cues.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 45,
+    "video_name": "A_Timbre_Correctness_45.mp4",
+    "prompt": "A student plays a short gentle classical phrase on an acoustic piano in a quiet room, and the sound should have real hammer attack, wooden resonance, and natural decay.",
+    "Q1": "Please ignore melody quality and judge only from the audio itself. Determine whether the instrument sounds like a real acoustic piano rather than an electronic keyboard or generic synthesized tonal source.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the note attacks and decays reflect realistic piano mechanics, including percussive onset and natural resonance, instead of flat MIDI-like triggering.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the piano sound has believable physical body and room interaction, without sounding plasticky, hollow, or digitally over-smoothed.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 46,
+    "video_name": "A_Timbre_Correctness_46.mp4",
+    "prompt": "Someone lightly plucks an acoustic guitar while sitting in a room, and the sound should have realistic string attack, wooden body resonance, and natural acoustic depth.",
+    "Q1": "Please ignore the exact chord sequence and judge only from the audio itself. Determine whether the instrument sounds like a real acoustic guitar rather than a generic synthetic pluck or string pad.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the string-plucking texture is physically plausible, with realistic onset detail and human-driven variation instead of uniform electronic triggering.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the guitar timbre carries believable wooden body resonance and acoustic material character rather than thin, metallic, or flat synthetic tone.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 47,
+    "video_name": "A_Timbre_Correctness_47.mp4",
+    "prompt": "A person claps three times in an indoor room, and each clap should sound like real human palms striking, with slight variation and realistic indoor reflections.",
+    "Q1": "Please ignore the exact rhythm and judge only from the audio itself. Determine whether the sound truly resembles human hand claps rather than generic clicks, snaps, or stock applause effects.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether each clap has plausible transient shape and slight natural variation, instead of sounding like repeated identical samples.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the clapping sound carries believable physical characteristics of two human hands meeting in indoor space.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 48,
+    "video_name": "A_Timbre_Correctness_48.mp4",
+    "prompt": "A person flips through a thick paper book in a quiet study, and the sound should resemble real paper friction and page-turning rather than plastic rustling.",
+    "Q1": "Please ignore the exact number of pages and judge only from the audio itself. Determine whether the sound resembles real paper pages being turned, rather than plastic-like rustle or generic noise texture.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the material quality is appropriate for a fairly thick paper book, including light friction, page separation, and natural variation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the page-turning sound feels physically grounded and human-triggered rather than like a repeated stock effect or an undefined rustle.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 49,
+    "video_name": "A_Timbre_Correctness_49.mp4",
+    "prompt": "A person in hard-soled shoes walks across a wooden floor, and the footsteps should reflect real wood material, shoe impact, and continuous human movement.",
+    "Q1": "Please ignore the exact walking pattern and judge only from the audio itself. Determine whether the footsteps sound like a real person walking in hard-soled shoes on wooden flooring rather than generic taps on an undefined surface.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Please judge only from the audio itself. Determine whether the sound correctly reflects the material of wood, including its characteristic impact response and resonance, instead of tile, metal, or hollow synthetic sound.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Please judge only from the audio itself. Determine whether the footsteps show believable human gait variation and continuous physical consistency without repeated identical samples or unnatural spacing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  }
+]
