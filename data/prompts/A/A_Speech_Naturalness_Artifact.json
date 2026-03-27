@@ -1,5 +1,7 @@
 [
   {
+    "id": 1,
+    "video_name": "A_Speech_Naturalness_Artifact_1.mp4",
     "prompt": "一位年轻女性在安静的客厅里自然地做自我介绍，语气放松，像第一次见面时的随意聊天，内容包括她的名字、专业和最近在忙的事情。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -8,6 +10,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 2,
+    "video_name": "A_Speech_Naturalness_Artifact_2.mp4",
     "prompt": "一位男老师站在教室前，用清晰自然的中文解释什么是光合作用，语速正常，表达连贯，像在给高中生上课。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -16,6 +20,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 3,
+    "video_name": "A_Speech_Naturalness_Artifact_3.mp4",
     "prompt": "一位女生在办公室里分享她今天的工作安排，带一点轻微环境声，语气平静自然，像对同事随口说明接下来的计划。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -24,6 +30,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 4,
+    "video_name": "A_Speech_Naturalness_Artifact_4.mp4",
     "prompt": "一位男生在街头接受简短采访，回答他为什么喜欢这座城市，背景有轻微街道环境音，表达真实、不刻意背稿。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -32,6 +40,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 5,
+    "video_name": "A_Speech_Naturalness_Artifact_5.mp4",
     "prompt": "一位母亲在客厅里温柔地安慰一个刚考试失利的孩子，语气轻柔、连贯、富有安抚感，停顿自然。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -40,6 +50,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 6,
+    "video_name": "A_Speech_Naturalness_Artifact_6.mp4",
     "prompt": "一位大学生在宿舍里半即兴地讲述自己第一次参加社团活动的经历，带一点回忆感，语速正常，表达自然。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -48,6 +60,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 7,
+    "video_name": "A_Speech_Naturalness_Artifact_7.mp4",
     "prompt": "一位中年男性在办公室会议室里认真说明一个项目延期的原因，语气严肃但平稳，逻辑清晰，像真实工作沟通。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -56,6 +70,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 8,
+    "video_name": "A_Speech_Naturalness_Artifact_8.mp4",
     "prompt": "一位女生在室内录音环境下评论自己刚看完的一部电影，情绪轻松愉快，表达自然，有少量口语化停顿。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -64,6 +80,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 9,
+    "video_name": "A_Speech_Naturalness_Artifact_9.mp4",
     "prompt": "一位男生在教室里回答老师提出的问题，内容是他对人工智能利弊的看法，语气自然，稍微有一点思考时的停顿。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -72,6 +90,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 10,
+    "video_name": "A_Speech_Naturalness_Artifact_10.mp4",
     "prompt": "一位年轻女性在客厅里向朋友解释为什么她最近开始早起运动，语气真诚，语速稍快一点，但整体自然流畅。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -80,6 +100,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 11,
+    "video_name": "A_Speech_Naturalness_Artifact_11.mp4",
     "prompt": "一位男记者在街边做现场口播，简要讲述今天的天气变化和路况，语气专业但不僵硬，背景有轻微环境噪声。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -88,6 +110,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 12,
+    "video_name": "A_Speech_Naturalness_Artifact_12.mp4",
     "prompt": "一位女生在办公室远场说话，向同事介绍新来的实习生，声音略远但自然，内容简短而真实。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -96,6 +120,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 13,
+    "video_name": "A_Speech_Naturalness_Artifact_13.mp4",
     "prompt": "一位男生边慢慢走动边说话，讲述他周末去公园散步时看到的有趣事情，语气轻松，带少量真实口语停顿。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -104,6 +130,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 14,
+    "video_name": "A_Speech_Naturalness_Artifact_14.mp4",
     "prompt": "一位女教师在教室中耐心解释一道数学题的解题思路，语速偏慢，表达清楚自然，适合学生听懂。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -112,6 +140,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 15,
+    "video_name": "A_Speech_Naturalness_Artifact_15.mp4",
     "prompt": "一位年轻男性在录音棚风格的安静环境中，用较正式但仍自然的方式介绍自己的家乡，包括气候、美食和生活节奏。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -120,6 +150,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 16,
+    "video_name": "A_Speech_Naturalness_Artifact_16.mp4",
     "prompt": "一位女生在家里半即兴地讲述她小时候最难忘的一次生日，情绪开心，偶尔会笑一下，整体像真实回忆。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -128,6 +160,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 17,
+    "video_name": "A_Speech_Naturalness_Artifact_17.mp4",
     "prompt": "一位男生在办公室里劝朋友不要因为一次失败就放弃申请研究生，语气坚定、真诚、有说服力，但不过分表演化。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -136,6 +170,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 18,
+    "video_name": "A_Speech_Naturalness_Artifact_18.mp4",
     "prompt": "一位女性在教室外安静的走廊里回答‘你通常怎么缓解压力’这个问题，语气自然，内容贴近日常生活。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -144,6 +180,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 19,
+    "video_name": "A_Speech_Naturalness_Artifact_19.mp4",
     "prompt": "一位中年男士在客厅里认真讲述自己第一次做父亲时的感受，情绪克制但真诚，句子较长，表达连贯自然。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -152,6 +190,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 20,
+    "video_name": "A_Speech_Naturalness_Artifact_20.mp4",
     "prompt": "一位年轻女生在室内安静环境中照着提纲进行一段较完整的中文陈述，主题是为什么阅读仍然重要，内容有一定复杂度，但听起来像真实的人在说话而不是机械朗读。",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -160,6 +200,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 21,
+    "video_name": "A_Speech_Naturalness_Artifact_21.mp4",
     "prompt": "A young woman in a quiet living room casually introduces herself in English, mentioning her name, major, and what she has been busy with recently, with a relaxed and natural tone.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -168,6 +210,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 22,
+    "video_name": "A_Speech_Naturalness_Artifact_22.mp4",
     "prompt": "A male teacher in a classroom explains how photosynthesis works in clear and natural English, speaking at a normal pace as if addressing high school students.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -176,6 +220,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 23,
+    "video_name": "A_Speech_Naturalness_Artifact_23.mp4",
     "prompt": "A young office worker talks naturally about her schedule for the rest of the day in a real office environment, with light ambient sound and a calm, conversational tone.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -184,6 +230,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 24,
+    "video_name": "A_Speech_Naturalness_Artifact_24.mp4",
     "prompt": "A man gives a street interview in English about why he enjoys living in his city, with mild background traffic noise and spontaneous, unscripted speech.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -192,6 +240,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 25,
+    "video_name": "A_Speech_Naturalness_Artifact_25.mp4",
     "prompt": "A mother speaks in a comforting tone to calm a child who feels upset after a bad exam result, using gentle and emotionally warm English in a living room setting.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -200,6 +250,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 26,
+    "video_name": "A_Speech_Naturalness_Artifact_26.mp4",
     "prompt": "A university student informally narrates his first experience joining a campus club, sounding reflective and natural, with small pauses like real spontaneous speech.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -208,6 +260,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 27,
+    "video_name": "A_Speech_Naturalness_Artifact_27.mp4",
     "prompt": "A middle-aged man in a meeting room seriously explains why a project has been delayed, using professional but natural English with clear reasoning.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -216,6 +270,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 28,
+    "video_name": "A_Speech_Naturalness_Artifact_28.mp4",
     "prompt": "A young woman in a studio-like indoor setting comments on a movie she watched last night, sounding happy and engaged, with natural spoken rhythm rather than formal presentation.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -224,6 +280,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 29,
+    "video_name": "A_Speech_Naturalness_Artifact_29.mp4",
     "prompt": "A student in a classroom answers a teacher’s question about the pros and cons of artificial intelligence, speaking naturally with slight hesitation while thinking.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -232,6 +290,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 30,
+    "video_name": "A_Speech_Naturalness_Artifact_30.mp4",
     "prompt": "A young woman explains to a friend why she recently started waking up early to exercise, speaking a little faster than usual but still sounding smooth and human.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -240,6 +300,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 31,
+    "video_name": "A_Speech_Naturalness_Artifact_31.mp4",
     "prompt": "A male reporter on the street delivers a short live update about the weather and traffic conditions, sounding professional yet natural, with realistic outdoor ambience.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -248,6 +310,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 32,
+    "video_name": "A_Speech_Naturalness_Artifact_32.mp4",
     "prompt": "A woman in an office speaks from a slightly far-field position to introduce a new intern to her colleagues, with the voice sounding a bit distant but still clear and natural.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -256,6 +320,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 33,
+    "video_name": "A_Speech_Naturalness_Artifact_33.mp4",
     "prompt": "A man speaks while walking slowly indoors, telling a friend about something funny he saw in the park over the weekend, with casual pacing and realistic conversational flow.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -264,6 +330,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 34,
+    "video_name": "A_Speech_Naturalness_Artifact_34.mp4",
     "prompt": "A female teacher patiently explains the solution to a math problem in a classroom, speaking a bit slowly so students can follow, with clear and natural delivery.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -272,6 +340,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 35,
+    "video_name": "A_Speech_Naturalness_Artifact_35.mp4",
     "prompt": "A young man in a quiet studio setting gives a more formal introduction to his hometown, including its climate, food, and pace of life, while still sounding like authentic speech.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -280,6 +350,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 36,
+    "video_name": "A_Speech_Naturalness_Artifact_36.mp4",
     "prompt": "A woman at home talks semi-spontaneously about her most memorable birthday from childhood, sounding cheerful and occasionally amused, like a real personal story.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -288,6 +360,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 37,
+    "video_name": "A_Speech_Naturalness_Artifact_37.mp4",
     "prompt": "A young man in an office tries to persuade his friend not to give up on applying to graduate school after one failure, speaking sincerely and persuasively without sounding theatrical.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -296,6 +370,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 38,
+    "video_name": "A_Speech_Naturalness_Artifact_38.mp4",
     "prompt": "A woman answers the question ‘How do you usually deal with stress?’ in natural English in a quiet indoor setting, with a thoughtful but conversational tone.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -304,6 +380,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 39,
+    "video_name": "A_Speech_Naturalness_Artifact_39.mp4",
     "prompt": "A middle-aged man in a living room narrates how he felt when he became a father for the first time, using longer and more complex sentences while remaining emotionally genuine and fluent.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
@@ -312,6 +390,8 @@
     "Q5": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice remains stable throughout the whole utterance, without becoming worse later, drifting in voice quality, degrading in clarity, or showing stronger artifacts over time.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
+    "id": 40,
+    "video_name": "A_Speech_Naturalness_Artifact_40.mp4",
     "prompt": "A speaker in a clean indoor environment gives a relatively long and well-structured English response about why reading still matters in the digital age, sounding natural and human rather than overly polished or synthetic.",
     "Q1": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
