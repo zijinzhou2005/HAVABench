@@ -121,6 +121,43 @@ Example:
 python agents/prompt_agent/scripts/generate_av_prompts.py
 ```
 
+### `generate_at_prompts.py`
+
+Purpose:
+
+- generate the current AT family prompt files from one reproducible script
+- generate simple ledger summaries alongside them
+
+Generated files:
+
+- `data/prompts/AT/AT_Text_Recall.json`
+- `data/prompts/AT/AT_Language_Intelligibility.json`
+- `data/prompts/AT/AT_Content_Richness.json`
+- `agents/prompt_agent/ledgers/AT_Text_Recall.md`
+- `agents/prompt_agent/ledgers/AT_Language_Intelligibility.md`
+- `agents/prompt_agent/ledgers/AT_Content_Richness.md`
+
+Use it when:
+
+- you want to regenerate the current AT set
+- you want to revise AT family distributions from one place
+
+Do not use it when:
+
+- you are editing a non-AT metric
+- you need a generic all-metric generator
+
+Important limitation:
+
+- this script is policy-shaped around the current AT design
+- if docs or metric rules change, update this script too
+
+Example:
+
+```bash
+python agents/prompt_agent/scripts/generate_at_prompts.py
+```
+
 ## Recommended Order
 
 For a scripted metric workflow:

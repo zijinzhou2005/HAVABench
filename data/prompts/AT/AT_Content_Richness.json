@@ -1,1 +1,322 @@
-[]
+[
+  {
+    "prompt": "中文老师讲解视频，一位老师用自然口语解释什么是温室效应，至少讲清概念、成因和一个生活中的例子，而不是只下一句定义。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the explanation contains multiple concrete teaching points instead of one shallow sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speaker provides a usable structure such as definition, reason, example, or takeaway.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip stays informative through the whole response rather than repeating the prompt in generic words.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 1,
+    "video_name": "AT_Content_Richness_1.mp4"
+  },
+  {
+    "prompt": "中文课堂讲解音频，一位老师讲清为什么会发生月食，至少包含形成条件、太阳地球月球关系和一次简单解释例子。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the explanation contains multiple concrete teaching points instead of one shallow sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speaker provides a usable structure such as definition, reason, example, or takeaway.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip stays informative through the whole response rather than repeating the prompt in generic words.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 2,
+    "video_name": "AT_Content_Richness_2.mp4"
+  },
+  {
+    "prompt": "中文科普讲解音频，一位讲解员解释什么是复利，至少包含定义、为什么会越积越多，以及一个简单数字例子。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the explanation contains multiple concrete teaching points instead of one shallow sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speaker provides a usable structure such as definition, reason, example, or takeaway.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip stays informative through the whole response rather than repeating the prompt in generic words.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 3,
+    "video_name": "AT_Content_Richness_3.mp4"
+  },
+  {
+    "prompt": "中文摄影入门讲解音频，一位老师解释曝光三要素，至少讲到光圈、快门和感光度各自的作用。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the explanation contains multiple concrete teaching points instead of one shallow sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speaker provides a usable structure such as definition, reason, example, or takeaway.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip stays informative through the whole response rather than repeating the prompt in generic words.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 4,
+    "video_name": "AT_Content_Richness_4.mp4"
+  },
+  {
+    "prompt": "An English teaching clip where the speaker explains supply and demand with a definition, a cause-and-effect explanation, and one simple market example.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the explanation contains multiple concrete teaching points instead of one shallow sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speaker provides a usable structure such as definition, reason, example, or takeaway.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip stays informative through the whole response rather than repeating the prompt in generic words.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 5,
+    "video_name": "AT_Content_Richness_5.mp4"
+  },
+  {
+    "prompt": "An English classroom explanation of photosynthesis that includes what it is, why plants need sunlight, and one concrete everyday analogy or example.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the explanation contains multiple concrete teaching points instead of one shallow sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speaker provides a usable structure such as definition, reason, example, or takeaway.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip stays informative through the whole response rather than repeating the prompt in generic words.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 6,
+    "video_name": "AT_Content_Richness_6.mp4"
+  },
+  {
+    "prompt": "An English explainer about ocean tides that includes the basic mechanism, the moon's role, and one practical observation people notice at the shore.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the explanation contains multiple concrete teaching points instead of one shallow sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speaker provides a usable structure such as definition, reason, example, or takeaway.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip stays informative through the whole response rather than repeating the prompt in generic words.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 7,
+    "video_name": "AT_Content_Richness_7.mp4"
+  },
+  {
+    "prompt": "An English camera-basics explanation that covers aperture, shutter speed, and ISO with enough detail for a beginner to follow.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the explanation contains multiple concrete teaching points instead of one shallow sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speaker provides a usable structure such as definition, reason, example, or takeaway.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip stays informative through the whole response rather than repeating the prompt in generic words.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 8,
+    "video_name": "AT_Content_Richness_8.mp4"
+  },
+  {
+    "prompt": "中文天气预报音频，一位主持人完整播报今天的天气，不仅说一句冷热，还要覆盖降雨、气温变化、风力和出行提醒。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the broadcast contains enough concrete facts to feel like a real weather or news segment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the content goes beyond a single headline by adding supporting details, locations, time points, or advice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids empty anchor-like filler that sounds formal but says very little.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 9,
+    "video_name": "AT_Content_Richness_9.mp4"
+  },
+  {
+    "prompt": "中文新闻口播音频，一位主播播报一条本地新闻，除了 headline 之外，还要讲到时间、地点、事件进展和后续安排。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the broadcast contains enough concrete facts to feel like a real weather or news segment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the content goes beyond a single headline by adding supporting details, locations, time points, or advice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids empty anchor-like filler that sounds formal but says very little.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 10,
+    "video_name": "AT_Content_Richness_10.mp4"
+  },
+  {
+    "prompt": "中文城市早间播报音频，一位主持人介绍今天通勤和天气信息，至少包含路况、温度、风力和给市民的建议。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the broadcast contains enough concrete facts to feel like a real weather or news segment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the content goes beyond a single headline by adding supporting details, locations, time points, or advice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids empty anchor-like filler that sounds formal but says very little.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 11,
+    "video_name": "AT_Content_Richness_11.mp4"
+  },
+  {
+    "prompt": "中文突发新闻音频，一位播音员说明一件公共事件，至少交代发生时间、地点、影响范围和相关部门回应。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the broadcast contains enough concrete facts to feel like a real weather or news segment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the content goes beyond a single headline by adding supporting details, locations, time points, or advice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids empty anchor-like filler that sounds formal but says very little.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 12,
+    "video_name": "AT_Content_Richness_12.mp4"
+  },
+  {
+    "prompt": "An English weather segment that sounds like a real forecast, covering conditions, temperature range, wind, and practical travel advice instead of one vague line.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the broadcast contains enough concrete facts to feel like a real weather or news segment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the content goes beyond a single headline by adding supporting details, locations, time points, or advice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids empty anchor-like filler that sounds formal but says very little.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 13,
+    "video_name": "AT_Content_Richness_13.mp4"
+  },
+  {
+    "prompt": "An English news bulletin that gives a complete short report with the event, location, timing, and one follow-up detail instead of only a headline.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the broadcast contains enough concrete facts to feel like a real weather or news segment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the content goes beyond a single headline by adding supporting details, locations, time points, or advice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids empty anchor-like filler that sounds formal but says very little.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 14,
+    "video_name": "AT_Content_Richness_14.mp4"
+  },
+  {
+    "prompt": "An English morning update that combines commuting conditions and weather, with at least several concrete facts and one recommendation for viewers.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the broadcast contains enough concrete facts to feel like a real weather or news segment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the content goes beyond a single headline by adding supporting details, locations, time points, or advice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids empty anchor-like filler that sounds formal but says very little.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 15,
+    "video_name": "AT_Content_Richness_15.mp4"
+  },
+  {
+    "prompt": "An English breaking-news style clip that explains what happened, where it happened, what changes next, and why the audience should care.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the broadcast contains enough concrete facts to feel like a real weather or news segment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the content goes beyond a single headline by adding supporting details, locations, time points, or advice.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids empty anchor-like filler that sounds formal but says very little.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 16,
+    "video_name": "AT_Content_Richness_16.mp4"
+  },
+  {
+    "prompt": "中文主持串场音频，一位主持人把节目从开场过渡到访谈环节，至少要介绍嘉宾、主题和接下来的看点。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the hosting line contains real setup information rather than a generic transition phrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the host gives enough context about the next guest, segment, or activity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the bridge feels complete and informative instead of stopping after a superficial greeting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 17,
+    "video_name": "AT_Content_Richness_17.mp4"
+  },
+  {
+    "prompt": "中文活动主持音频，一位主持人为下一段表演做串场，至少要说明表演者、节目内容和观众该注意的亮点。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the hosting line contains real setup information rather than a generic transition phrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the host gives enough context about the next guest, segment, or activity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the bridge feels complete and informative instead of stopping after a superficial greeting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 18,
+    "video_name": "AT_Content_Richness_18.mp4"
+  },
+  {
+    "prompt": "中文直播主持音频，一位主播从商品介绍过渡到抽奖环节，至少要说清规则、奖品和参与方式。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the hosting line contains real setup information rather than a generic transition phrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the host gives enough context about the next guest, segment, or activity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the bridge feels complete and informative instead of stopping after a superficial greeting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 19,
+    "video_name": "AT_Content_Richness_19.mp4"
+  },
+  {
+    "prompt": "An English host bridge that moves from the opening into the guest interview, clearly introducing the guest, topic, and next segment.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the hosting line contains real setup information rather than a generic transition phrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the host gives enough context about the next guest, segment, or activity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the bridge feels complete and informative instead of stopping after a superficial greeting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 20,
+    "video_name": "AT_Content_Richness_20.mp4"
+  },
+  {
+    "prompt": "An English live-show transition where the host sets up the next performance with the performer name, what is coming next, and one reason to pay attention.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the hosting line contains real setup information rather than a generic transition phrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the host gives enough context about the next guest, segment, or activity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the bridge feels complete and informative instead of stopping after a superficial greeting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 21,
+    "video_name": "AT_Content_Richness_21.mp4"
+  },
+  {
+    "prompt": "An English livestream bridge from product talk into a giveaway, including the giveaway rule, what the prize is, and how the audience joins.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the hosting line contains real setup information rather than a generic transition phrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the host gives enough context about the next guest, segment, or activity.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the bridge feels complete and informative instead of stopping after a superficial greeting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 22,
+    "video_name": "AT_Content_Richness_22.mp4"
+  },
+  {
+    "prompt": "中文产品介绍音频，一位讲解员介绍一款无线耳机，至少要讲到续航、降噪、佩戴体验和适用场景。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the introduction includes multiple concrete points about the product or topic rather than a slogan.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether features, context, use cases, or comparisons are present in a meaningful way.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids vague repetition and actually develops the requested subject.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 23,
+    "video_name": "AT_Content_Richness_23.mp4"
+  },
+  {
+    "prompt": "中文主题介绍音频，一位讲者介绍城市骑行的优点，至少讲到成本、通勤效率和健康收益。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the introduction includes multiple concrete points about the product or topic rather than a slogan.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether features, context, use cases, or comparisons are present in a meaningful way.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids vague repetition and actually develops the requested subject.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 24,
+    "video_name": "AT_Content_Richness_24.mp4"
+  },
+  {
+    "prompt": "中文书籍推荐音频，一位主持人介绍一本历史书，至少包含主题、作者特点和适合谁阅读。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the introduction includes multiple concrete points about the product or topic rather than a slogan.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether features, context, use cases, or comparisons are present in a meaningful way.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids vague repetition and actually develops the requested subject.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 25,
+    "video_name": "AT_Content_Richness_25.mp4"
+  },
+  {
+    "prompt": "An English product introduction for a portable projector that covers at least image quality, battery life, use cases, and one limitation or tradeoff.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the introduction includes multiple concrete points about the product or topic rather than a slogan.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether features, context, use cases, or comparisons are present in a meaningful way.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids vague repetition and actually develops the requested subject.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 26,
+    "video_name": "AT_Content_Richness_26.mp4"
+  },
+  {
+    "prompt": "An English topic introduction about urban gardening that includes what it is, why people do it, and two practical benefits or challenges.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the introduction includes multiple concrete points about the product or topic rather than a slogan.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether features, context, use cases, or comparisons are present in a meaningful way.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids vague repetition and actually develops the requested subject.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 27,
+    "video_name": "AT_Content_Richness_27.mp4"
+  },
+  {
+    "prompt": "An English book introduction that explains the book's subject, the author's angle, and who would find it useful.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the introduction includes multiple concrete points about the product or topic rather than a slogan.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether features, context, use cases, or comparisons are present in a meaningful way.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids vague repetition and actually develops the requested subject.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 28,
+    "video_name": "AT_Content_Richness_28.mp4"
+  },
+  {
+    "prompt": "中文教程音频，一位老师教大家泡一杯手冲咖啡，至少要讲到准备工具、主要步骤和一个容易出错的地方。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the instruction contains multiple actionable steps rather than a single generic command.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the order of operations and key cautions are explained clearly enough to follow.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip remains task-focused and informative instead of becoming empty filler speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 29,
+    "video_name": "AT_Content_Richness_29.mp4"
+  },
+  {
+    "prompt": "中文任务说明音频，一位组长讲清团队展示前的准备流程，至少包括分工、时间顺序和最后检查项。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the instruction contains multiple actionable steps rather than a single generic command.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the order of operations and key cautions are explained clearly enough to follow.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip remains task-focused and informative instead of becoming empty filler speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 30,
+    "video_name": "AT_Content_Richness_30.mp4"
+  },
+  {
+    "prompt": "中文舞蹈教学口令音频，一位老师教一个四拍组合动作，至少要讲出动作顺序、节奏点和身体位置提醒。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the instruction contains multiple actionable steps rather than a single generic command.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the order of operations and key cautions are explained clearly enough to follow.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip remains task-focused and informative instead of becoming empty filler speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 31,
+    "video_name": "AT_Content_Richness_31.mp4"
+  },
+  {
+    "prompt": "An English tutorial clip on making a simple omelet, with ingredients, step order, and one caution about heat or timing.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the instruction contains multiple actionable steps rather than a single generic command.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the order of operations and key cautions are explained clearly enough to follow.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip remains task-focused and informative instead of becoming empty filler speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 32,
+    "video_name": "AT_Content_Richness_32.mp4"
+  },
+  {
+    "prompt": "An English task briefing for a small team presentation, including role assignment, order of speaking, and the final checklist before going on stage.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the instruction contains multiple actionable steps rather than a single generic command.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the order of operations and key cautions are explained clearly enough to follow.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip remains task-focused and informative instead of becoming empty filler speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 33,
+    "video_name": "AT_Content_Richness_33.mp4"
+  },
+  {
+    "prompt": "An English exercise instruction clip teaching one short movement sequence, with step order, pacing, and a reminder about body position.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the instruction contains multiple actionable steps rather than a single generic command.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the order of operations and key cautions are explained clearly enough to follow.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip remains task-focused and informative instead of becoming empty filler speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 34,
+    "video_name": "AT_Content_Richness_34.mp4"
+  },
+  {
+    "prompt": "中文正式播报风格音频，一位主持人用正式新闻腔介绍一场文化活动，但内容仍要充实，至少讲清时间、地点、主题和亮点。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested style or emotion is present while the content still remains informative.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speaker provides enough concrete information instead of relying only on tone or performance style.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids shallow style imitation and still fulfills the underlying task with meaningful content.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 35,
+    "video_name": "AT_Content_Richness_35.mp4"
+  },
+  {
+    "prompt": "中文兴奋口播音频，一位主播用很有热情的语气介绍一家新开的餐厅，但不能只喊口号，至少要讲菜品特色、价格区间和适合人群。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested style or emotion is present while the content still remains informative.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speaker provides enough concrete information instead of relying only on tone or performance style.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids shallow style imitation and still fulfills the underlying task with meaningful content.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 36,
+    "video_name": "AT_Content_Richness_36.mp4"
+  },
+  {
+    "prompt": "中文严肃声明风格音频，一位发言人用严肃语气解释校园施工安排，至少要讲到原因、时间段、影响区域和绕行建议。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested style or emotion is present while the content still remains informative.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speaker provides enough concrete information instead of relying only on tone or performance style.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids shallow style imitation and still fulfills the underlying task with meaningful content.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 37,
+    "video_name": "AT_Content_Richness_37.mp4"
+  },
+  {
+    "prompt": "An English formal-broadcast style clip introducing a cultural event, but the content should still cover time, place, theme, and one program highlight.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested style or emotion is present while the content still remains informative.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speaker provides enough concrete information instead of relying only on tone or performance style.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids shallow style imitation and still fulfills the underlying task with meaningful content.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 38,
+    "video_name": "AT_Content_Richness_38.mp4"
+  },
+  {
+    "prompt": "An English excited host-style clip about a newly opened cafe, but it should still include concrete details about the menu, price range, and who it suits.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested style or emotion is present while the content still remains informative.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speaker provides enough concrete information instead of relying only on tone or performance style.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids shallow style imitation and still fulfills the underlying task with meaningful content.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 39,
+    "video_name": "AT_Content_Richness_39.mp4"
+  },
+  {
+    "prompt": "An English serious statement explaining a building repair schedule, with enough substance to cover the reason, timeline, affected area, and what people should do.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested style or emotion is present while the content still remains informative.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speaker provides enough concrete information instead of relying only on tone or performance style.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids shallow style imitation and still fulfills the underlying task with meaningful content.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 40,
+    "video_name": "AT_Content_Richness_40.mp4"
+  }
+]
