@@ -1,6 +1,6 @@
-# Metric Dimention
+# Metric Dimension
 
-这份文档是给用户和模型一起看的记录册。
+这份文档是给用户和 agent 一起看的 metric 规划记录册。
 
 用途：
 
@@ -12,7 +12,7 @@
 说明：
 
 - 当前先不看 `A.*`
-- 当前先不看 `V1 = V_Identity_Consistency`
+- 当前优先级较低的 `V_Identity_Consistency` 可暂缓
 - 已完成 metric 写“当前已包含”
 - 未完成 metric 写“建议规划”
 

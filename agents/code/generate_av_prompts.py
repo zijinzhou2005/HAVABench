@@ -10,7 +10,7 @@ What it generates:
 - `data/prompts/AV/AV_Lip_Sync.json`
 - `data/prompts/AV/AV_Speaker_Order.json`
 - `data/prompts/AV/AV_Action_Sync.json`
-- matching markdown ledgers under `agents/prompt_agent/ledgers/`
+- matching markdown ledgers under `agents/ledgers/`
 
 Important scope limit:
 - this is a metric-specific generator for the AV family
@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 AV_DIR = ROOT / "data" / "prompts" / "AV"
-LEDGER_DIR = ROOT / "agents" / "prompt_agent" / "ledgers"
+LEDGER_DIR = ROOT / "agents" / "ledgers"
 
 
 def choice_block(question: str) -> str:

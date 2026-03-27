@@ -5,10 +5,6 @@ models/
 data/videos
 .vscode/
 videogen/
-WORK_LOG.md
 scripts/
 __pycache__/
 *.pyc
-!agents/prompt_agent/scripts/
-!agents/prompt_agent/scripts/*.py
-!agents/prompt_agent/scripts/*.md
