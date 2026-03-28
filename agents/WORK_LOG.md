@@ -257,3 +257,18 @@
 - 用户要求：把这次修复更新到代码里，并让 `videogen/LTX2.3` 的 8 卡入口在 worker 失败时把报错直接打到终端，随后推送到远端，方便云端重新 `pull`。
 - 我做的事情：补强了 `videogen/LTX2.3/launch_8gpu.py`，新增失败日志尾部打印逻辑：当任一 GPU worker 非零退出时，launcher 会把对应 `gpu*.log` 的末尾若干行直接输出到 stderr，同时附上失败命令和日志路径；并把这个行为写入 `videogen/LTX2.3/README.md`，避免后续还要手动去 `runs/...` 目录排查。
 - 结果/产出：现在 `launch_8gpu.py` 不再只给出 `code=1` 这种低信息量状态，而是会把失败 worker 的关键 traceback 直接带到终端；结合前一条的默认路径修复，云端再 `pull` 之后就可以一边用 8 卡跑，一边直接在主终端看失败原因。
+
+## [2026-03-28]
+- 用户要求：把仓库中的 `.vscode/settings.json` 加入 `.gitignore`，避免这个本地 IDE 配置继续参与版本控制。
+- 我做的事情：检查了 `.gitignore` 和 Git 索引，确认虽然原先已经忽略了整个 `.vscode/` 目录，但 `settings.json` 由于历史上已被跟踪，仍会持续出现在 `git status`；随后我将忽略规则收紧为精确的 `.vscode/settings.json`，并准备把这个文件从 Git 索引中移除而不删除本地文件。
+- 结果/产出：后续 `.vscode/settings.json` 将作为纯本地文件存在，不再干扰仓库状态或进入提交。
+
+## [2026-03-28]
+- 用户要求：质疑 `videogen/LTX2.3` 生成脚本为什么默认假设仓库里就有 `repo/`，并询问是否可以把本地 clone 的 LTX 上游代码也一起推到 GitHub。
+- 我做的事情：回看了 `generate_from_json.py` 和 `ltx23_adapter.py`，确认当前默认注入 `--ltx-root videogen/LTX2.3/repo` 的假设过强，这是我此前为了本地读官方代码方便留下来的本地默认值，不适合作为跨机器复现前提；随后把逻辑改成“只有本地确实存在 `videogen/LTX2.3/repo/` 时才自动使用，否则依赖显式 `--ltx-root` 或环境变量 `LTX23_ROOT`”，并让 `--ltx-root` 自动透传给 `infer_one.py`，不再要求用户额外手写 `--repo-root`。同时更新了 `videogen/LTX2.3/README.md` 的命令示例。
+- 结果/产出：现在 LTX 源码路径不再被硬编码假设，云端如果 LTX 代码放在任意其他位置，只需要传一次 `--ltx-root /abs/path/to/LTX-Video` 即可；至于把本地 clone 的上游 repo 直接推到 benchmark 仓库，这仍不是默认推荐方案，因为会把第三方上游源码和 benchmark 自身历史绑在一起，增加仓库体积和同步成本。
+
+## [2026-03-28]
+- 用户要求：明确要求当前 benchmark 仓库本身就应该 push 上去，服务器只要 `pull` 下来就能用，不接受再额外假设某个机器上“刚好已经有 `videogen/LTX2.3/repo`”。
+- 我做的事情：检查了本地 `videogen/LTX2.3/repo`，发现总大小约 `710M`，但其中 `356M` 是上游 `.git` 历史，另外约 `354M` 是 `docs/_static` 演示 gif；真正推理所需源码和配置不到 `1MB`。因此我把 `repo/` 转成随仓库提交的源码快照：将上游 `.git` 备份移到 `/tmp/ltx23_repo_git_backup_20260328`，将 `docs/_static` 备份移到 `/tmp/ltx23_repo_docs_static_backup_20260328`，并在根 `.gitignore` 中改为只忽略 `videogen/LTX2.3/repo/docs/_static/`，不再忽略整个 `repo/`。同时把 `videogen/LTX2.3/README.md` 改成“仓库已自带可运行的 `repo/` 快照”的口径。
+- 结果/产出：后续这个 benchmark 仓库 push 上去后，服务器只要 `git pull` 就会拿到 LTX 所需的源码目录，不再依赖机器上额外单独 clone 上游仓库；同时又避免把上游完整历史和几百 MB 的演示素材塞进主仓库历史。
