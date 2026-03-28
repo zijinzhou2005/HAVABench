@@ -1,0 +1,174 @@
+# LTX2.3
+
+这是当前要接入的具体视频模型目录。
+
+如果你现在只是为了复现 `LTX2.3`，那就直接用这个目录，不需要先管统一接口。
+
+## 建议目录
+
+```text
+videogen/
+  LTX2.3/
+    README.md
+    generate_from_json.py
+    infer_one.py
+    repo/              # 本地 clone 的上游 LTX2.3 仓库，默认不进 Git
+    manifests/         # 任务清单，默认不进 Git
+    runs/              # 运行日志，默认不进 Git
+```
+
+## Clone 时注意什么
+
+- 直接 clone 到 `videogen/LTX2.3/repo/`
+- 不要 clone 到仓库根目录
+- 不要把上游 repo、权重、cache、生成视频提交进这个 benchmark 仓库
+- 最好固定一个 commit 或 tag，后面复现更稳
+- 生成结果直接落到 `data/videos/<model_name>/<metric>_<id>.mp4`
+
+示例：
+
+```bash
+git clone <official-ltx23-repo-url> videogen/LTX2.3/repo
+```
+
+## 上游最少需要改什么
+
+官方仓库的真实入口是：
+
+```bash
+python videogen/LTX2.3/repo/inference.py ...
+```
+
+但它的 `--output_path` 是“输出目录”，不是最终文件路径，而且它会自己生成文件名。
+
+所以 benchmark 这边已经提供了一个薄包装：
+
+```bash
+python videogen/LTX2.3/infer_one.py ...
+```
+
+它会：
+
+- 调官方 `repo/inference.py`
+- 在临时目录里生成视频
+- 再把结果重命名成 benchmark 需要的固定文件名
+
+因此当前不需要你再去上游 repo 里手改 `infer_hava.py`。
+
+如果你后面确实想直接改上游，也只需要让它支持：
+
+```bash
+python infer_hava.py \
+  --prompt "..." \
+  --output /abs/path/to/out.mp4 \
+  --seed 1001 \
+  --width 768 \
+  --height 512 \
+  --num-frames 97 \
+  --fps 24 \
+  --guidance-scale 3.5 \
+  --num-inference-steps 40
+```
+
+就够了。不要把 prompt JSON 解析逻辑塞进上游 repo，JSON 解析留在 benchmark 这边。
+
+## 批量脚本
+
+```bash
+python videogen/LTX2.3/generate_from_json.py --target AVT_High_Constraint
+```
+
+这条命令默认先写 manifest，不会真的跑模型。
+
+真跑时加：
+
+```bash
+python videogen/LTX2.3/generate_from_json.py \
+  --target AVT_High_Constraint \
+  --run \
+  --entry-script videogen/LTX2.3/infer_one.py
+```
+
+默认推荐的 pipeline config 是官方 README 里给的：
+
+```text
+configs/ltxv-13b-0.9.8-distilled.yaml
+```
+
+如果你服务器上用的是别的 config，可以透传给 wrapper：
+
+```bash
+python videogen/LTX2.3/generate_from_json.py \
+  --target AVT_High_Constraint \
+  --run \
+  --extra-arg=--pipeline-config \
+  --extra-arg=configs/ltxv-2b-0.9.8-distilled.yaml
+```
+
+## 8 卡并行
+
+默认推荐就是 8 卡并行，不再建议你手工单卡跑。
+
+最简单的正式入口：
+
+```bash
+python videogen/LTX2.3/launch_8gpu.py \
+  --label at_content_richness \
+  --prompt-root /你的/HAVABench/data/prompts \
+  --target AT_Content_Richness \
+  --video-dir /你的/输出文件夹
+```
+
+这条命令会：
+
+- 自动起 `8` 个独立进程
+- 默认绑定 `0,1,2,3,4,5,6,7` 这 8 张卡
+- 自动把任务分成 `8` 份
+- 每张卡只处理自己的 shard
+- 日志写到 `videogen/LTX2.3/runs/<timestamp>__<label>/gpu*.log`
+
+如果你要跑整个维度，比如 `AT`：
+
+```bash
+python videogen/LTX2.3/launch_8gpu.py \
+  --label at_all \
+  --prompt-root /你的/HAVABench/data/prompts \
+  -AT \
+  --video-dir /你的/输出文件夹
+```
+
+如果你只想先试前 `16` 条：
+
+```bash
+python videogen/LTX2.3/launch_8gpu.py \
+  --label smoke16 \
+  --prompt-root /你的/HAVABench/data/prompts \
+  --target AT_Content_Richness \
+  --video-dir /你的/输出文件夹 \
+  --limit 16
+```
+
+如果你的 GPU 编号不是 `0-7`，可以自己指定：
+
+```bash
+python videogen/LTX2.3/launch_8gpu.py \
+  --gpus 2,3,4,5,6,7,8,9 \
+  --label custom_gpus \
+  --prompt-root /你的/HAVABench/data/prompts \
+  --target AT_Content_Richness \
+  --video-dir /你的/输出文件夹
+```
+
+底层分片参数如果你想自己手动控制，也可以直接用：
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python videogen/LTX2.3/generate_from_json.py \
+  --run \
+  --target AT_Content_Richness \
+  --video-dir /你的/输出文件夹 \
+  --num-shards 8 \
+  --shard-index 0 \
+  --worker-label gpu0
+```
+
+其余卡把 `CUDA_VISIBLE_DEVICES` 和 `--shard-index` 分别改成 `1..7` 即可。

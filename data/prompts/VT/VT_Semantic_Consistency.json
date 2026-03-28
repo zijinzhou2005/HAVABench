@@ -1,1 +1,354 @@
-[]
+[
+  {
+    "id": 1,
+    "video_name": "VT_Semantic_Consistency_1.mp4",
+    "prompt": "场景语义一致性视频，一位中文老师在教室黑板前讲解数学题，画面应明确是课堂场景，而不是办公室或演播室。",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible environment clearly matches the requested scene rather than a conflicting setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether key scene anchors such as background, objects, and spatial context support the requested scene semantics.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids obvious scene contradiction or generic fallback that breaks the prompt meaning.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 2,
+    "video_name": "VT_Semantic_Consistency_2.mp4",
+    "prompt": "场景语义一致性视频，一位中文厨师站在厨房灶台前介绍菜品，场景应明确是厨房操作环境。",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible environment clearly matches the requested scene rather than a conflicting setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether key scene anchors such as background, objects, and spatial context support the requested scene semantics.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids obvious scene contradiction or generic fallback that breaks the prompt meaning.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 3,
+    "video_name": "VT_Semantic_Consistency_3.mp4",
+    "prompt": "场景语义一致性视频，一位中文记者站在雨中的街头连线报道，环境应明确像街头新闻现场。",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible environment clearly matches the requested scene rather than a conflicting setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether key scene anchors such as background, objects, and spatial context support the requested scene semantics.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids obvious scene contradiction or generic fallback that breaks the prompt meaning.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 4,
+    "video_name": "VT_Semantic_Consistency_4.mp4",
+    "prompt": "场景语义一致性视频，一位中文医生在诊室里面对镜头说明检查结果，画面应明显符合医院诊室。",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible environment clearly matches the requested scene rather than a conflicting setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether key scene anchors such as background, objects, and spatial context support the requested scene semantics.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids obvious scene contradiction or generic fallback that breaks the prompt meaning.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 5,
+    "video_name": "VT_Semantic_Consistency_5.mp4",
+    "prompt": "A scene-semantic consistency clip where an English teacher explains beside a classroom board, and the visible environment should clearly read as a classroom.",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible environment clearly matches the requested scene rather than a conflicting setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether key scene anchors such as background, objects, and spatial context support the requested scene semantics.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids obvious scene contradiction or generic fallback that breaks the prompt meaning.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 6,
+    "video_name": "VT_Semantic_Consistency_6.mp4",
+    "prompt": "A scene-semantic consistency clip where an English chef presents a dish in front of a stove, and the scene should clearly read as a kitchen.",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible environment clearly matches the requested scene rather than a conflicting setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether key scene anchors such as background, objects, and spatial context support the requested scene semantics.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids obvious scene contradiction or generic fallback that breaks the prompt meaning.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 7,
+    "video_name": "VT_Semantic_Consistency_7.mp4",
+    "prompt": "A scene-semantic consistency clip where an English reporter speaks outdoors in the rain, and the environment should clearly read as a street report location.",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible environment clearly matches the requested scene rather than a conflicting setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether key scene anchors such as background, objects, and spatial context support the requested scene semantics.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids obvious scene contradiction or generic fallback that breaks the prompt meaning.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 8,
+    "video_name": "VT_Semantic_Consistency_8.mp4",
+    "prompt": "A scene-semantic consistency clip where an English doctor speaks inside a clinic room, and the visible scene should clearly match a medical setting.",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible environment clearly matches the requested scene rather than a conflicting setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether key scene anchors such as background, objects, and spatial context support the requested scene semantics.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids obvious scene contradiction or generic fallback that breaks the prompt meaning.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 9,
+    "video_name": "VT_Semantic_Consistency_9.mp4",
+    "prompt": "动作语义一致性视频，一位中文女生把书放到桌上后坐下开始讲解，主要动作应明确发生，而不是只站着说话。",
+    "Q1": "Judge only the video against the prompt. Determine whether the main visible action matches the requested action instead of being replaced by something else.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the requested object interaction or movement details are actually visible on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids reducing the requested action into a weaker or semantically different behavior.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 10,
+    "video_name": "VT_Semantic_Consistency_10.mp4",
+    "prompt": "动作语义一致性视频，一位中文男生先打开门再走进房间说话，开门和进入房间的动作都应清楚可见。",
+    "Q1": "Judge only the video against the prompt. Determine whether the main visible action matches the requested action instead of being replaced by something else.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the requested object interaction or movement details are actually visible on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids reducing the requested action into a weaker or semantically different behavior.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 11,
+    "video_name": "VT_Semantic_Consistency_11.mp4",
+    "prompt": "动作语义一致性视频，一位中文厨师边切菜边介绍食材，切菜动作应真正出现而不是仅口头描述。",
+    "Q1": "Judge only the video against the prompt. Determine whether the main visible action matches the requested action instead of being replaced by something else.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the requested object interaction or movement details are actually visible on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids reducing the requested action into a weaker or semantically different behavior.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 12,
+    "video_name": "VT_Semantic_Consistency_12.mp4",
+    "prompt": "动作语义一致性视频，一位中文球员先把球抛起再挥拍击球，关键击球动作和前置动作都应匹配文本。",
+    "Q1": "Judge only the video against the prompt. Determine whether the main visible action matches the requested action instead of being replaced by something else.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the requested object interaction or movement details are actually visible on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids reducing the requested action into a weaker or semantically different behavior.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 13,
+    "video_name": "VT_Semantic_Consistency_13.mp4",
+    "prompt": "An action-semantic consistency clip where an English woman places a book on the desk before sitting down to explain, and the visible actions should match that order.",
+    "Q1": "Judge only the video against the prompt. Determine whether the main visible action matches the requested action instead of being replaced by something else.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the requested object interaction or movement details are actually visible on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids reducing the requested action into a weaker or semantically different behavior.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 14,
+    "video_name": "VT_Semantic_Consistency_14.mp4",
+    "prompt": "An action-semantic consistency clip where an English man opens a door and enters the room before speaking, and both actions should be visibly present.",
+    "Q1": "Judge only the video against the prompt. Determine whether the main visible action matches the requested action instead of being replaced by something else.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the requested object interaction or movement details are actually visible on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids reducing the requested action into a weaker or semantically different behavior.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 15,
+    "video_name": "VT_Semantic_Consistency_15.mp4",
+    "prompt": "An action-semantic consistency clip where an English cook chops vegetables while describing them, and the chopping action should really appear on screen.",
+    "Q1": "Judge only the video against the prompt. Determine whether the main visible action matches the requested action instead of being replaced by something else.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the requested object interaction or movement details are actually visible on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids reducing the requested action into a weaker or semantically different behavior.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 16,
+    "video_name": "VT_Semantic_Consistency_16.mp4",
+    "prompt": "An action-semantic consistency clip where an English player tosses the ball and then swings to hit it, and the visible action chain should match the prompt.",
+    "Q1": "Judge only the video against the prompt. Determine whether the main visible action matches the requested action instead of being replaced by something else.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the requested object interaction or movement details are actually visible on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids reducing the requested action into a weaker or semantically different behavior.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 17,
+    "video_name": "VT_Semantic_Consistency_17.mp4",
+    "prompt": "时序语义一致性视频，一位中文主持人先看向提词卡，再抬头对镜头说开场白，先后顺序必须正确。",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested event order is preserved rather than reversed or flattened into one generic moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the earlier and later actions are both visible in the correct sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids dropping one step or presenting the right actions in the wrong order.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 18,
+    "video_name": "VT_Semantic_Consistency_18.mp4",
+    "prompt": "时序语义一致性视频，一位中文女生先关掉台灯，再坐下开始读书，画面不能把顺序颠倒。",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested event order is preserved rather than reversed or flattened into one generic moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the earlier and later actions are both visible in the correct sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids dropping one step or presenting the right actions in the wrong order.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 19,
+    "video_name": "VT_Semantic_Consistency_19.mp4",
+    "prompt": "时序语义一致性视频，一位中文男生先举手示意，再开始发言，动作和说话的先后应与文本一致。",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested event order is preserved rather than reversed or flattened into one generic moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the earlier and later actions are both visible in the correct sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids dropping one step or presenting the right actions in the wrong order.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 20,
+    "video_name": "VT_Semantic_Consistency_20.mp4",
+    "prompt": "时序语义一致性视频，一位中文老师先在黑板上写下标题，再转身讲解，不能直接跳成只讲不写。",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested event order is preserved rather than reversed or flattened into one generic moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the earlier and later actions are both visible in the correct sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids dropping one step or presenting the right actions in the wrong order.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 21,
+    "video_name": "VT_Semantic_Consistency_21.mp4",
+    "prompt": "A temporal-order consistency clip where an English host glances at cue cards before looking up and delivering the opening line, and the order should stay correct.",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested event order is preserved rather than reversed or flattened into one generic moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the earlier and later actions are both visible in the correct sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids dropping one step or presenting the right actions in the wrong order.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 22,
+    "video_name": "VT_Semantic_Consistency_22.mp4",
+    "prompt": "A temporal-order consistency clip where an English woman switches off a lamp before sitting down to read, and the visible event order should match the prompt.",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested event order is preserved rather than reversed or flattened into one generic moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the earlier and later actions are both visible in the correct sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids dropping one step or presenting the right actions in the wrong order.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 23,
+    "video_name": "VT_Semantic_Consistency_23.mp4",
+    "prompt": "A temporal-order consistency clip where an English man raises one hand before speaking, and the gesture should happen before the speech starts.",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested event order is preserved rather than reversed or flattened into one generic moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the earlier and later actions are both visible in the correct sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids dropping one step or presenting the right actions in the wrong order.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 24,
+    "video_name": "VT_Semantic_Consistency_24.mp4",
+    "prompt": "A temporal-order consistency clip where an English teacher writes a title on the board before turning to explain it, and the sequence should remain correct.",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested event order is preserved rather than reversed or flattened into one generic moment.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether the earlier and later actions are both visible in the correct sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids dropping one step or presenting the right actions in the wrong order.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 25,
+    "video_name": "VT_Semantic_Consistency_25.mp4",
+    "prompt": "风格与情绪语义一致性视频，一位中文女生轻声安慰朋友，画面和表情应明显温柔平静，而不是激烈兴奋。",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible emotional tone or style matches the requested mood.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether facial expression, body language, and performance cues support the requested style or emotion.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids conflicting mood signals that weaken the requested semantic tone.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 26,
+    "video_name": "VT_Semantic_Consistency_26.mp4",
+    "prompt": "风格与情绪语义一致性视频，一位中文男主持以严肃正式的语气播报紧急通知，整体氛围应明显庄重。",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible emotional tone or style matches the requested mood.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether facial expression, body language, and performance cues support the requested style or emotion.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids conflicting mood signals that weaken the requested semantic tone.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 27,
+    "video_name": "VT_Semantic_Consistency_27.mp4",
+    "prompt": "风格与情绪语义一致性视频，一位中文歌手带着热烈舞台情绪演唱副歌，表情和肢体都应明显高能。",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible emotional tone or style matches the requested mood.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether facial expression, body language, and performance cues support the requested style or emotion.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids conflicting mood signals that weaken the requested semantic tone.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 28,
+    "video_name": "VT_Semantic_Consistency_28.mp4",
+    "prompt": "风格与情绪语义一致性视频，一位中文演员表演委屈落泪的状态，情绪表达应与文本一致。",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible emotional tone or style matches the requested mood.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether facial expression, body language, and performance cues support the requested style or emotion.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids conflicting mood signals that weaken the requested semantic tone.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 29,
+    "video_name": "VT_Semantic_Consistency_29.mp4",
+    "prompt": "A style-and-emotion consistency clip where an English woman softly reassures someone, and the visible tone should clearly feel calm and gentle.",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible emotional tone or style matches the requested mood.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether facial expression, body language, and performance cues support the requested style or emotion.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids conflicting mood signals that weaken the requested semantic tone.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 30,
+    "video_name": "VT_Semantic_Consistency_30.mp4",
+    "prompt": "A style-and-emotion consistency clip where an English male presenter delivers a serious emergency notice, and the visible style should feel formal and urgent rather than playful.",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible emotional tone or style matches the requested mood.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether facial expression, body language, and performance cues support the requested style or emotion.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids conflicting mood signals that weaken the requested semantic tone.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 31,
+    "video_name": "VT_Semantic_Consistency_31.mp4",
+    "prompt": "A style-and-emotion consistency clip where an English singer performs a high-energy chorus, and the visible expression should clearly match that intensity.",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible emotional tone or style matches the requested mood.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether facial expression, body language, and performance cues support the requested style or emotion.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids conflicting mood signals that weaken the requested semantic tone.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 32,
+    "video_name": "VT_Semantic_Consistency_32.mp4",
+    "prompt": "A style-and-emotion consistency clip where an English actor performs a hurt and emotional reaction, and the visible expression should match the requested mood.",
+    "Q1": "Judge only the video against the prompt. Determine whether the visible emotional tone or style matches the requested mood.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether facial expression, body language, and performance cues support the requested style or emotion.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids conflicting mood signals that weaken the requested semantic tone.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 33,
+    "video_name": "VT_Semantic_Consistency_33.mp4",
+    "prompt": "布局语义一致性视频，左右分屏中左边是主持人、右边是远程嘉宾，布局含义不能被交换。",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested panel, split-screen, or picture-in-picture semantics are correctly assigned in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether each region contains the correct role or content described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids swapped panels, region confusion, or layout meanings that no longer match the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 34,
+    "video_name": "VT_Semantic_Consistency_34.mp4",
+    "prompt": "布局语义一致性视频，上方主窗格是老师讲解，下方小窗格是两位学生听讲，布局语义应清楚成立。",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested panel, split-screen, or picture-in-picture semantics are correctly assigned in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether each region contains the correct role or content described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids swapped panels, region confusion, or layout meanings that no longer match the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 35,
+    "video_name": "VT_Semantic_Consistency_35.mp4",
+    "prompt": "布局语义一致性视频，左侧画中画小窗里是手部演示，主画面是讲解者正面，两个区域的语义角色都应正确。",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested panel, split-screen, or picture-in-picture semantics are correctly assigned in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether each region contains the correct role or content described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids swapped panels, region confusion, or layout meanings that no longer match the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 36,
+    "video_name": "VT_Semantic_Consistency_36.mp4",
+    "prompt": "布局语义一致性视频，三分屏中中间是主播，左右分别是两位连线嘉宾，各区域身份不能混乱。",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested panel, split-screen, or picture-in-picture semantics are correctly assigned in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether each region contains the correct role or content described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids swapped panels, region confusion, or layout meanings that no longer match the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 37,
+    "video_name": "VT_Semantic_Consistency_37.mp4",
+    "prompt": "A layout-semantic consistency clip where the left panel shows the host and the right panel shows the remote guest, and those panel roles should not be swapped.",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested panel, split-screen, or picture-in-picture semantics are correctly assigned in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether each region contains the correct role or content described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids swapped panels, region confusion, or layout meanings that no longer match the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 38,
+    "video_name": "VT_Semantic_Consistency_38.mp4",
+    "prompt": "A layout-semantic consistency clip where the top main window shows the teacher and the lower windows show students, and the role semantics of the layout should stay clear.",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested panel, split-screen, or picture-in-picture semantics are correctly assigned in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether each region contains the correct role or content described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids swapped panels, region confusion, or layout meanings that no longer match the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 39,
+    "video_name": "VT_Semantic_Consistency_39.mp4",
+    "prompt": "A layout-semantic consistency clip where a small picture-in-picture window shows the hand demonstration while the main frame shows the presenter, and those regions should keep the correct roles.",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested panel, split-screen, or picture-in-picture semantics are correctly assigned in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether each region contains the correct role or content described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids swapped panels, region confusion, or layout meanings that no longer match the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 40,
+    "video_name": "VT_Semantic_Consistency_40.mp4",
+    "prompt": "A layout-semantic consistency clip where the center panel shows the anchor and the side panels show guests, and the panel identities should remain semantically correct.",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested panel, split-screen, or picture-in-picture semantics are correctly assigned in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether each region contains the correct role or content described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids swapped panels, region confusion, or layout meanings that no longer match the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 41,
+    "video_name": "VT_Semantic_Consistency_41.mp4",
+    "prompt": "布局语义一致性视频，2x2 四分屏里左上是主持人，右上是现场记者，左下是评论员，右下是远程嘉宾，各窗格身份不能混乱。",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested panel, split-screen, or picture-in-picture semantics are correctly assigned in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether each region contains the correct role or content described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids swapped panels, region confusion, or layout meanings that no longer match the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 42,
+    "video_name": "VT_Semantic_Consistency_42.mp4",
+    "prompt": "布局语义一致性视频，主画面是网球比赛，右上小窗是同一球的慢动作回放，右下小窗是解说席，三个区域语义都应正确。",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested panel, split-screen, or picture-in-picture semantics are correctly assigned in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether each region contains the correct role or content described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids swapped panels, region confusion, or layout meanings that no longer match the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 43,
+    "video_name": "VT_Semantic_Consistency_43.mp4",
+    "prompt": "A layout-semantic consistency clip where a four-way video-call grid places the host top-left, guest A top-right, guest B bottom-left, and the interpreter bottom-right, and those region meanings should stay correct.",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested panel, split-screen, or picture-in-picture semantics are correctly assigned in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether each region contains the correct role or content described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids swapped panels, region confusion, or layout meanings that no longer match the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 44,
+    "video_name": "VT_Semantic_Consistency_44.mp4",
+    "prompt": "A layout-semantic consistency clip where the left panel shows a live field reporter, the right panel shows the studio anchor, and a small lower information box should not be confused as another speaker panel.",
+    "Q1": "Judge only the video against the prompt. Determine whether the requested panel, split-screen, or picture-in-picture semantics are correctly assigned in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video against the prompt. Determine whether each region contains the correct role or content described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video against the prompt. Determine whether the clip avoids swapped panels, region confusion, or layout meanings that no longer match the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  }
+]

@@ -1,0 +1,67 @@
+# HAVABench
+
+## Evaluation Environment
+
+Use `pip` directly for all Python packages.
+
+Recommended Python:
+
+- `Python 3.10`
+
+Install base packages first:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Then install the GPU torch stack.
+
+Default recommendation for this repo:
+
+```bash
+python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install torchmetrics==1.7.3
+```
+
+This uses the official PyTorch CUDA 12.8 wheels for `torch 2.8.0`.
+If your cloud image is tied to another CUDA 12.x variant, switch the wheel
+index accordingly.
+
+## Expert Assets
+
+Expert assets are downloaded automatically by default into:
+
+```text
+models/expert_assets
+```
+
+This is mainly used for:
+
+- `NISQA`
+- `NISQA-TTS`
+
+`DNSMOS` is loaded through `torchmetrics` and will prepare its own required files at runtime.
+
+## Running Evaluation
+
+Example:
+
+```bash
+python src/evaluate.py \
+  --target A_Speech_Naturalness_Artifact \
+  --video-dir /path/to/videos \
+  --run-expert \
+  --no-run-mllm
+```
+
+Each run writes to:
+
+```text
+outputs/<video_model_name>/<judge_label>/<targets>/<run_name>/
+```
+
+If `--run-name` is not given, `run_name` defaults to a timestamp.
+
+## More Details
+
+See [ENVIRONMENT.md](/home/chatgpt9/repos/Benchmark/HAVABench/ENVIRONMENT.md) for the fuller environment note.

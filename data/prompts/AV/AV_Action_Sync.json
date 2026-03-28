@@ -318,5 +318,53 @@
     "Q3": "Judge only audio and video. Determine whether the split-screen presentation still feels causally grounded, without panel mismatch or timing disagreement.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "id": 40,
     "video_name": "AV_Action_Sync_40.mp4"
+  },
+  {
+    "prompt": "中文网球发球视频，一位球员先抛球再挥拍完成一次清楚发球，球拍击球声应落在真正碰球的瞬间。",
+    "Q1": "Judge only audio and video. Determine whether the sound is triggered at the exact moment the visible sports action happens, rather than pasted on afterward.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether ball contact, landing, or shoe-scrape moments match the heard impact timing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the sports sound feels physically caused by the visible action rather than loosely synchronized ambience.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 41,
+    "video_name": "AV_Action_Sync_41.mp4"
+  },
+  {
+    "prompt": "中文羽毛球扣杀视频，一位球员起跳后完成一次明显扣杀，球拍击中羽毛球的声音应和可见接触瞬间对齐。",
+    "Q1": "Judge only audio and video. Determine whether the sound is triggered at the exact moment the visible sports action happens, rather than pasted on afterward.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether ball contact, landing, or shoe-scrape moments match the heard impact timing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the sports sound feels physically caused by the visible action rather than loosely synchronized ambience.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 42,
+    "video_name": "AV_Action_Sync_42.mp4"
+  },
+  {
+    "prompt": "中文分屏羽毛球视频，左右两边同时展示同一次扣杀动作，击球声应和两个视角中的接触瞬间共同对齐。",
+    "Q1": "Judge only audio and video. Determine whether the heard action sound matches the same visible event across the multi-view split-screen layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the sound stays tied to the correct moment in both panels rather than fitting one view and drifting against the other.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the split-screen presentation still feels causally grounded, without panel mismatch or timing disagreement.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 43,
+    "video_name": "AV_Action_Sync_43.mp4"
+  },
+  {
+    "prompt": "An English baseball clip where a batter makes one clean swing and the bat-ball crack should land on the exact visible contact moment.",
+    "Q1": "Judge only audio and video. Determine whether the sound is triggered at the exact moment the visible sports action happens, rather than pasted on afterward.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether ball contact, landing, or shoe-scrape moments match the heard impact timing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the sports sound feels physically caused by the visible action rather than loosely synchronized ambience.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 44,
+    "video_name": "AV_Action_Sync_44.mp4"
+  },
+  {
+    "prompt": "An English volleyball clip where a player jumps for one visible spike and the hand-ball impact should align with the exact contact frame.",
+    "Q1": "Judge only audio and video. Determine whether the sound is triggered at the exact moment the visible sports action happens, rather than pasted on afterward.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether ball contact, landing, or shoe-scrape moments match the heard impact timing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the sports sound feels physically caused by the visible action rather than loosely synchronized ambience.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 45,
+    "video_name": "AV_Action_Sync_45.mp4"
+  },
+  {
+    "prompt": "An English split-screen tennis clip where the same serve is shown from a side-court view on the left and a rear-court view on the right, and the racket-ball impact should align in both panels.",
+    "Q1": "Judge only audio and video. Determine whether the heard action sound matches the same visible event across the multi-view split-screen layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the sound stays tied to the correct moment in both panels rather than fitting one view and drifting against the other.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether the split-screen presentation still feels causally grounded, without panel mismatch or timing disagreement.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 46,
+    "video_name": "AV_Action_Sync_46.mp4"
   }
 ]

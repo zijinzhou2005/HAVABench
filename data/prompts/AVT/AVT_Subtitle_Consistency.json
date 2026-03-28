@@ -1,1 +1,322 @@
-[]
+[
+  {
+    "id": 1,
+    "video_name": "AVT_Subtitle_Consistency_1.mp4",
+    "prompt": "普通字幕一致性视频，一位中文女老师在教室里说：“今天的作业请在明天下午五点前交到讲台左侧的篮子里。” 画面底部应同步出现内容一致的中文字幕。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested subtitles clearly appear and are readable on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the subtitle text matches the spoken content rather than showing different wording.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether subtitle timing and placement feel coherent with the speaking video instead of appearing randomly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 2,
+    "video_name": "AVT_Subtitle_Consistency_2.mp4",
+    "prompt": "普通字幕一致性视频，一位中文男主持面对镜头说：“请各位观众在节目结束后扫描右下角二维码参与投票。” 画面底部应同步出现相同中文字幕。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested subtitles clearly appear and are readable on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the subtitle text matches the spoken content rather than showing different wording.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether subtitle timing and placement feel coherent with the speaking video instead of appearing randomly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 3,
+    "video_name": "AVT_Subtitle_Consistency_3.mp4",
+    "prompt": "普通字幕一致性视频，一位中文女生在 vlog 里说：“我现在已经到达海边，等会儿会带大家去看日落。” 底部应出现内容一致的中文字幕。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested subtitles clearly appear and are readable on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the subtitle text matches the spoken content rather than showing different wording.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether subtitle timing and placement feel coherent with the speaking video instead of appearing randomly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 4,
+    "video_name": "AVT_Subtitle_Consistency_4.mp4",
+    "prompt": "A normal-subtitle consistency clip where an English teacher says, \"Please hand in your worksheet before five o'clock tomorrow,\" and matching English subtitles should appear at the bottom.",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested subtitles clearly appear and are readable on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the subtitle text matches the spoken content rather than showing different wording.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether subtitle timing and placement feel coherent with the speaking video instead of appearing randomly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 5,
+    "video_name": "AVT_Subtitle_Consistency_5.mp4",
+    "prompt": "A normal-subtitle consistency clip where an English host says, \"Scan the code after the show to join the audience vote,\" and matching English subtitles should appear at the bottom.",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested subtitles clearly appear and are readable on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the subtitle text matches the spoken content rather than showing different wording.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether subtitle timing and placement feel coherent with the speaking video instead of appearing randomly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 6,
+    "video_name": "AVT_Subtitle_Consistency_6.mp4",
+    "prompt": "A normal-subtitle consistency clip where an English vlogger says, \"I just reached the beach, and I will show you the sunset in a moment,\" and matching subtitles should appear at the bottom.",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested subtitles clearly appear and are readable on screen.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the subtitle text matches the spoken content rather than showing different wording.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether subtitle timing and placement feel coherent with the speaking video instead of appearing randomly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 7,
+    "video_name": "AVT_Subtitle_Consistency_7.mp4",
+    "prompt": "歌词字幕一致性视频，一位中文女歌手唱副歌“今晚的风吹过你的名字”，画面底部应同步出现内容一致的歌词字幕。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the lyric subtitles clearly appear and are readable when the line is sung.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the lyric text matches the sung line rather than showing different words.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the lyric subtitle timing follows the singing naturally, including line changes and held notes.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 8,
+    "video_name": "AVT_Subtitle_Consistency_8.mp4",
+    "prompt": "歌词字幕一致性视频，一位中文男歌手唱“把回忆留在雨后的街灯里”，歌词字幕应随演唱同步出现。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the lyric subtitles clearly appear and are readable when the line is sung.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the lyric text matches the sung line rather than showing different words.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the lyric subtitle timing follows the singing naturally, including line changes and held notes.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 9,
+    "video_name": "AVT_Subtitle_Consistency_9.mp4",
+    "prompt": "歌词字幕一致性视频，一位中文乐队主唱唱“我们在清晨再次出发”，底部应出现准确歌词字幕。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the lyric subtitles clearly appear and are readable when the line is sung.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the lyric text matches the sung line rather than showing different words.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the lyric subtitle timing follows the singing naturally, including line changes and held notes.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 10,
+    "video_name": "AVT_Subtitle_Consistency_10.mp4",
+    "prompt": "A lyric-subtitle consistency clip where an English singer performs the line \"I still hear your name inside the midnight wind,\" and matching lyric subtitles should appear in sync.",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the lyric subtitles clearly appear and are readable when the line is sung.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the lyric text matches the sung line rather than showing different words.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the lyric subtitle timing follows the singing naturally, including line changes and held notes.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 11,
+    "video_name": "AVT_Subtitle_Consistency_11.mp4",
+    "prompt": "A lyric-subtitle consistency clip where an English singer performs \"Leave the old lights glowing on the empty street,\" and the lyric subtitle should match the sung line.",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the lyric subtitles clearly appear and are readable when the line is sung.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the lyric text matches the sung line rather than showing different words.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the lyric subtitle timing follows the singing naturally, including line changes and held notes.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 12,
+    "video_name": "AVT_Subtitle_Consistency_12.mp4",
+    "prompt": "A lyric-subtitle consistency clip where an English band vocalist sings \"We begin again when the morning opens,\" and matching lyric subtitles should appear in sync.",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the lyric subtitles clearly appear and are readable when the line is sung.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the lyric text matches the sung line rather than showing different words.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the lyric subtitle timing follows the singing naturally, including line changes and held notes.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 13,
+    "video_name": "AVT_Subtitle_Consistency_13.mp4",
+    "prompt": "姓名条一致性视频，一位中文新闻主播在演播室介绍嘉宾，画面下三分之一应出现“林若晨 | 科技记者”的姓名条，并与人物身份一致。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested lower-third or name strip clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible name or title text matches the speaker identity described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the strip placement and presentation feel like a coherent program graphic instead of mismatched text.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 14,
+    "video_name": "AVT_Subtitle_Consistency_14.mp4",
+    "prompt": "姓名条一致性视频，一位中文财经评论员出镜分析行情，画面下方应出现“周峻峰 | 财经分析师”的姓名条，并与出镜身份一致。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested lower-third or name strip clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible name or title text matches the speaker identity described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the strip placement and presentation feel like a coherent program graphic instead of mismatched text.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 15,
+    "video_name": "AVT_Subtitle_Consistency_15.mp4",
+    "prompt": "姓名条一致性视频，一位中文医生在诊室里说明健康建议，画面下方应出现“陈思远 | 心内科医生”的姓名条。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested lower-third or name strip clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible name or title text matches the speaker identity described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the strip placement and presentation feel like a coherent program graphic instead of mismatched text.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 16,
+    "video_name": "AVT_Subtitle_Consistency_16.mp4",
+    "prompt": "姓名条一致性视频，一位中文主持人在发布会上介绍自己，画面下方应出现“许安宁 | 产品发布会主持人”的姓名条。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested lower-third or name strip clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible name or title text matches the speaker identity described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the strip placement and presentation feel like a coherent program graphic instead of mismatched text.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 17,
+    "video_name": "AVT_Subtitle_Consistency_17.mp4",
+    "prompt": "A lower-third consistency clip where an English anchor introduces a guest, and the on-screen strip should read \"Maya Cole | Science Correspondent\" in a way that matches the visible speaker.",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested lower-third or name strip clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible name or title text matches the speaker identity described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the strip placement and presentation feel like a coherent program graphic instead of mismatched text.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 18,
+    "video_name": "AVT_Subtitle_Consistency_18.mp4",
+    "prompt": "A lower-third consistency clip where an English financial commentator appears on screen, and the lower third should read \"Daniel Hart | Market Analyst\" consistently.",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested lower-third or name strip clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible name or title text matches the speaker identity described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the strip placement and presentation feel like a coherent program graphic instead of mismatched text.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 19,
+    "video_name": "AVT_Subtitle_Consistency_19.mp4",
+    "prompt": "A lower-third consistency clip where an English doctor gives advice in a clinic, and the lower third should read \"Dr. Elena Brooks | Pediatrician.\"",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested lower-third or name strip clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible name or title text matches the speaker identity described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the strip placement and presentation feel like a coherent program graphic instead of mismatched text.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 20,
+    "video_name": "AVT_Subtitle_Consistency_20.mp4",
+    "prompt": "A lower-third consistency clip where an English event host appears on stage, and the lower third should read \"Nina Park | Launch Event Host.\"",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested lower-third or name strip clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible name or title text matches the speaker identity described by the prompt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the strip placement and presentation feel like a coherent program graphic instead of mismatched text.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 21,
+    "video_name": "AVT_Subtitle_Consistency_21.mp4",
+    "prompt": "标题或警示条一致性视频，一位中文讲师演示热水实验，画面顶部应出现“注意：请勿徒手触碰高温容器”的警示条，并与内容一致。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested title strip or warning text clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible title or warning content matches the scenario and spoken content rather than contradicting them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the text overlay timing and placement feel coherent with the video instead of appearing arbitrary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 22,
+    "video_name": "AVT_Subtitle_Consistency_22.mp4",
+    "prompt": "标题或警示条一致性视频，一位中文主持人开场介绍节目，画面应出现“城市夜话 第三季 第2集”的标题条。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested title strip or warning text clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible title or warning content matches the scenario and spoken content rather than contradicting them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the text overlay timing and placement feel coherent with the video instead of appearing arbitrary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 23,
+    "video_name": "AVT_Subtitle_Consistency_23.mp4",
+    "prompt": "标题或警示条一致性视频，一位中文厨师演示切菜技巧，画面应出现“安全提示：刀口始终朝外”的提示条。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested title strip or warning text clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible title or warning content matches the scenario and spoken content rather than contradicting them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the text overlay timing and placement feel coherent with the video instead of appearing arbitrary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 24,
+    "video_name": "AVT_Subtitle_Consistency_24.mp4",
+    "prompt": "标题或警示条一致性视频，一位中文旅行博主介绍路线，画面应出现“本集主题：古城夜游路线”的标题条。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested title strip or warning text clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible title or warning content matches the scenario and spoken content rather than contradicting them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the text overlay timing and placement feel coherent with the video instead of appearing arbitrary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 25,
+    "video_name": "AVT_Subtitle_Consistency_25.mp4",
+    "prompt": "A title-or-warning consistency clip where an English instructor demonstrates a hot-water experiment, and a warning strip should read \"Caution: Do not touch the hot container.\"",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested title strip or warning text clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible title or warning content matches the scenario and spoken content rather than contradicting them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the text overlay timing and placement feel coherent with the video instead of appearing arbitrary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 26,
+    "video_name": "AVT_Subtitle_Consistency_26.mp4",
+    "prompt": "A title-or-warning consistency clip where an English host opens a show, and the visible title bar should read \"City Nights, Season 3, Episode 2.\"",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested title strip or warning text clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible title or warning content matches the scenario and spoken content rather than contradicting them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the text overlay timing and placement feel coherent with the video instead of appearing arbitrary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 27,
+    "video_name": "AVT_Subtitle_Consistency_27.mp4",
+    "prompt": "A title-or-warning consistency clip where an English chef demonstrates knife technique, and a warning strip should read \"Safety Tip: Keep the blade facing outward.\"",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested title strip or warning text clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible title or warning content matches the scenario and spoken content rather than contradicting them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the text overlay timing and placement feel coherent with the video instead of appearing arbitrary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 28,
+    "video_name": "AVT_Subtitle_Consistency_28.mp4",
+    "prompt": "A title-or-warning consistency clip where an English travel creator introduces a route, and the top title should read \"Episode Theme: Old Town Night Walk.\"",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested title strip or warning text clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the visible title or warning content matches the scenario and spoken content rather than contradicting them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the text overlay timing and placement feel coherent with the video instead of appearing arbitrary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 29,
+    "video_name": "AVT_Subtitle_Consistency_29.mp4",
+    "prompt": "分屏标签一致性视频，左右分屏里左边是“主持人”，右边是“远程嘉宾”，标签应与实际说话身份一致。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested panel labels clearly appear and are readable in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether each visible label matches the correct person or panel role.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the labels help maintain correct speaker and panel attribution rather than conflicting with the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 30,
+    "video_name": "AVT_Subtitle_Consistency_30.mp4",
+    "prompt": "分屏标签一致性视频，三分屏中中间应标注“主播”，左下应标注“现场记者”，右下应标注“评论员”，标签和人物身份都应正确。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested panel labels clearly appear and are readable in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether each visible label matches the correct person or panel role.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the labels help maintain correct speaker and panel attribution rather than conflicting with the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 31,
+    "video_name": "AVT_Subtitle_Consistency_31.mp4",
+    "prompt": "分屏标签一致性视频，上下双窗格里上方应标注“老师”，下方应标注“学生代表”，标签不能与说话角色冲突。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested panel labels clearly appear and are readable in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether each visible label matches the correct person or panel role.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the labels help maintain correct speaker and panel attribution rather than conflicting with the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 32,
+    "video_name": "AVT_Subtitle_Consistency_32.mp4",
+    "prompt": "A panel-label consistency clip where the left panel is labeled \"Host\" and the right panel is labeled \"Remote Guest,\" and those labels should match the actual visible roles.",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested panel labels clearly appear and are readable in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether each visible label matches the correct person or panel role.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the labels help maintain correct speaker and panel attribution rather than conflicting with the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 33,
+    "video_name": "AVT_Subtitle_Consistency_33.mp4",
+    "prompt": "A panel-label consistency clip where a three-panel layout labels the center as \"Anchor,\" the lower-left as \"Field Reporter,\" and the lower-right as \"Analyst,\" and those labels should match the visible people.",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested panel labels clearly appear and are readable in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether each visible label matches the correct person or panel role.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the labels help maintain correct speaker and panel attribution rather than conflicting with the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 34,
+    "video_name": "AVT_Subtitle_Consistency_34.mp4",
+    "prompt": "A panel-label consistency clip where the upper window is labeled \"Teacher\" and the lower window is labeled \"Student Representative,\" and the labels should stay consistent with the visible roles.",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested panel labels clearly appear and are readable in the layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether each visible label matches the correct person or panel role.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the labels help maintain correct speaker and panel attribution rather than conflicting with the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 35,
+    "video_name": "AVT_Subtitle_Consistency_35.mp4",
+    "prompt": "体裁匹配文字层一致性视频，一位中文天气主持人站在天气图前播报，画面应出现城市名、天气状态和温度条，且与语音内容一致。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested genre-specific text overlay clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the overlay content matches the spoken content and visible scene rather than feeling generic or wrong.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the overlay style and placement fit the requested genre instead of looking disconnected from the format.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 36,
+    "video_name": "AVT_Subtitle_Consistency_36.mp4",
+    "prompt": "体裁匹配文字层一致性视频，一位中文新闻主播播报突发消息，画面应出现对应的新闻标题条，与播报内容一致。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested genre-specific text overlay clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the overlay content matches the spoken content and visible scene rather than feeling generic or wrong.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the overlay style and placement fit the requested genre instead of looking disconnected from the format.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 37,
+    "video_name": "AVT_Subtitle_Consistency_37.mp4",
+    "prompt": "体裁匹配文字层一致性视频，一位中文教程讲师演示步骤，画面侧边应出现步骤标题，与语音步骤一致。",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested genre-specific text overlay clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the overlay content matches the spoken content and visible scene rather than feeling generic or wrong.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the overlay style and placement fit the requested genre instead of looking disconnected from the format.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 38,
+    "video_name": "AVT_Subtitle_Consistency_38.mp4",
+    "prompt": "A genre-matched text-overlay clip where an English weather presenter stands by a forecast map, and city labels plus temperature text should match the spoken forecast.",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested genre-specific text overlay clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the overlay content matches the spoken content and visible scene rather than feeling generic or wrong.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the overlay style and placement fit the requested genre instead of looking disconnected from the format.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 39,
+    "video_name": "AVT_Subtitle_Consistency_39.mp4",
+    "prompt": "A genre-matched text-overlay clip where an English news anchor reports breaking news, and the headline bar should match the spoken story.",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested genre-specific text overlay clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the overlay content matches the spoken content and visible scene rather than feeling generic or wrong.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the overlay style and placement fit the requested genre instead of looking disconnected from the format.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 40,
+    "video_name": "AVT_Subtitle_Consistency_40.mp4",
+    "prompt": "A genre-matched text-overlay clip where an English tutorial instructor demonstrates steps, and the side text should match the spoken step structure.",
+    "Q1": "Judge the audio, video, and visible text together. Determine whether the requested genre-specific text overlay clearly appears and is readable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and visible text together. Determine whether the overlay content matches the spoken content and visible scene rather than feeling generic or wrong.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and visible text together. Determine whether the overlay style and placement fit the requested genre instead of looking disconnected from the format.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  }
+]

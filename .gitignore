@@ -4,7 +4,17 @@ VBench/
 models/
 data/videos
 .vscode/
-videogen/
 scripts/
 __pycache__/
 *.pyc
+.cache/
+
+# videogen source is tracked, but vendor repos and runtime artifacts are local-only
+videogen/vendor/
+videogen/manifests/
+videogen/runs/
+videogen/__pycache__/
+videogen/*.local.json
+videogen/LTX2.3/repo/
+videogen/LTX2.3/manifests/
+videogen/LTX2.3/runs/

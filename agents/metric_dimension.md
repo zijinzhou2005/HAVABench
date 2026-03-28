@@ -1,483 +1,353 @@
-# Metric Dimension
+# Metric Prompt Map
 
-这份文档是给用户和 agent 一起看的 metric 规划记录册。
+这份文档不是工程内部 planning 备忘录，而是“prompt 地图”。
 
-用途：
+阅读方式：
 
-- 记录每个 metric 该有哪些 prompt 类别
-- 记录每个类别大概多少条
-- 记录当前已经写进 JSON 的内容
-- 记录后续 metric 的规划
+- 先按六个维度看：`A / V / AV / AT / VT / AVT`
+- 每个 metric 下面先写“这个 metric 在测什么”
+- 再写“当前 prompt 实际分成哪几类”
+- 条数默认按当前 JSON 统计，不是未来计划数
 
-说明：
+如果你要看具体 prompt 文本，再去对应的 `data/prompts/*.json`。
 
-- 当前先不看 `A.*`
-- 当前优先级较低的 `V_Identity_Consistency` 可暂缓
-- 已完成 metric 写“当前已包含”
-- 未完成 metric 写“建议规划”
+## 1. A Audio Quality
 
-## 1. 全局轴
+### `A_Speech_Naturalness_Artifact`
 
-内容类型：
+- 总数：`40`
+- 语言：中文 `20`，英文 `20`
+- 这个 metric 在测什么：
+  - 人声整体是否自然、连贯、像真人
+  - 有没有明显拼接感、断裂感、机械感、合成感或失真
+- 当前 prompt 类别：
+  - 日常单人自然说话 `8`
+    - 自我介绍、日常安排、生活分享、轻松评论
+  - 教学与较完整陈述 `8`
+    - 老师讲解、课堂回答、长一点的完整表达
+  - 职业口播与工作沟通 `8`
+    - 记者口播、会议说明、较正式介绍、办公室解释
+  - 情绪化但仍应自然的人声表达 `8`
+    - 安慰、劝说、真诚回忆、轻笑、较强情绪
+  - 轻条件变化下的自然说话 `8`
+    - 街头环境、远场、边走边说、较长自然回答
 
-- `Talking`
-- `Singing`
-- `Dancing`
-- `Playing`
-- `Nonverbal`
-- `action`
-- `acting`
+### `A_Special_Audio`
 
-呈现格式：
+- 总数：`56`
+- 语言：中文 `28`，英文 `28`
+- 这个 metric 在测什么：
+  - 特殊采集条件下的人声是否仍然真实可辨
+  - 重点看环境声、遮挡、距离、回声、说话状态组合
+- 当前 prompt 类别：
+  - 轻声 / 耳语 / 音量切换 `4`
+    - 耳语、压低声音、耳语切回正常音量
+  - 远场 / 空间反射 / 空旷环境 `14`
+    - 远距离说话、空教室、空旷大厅、走廊、房间另一头
+  - 风 / 雨 / 雷声等强环境干扰 `12`
+    - 户外风噪、雨声、雷声、山路行走
+  - 隔门 / 遮挡条件说话 `6`
+    - 隔门说话、门板阻隔、小声询问
+  - 多人声与复杂背景中的主说话人 `8`
+    - 路边采访、课堂后排讨论、商场、直播或教室多声源
+  - 特殊说话状态 `12`
+    - 快语速、慢语速、哭腔、压怒、笑着说、跑后喘息
 
-- `single_view`
-- `shared_frame`
-- `panel_layout`
-- `multi_shot_sequence`
-- `split_screen_same_scene_multiview`
-- `split_screen_multi_scene_parallel`
-- `split_screen_instruction_or_comparison`
-- `picture_in_picture`
+### `A_Timbre_Correctness`
 
-## 2. 屏幕文字 / 字幕归属
+- 总数：`49`
+- 语言：中文 `26`，英文 `23`
+- 这个 metric 在测什么：
+  - 声音本身的“人设和物理来源”对不对
+  - 重点看年龄、性别、职业、情绪状态，以及非语音声源的材质感
+- 当前 prompt 类别：
+  - 年龄段 / 性别阶段人声 `17`
+    - 儿童、青少年、年轻成人、中年、老年
+  - 职业角色音色 `8`
+    - 老师、主持人、记者、客服
+  - 特殊生理或情绪状态 `14`
+    - 轻声哄睡、运动后喘息、喊叫、笑出声、哭腔、鼻音感冒
+  - 乐器 / 材质 / 非语音声源 `10`
+    - 钢琴、木吉他、鼓掌、翻书、木地板脚步
 
-主 metric：
+## 2. V Video Quality
 
-- `AVT_Subtitle_Consistency`
+### `V_Identity_Consistency`
 
-次相关 metric：
-
-- `VT_Video_Format`
-- `VT_Semantic_Consistency`
-- `AVT_High_Constraint`
-- `AVT_Complex_Scene`
-
-说明：
-
-- 已完成的 `AV` 三个 metric 不是用来主测字幕的。
-
-## 3. 已完成 Metric
+- 总数：`40`
+- 语言：中文 `20`，英文 `20`
+- 这个 metric 在测什么：
+  - 同一个人从头到尾是不是同一张脸、同一套身份锚点
+  - 重点看表情变化、转头、遮挡、运动、长时长下的人脸和外观是否漂
+- 当前 prompt 类别：
+  - 正面单人稳定镜头 `8`
+    - 自我介绍、办公口播、老师讲解、主播播报
+  - 表情变化 `8`
+    - 平静到微笑、认真到大笑、惊喜反应
+  - 姿态 / 视角变化 `8`
+    - 低头再抬头、正脸到半侧脸、回头看黑板
+  - 运动 / 遮挡 `8`
+    - 边走边说、起身、抬手挡脸、头发遮挡
+  - 长时长与强身份锚点 `8`
+    - 长时间说话、眼镜、强服装锚点、老年身份
 
 ### `V_Structure_Stability`
 
-状态：
-
-- 已完成
-- 当前总数：40
-
-当前已包含的类别：
-
-- `talking_face_closeup` `8` 条：镜头前讲解、采访回答、主持口播，重点看嘴、牙齿、眼睛、下巴局部稳定。
-- `singing_mouth_stress` `8` 条：长音、大张口、高音、表情变化，重点看嘴型、牙齿、下巴连接。
-- `playing_hand_contact` `8` 条：钢琴、吉他、小提琴、古筝、鼓、贝斯、琵琶、合成器，重点看手指数量、手型、与乐器接触。
-- `dance_joint_stress` `8` 条：全身舞蹈、转身、伸臂、跨步、高速动作，重点看关节和四肢结构。
-- `nonverbal_face_or_object` `8` 条：抽泣、强表情、开罐、持物施力、拍手、触脸、门把手接触等，重点看脸部局部或手与物体接触。
-
-当前 prompt 架构：
-
-- 近景脸部口部类
-- 近景表情类
-- 手部近景 + 乐器接触类
-- 全身高速动作类
-- 手-物体施力类
+- 总数：`40`
+- 这个 metric 在测什么：
+  - 身体局部和物体接触结构是否稳定，不崩、不多肢、不扭曲
+- 当前 prompt 类别：
+  - 近景脸部结构稳定 `8`
+    - 嘴、牙齿、眼睛、下巴局部
+  - 演唱张口压力测试 `8`
+    - 长音、大张口、高音、强表情
+  - 手部与乐器接触 `8`
+    - 钢琴、吉他、小提琴、古筝、鼓等
+  - 舞蹈关节与四肢结构 `8`
+    - 转身、跨步、伸臂、高速动作
+  - 非语言局部与手物接触 `8`
+    - 拍手、触脸、开罐、施力、门把手
 
 ### `V_Camera_Transition`
 
-状态：
-
-- 已完成
-- 当前总数：40
-
-当前已包含的类别：
-
-- `talking_camera_grammar` `8` 条：采访、新闻、天气、vlog、课堂讲解等 talking 体裁镜头。
-- `singing_stage_camera` `8` 条：舞台低机位、跟拍、远景到近景、演唱会导播切换。
-- `playing_performance_camera` `8` 条：演奏中景、手部特写切换、俯拍、跟拍、推近。
-- `dance_camera_grammar` `8` 条：全景、横移、俯拍、跟随、舞台切镜。
-- `split_screen_hard_cases` `4` 条：当前明确加入了分屏多机位 / remote panel hard case。
-- `action_or_acting_support` `4` 条：体育、开门动作、表演类镜头补充样本。
-
-当前 prompt 架构：
-
-- 单镜头平移 / 推进 / 跟拍
-- 双镜头或多镜头切换
-- 同场景多机位分屏
-- 不同场景并列分屏
-- 典型节目或表演镜头语法
-
-当前分屏补充：
-
-- `split_screen_same_scene_multiview` `3` 条
-- `split_screen_multi_scene_parallel` `1` 条
-
-当前呈现格式：
-
-- `single_view` `20`
-- `multi_shot_sequence` `16`
-- `split_screen_same_scene_multiview` `3`
-- `split_screen_multi_scene_parallel` `1`
+- 总数：`44`
+- 这个 metric 在测什么：
+  - 镜头运动和切换是否像真实摄影机，而不是漂、跳、瞬移
+- 当前 prompt 类别：
+  - talking 镜头语法 `8`
+    - 采访、新闻、天气、vlog、课堂讲解
+  - 舞台演唱镜头 `8`
+    - 低机位、推近、导播切换、远景到近景
+  - 演奏镜头 `8`
+    - 俯拍、手部特写切换、侧前跟拍
+  - 舞蹈镜头 `8`
+    - 全景、横移、俯拍、跟随、节目式切镜
+  - hard case 补充 `12`
+    - split-screen、多机位、四窗格远程连线、体育转播切换、开门动作、表演类镜头
 
 ### `V_Motion_Continuity`
 
-状态：
+- 总数：`44`
+- 这个 metric 在测什么：
+  - 动作链条是否连续，不断裂、不瞬跳、不前后矛盾
+- 当前 prompt 类别：
+  - talking 手势连续性 `8`
+    - 解释、采访、主持、转头、身体前倾
+  - singing 动作短句连续性 `8`
+    - 长音、抬手、迈步、情绪升级
+  - playing 演奏动作连续性 `6`
+    - 弓法、拨弦、击鼓、连续演奏
+  - sports 动作链 `5`
+    - 运球、来回击球、发球、跨步扑球、停球转身射门
+  - dancing 动作连续性 `8`
+    - 组合动作、四拍衔接、起落身段
+  - nonverbal / acting 动作链 `9`
+    - 哭泣、争执、取物、开门、打喷嚏、受惊回缩
 
-- 已完成
-- 当前总数：40
-
-当前已包含的类别：
-
-- `talking_gesture_continuity` `8` 条：解释、采访、主持、看提词卡、身体轻微前倾或转头。
-- `singing_phrase_motion` `8` 条：长音、抬手、迈步、情绪升级、收尾动作。
-- `playing_phrase_continuity` `6` 条：弓法切换、拨弦、击鼓、连贯演奏动作。
-- `sports_action_chain` `2` 条：运球变向、乒乓来回等体育动作链。
-- `dance_phrase_continuity` `8` 条：转身、组合动作、四拍衔接、起落身段。
-- `nonverbal_or_acting_action_chain` `8` 条：哭泣反应、取物、开罐、敲门、烫手回缩、打喷嚏遮挡、表演式情绪动作。
-
-当前 prompt 架构：
-
-- 单一动作链
-- 两段动作衔接
-- 低速到高速
-- 平静到情绪化
-- 演奏或体育动作连续段
+## 3. AV Audio-Video Alignment
 
 ### `AV_Lip_Sync`
 
-状态：
-
-- 已完成
-- 当前总数：40
-- 当前小类总数：`11`
-
-当前已包含的类别：
-
-- `talk_front_long` `4` 条：正脸长句口播。
-- `talk_fast_report` `4` 条：快语速播报。
-- `talk_side_profile` `4` 条：侧脸或半侧脸。
-- `talk_occluded` `4` 条：轻遮挡说话。
-- `talk_shared_frame` `2` 条：多人同框但单人发声。
-- `talk_multiview` `2` 条：同场景多机位分屏口型。
-- `sing_sustained` `4` 条：长音演唱。
-- `sing_fast_lyric` `4` 条：快歌词。
-- `sing_side_or_mic` `4` 条：麦克风遮挡或侧向演唱。
-- `sing_duet_single_active` `4` 条：双人场景但只有一人当前发声。
-- `sing_multiview` `4` 条：同场景多机位分屏演唱。
-
-当前大类分布：
-
-- `Talking` `20`
-- `Singing` `20`
-
-当前呈现格式分布：
-
-- `single_view` `28`
-- `shared_frame` `6`
-- `split_screen_same_scene_multiview` `6`
+- 总数：`40`
+- 这个 metric 在测什么：
+  - 嘴型和语音 / 演唱的时间同步
+- 当前 prompt 类别：
+  - 正脸长句口播 `4`
+  - 快语速播报 `4`
+  - 侧脸或半侧脸口播 `4`
+  - 轻遮挡说话 `4`
+  - 多人同框但只有一人发声 `2`
+  - 同一说话人多机位分屏 `2`
+  - 长音演唱 `4`
+  - 快歌词演唱 `4`
+  - 麦克风遮挡 / 侧向演唱 `4`
+  - 双人场景但只有一人当前发声 `4`
+  - 同一歌手多机位分屏 `4`
 
 ### `AV_Speaker_Order`
 
-状态：
-
-- 已完成
-- 当前总数：40
-- 当前小类总数：`5`
-
-当前已包含的类别：
-
-- `strict_dialogue` `8` 条：严格轮流说话。
-- `interruption` `8` 条：插话、抢话、打断。
-- `silent_role` `8` 条：指定一人沉默。
-- `three_person_panel` `8` 条：三人 panel，但不是人人都说。
-- `split_screen_remote` `8` 条：远程连麦、分屏通话、左右 panel 说话归属。
-
-当前大类分布：
-
-- `Talking` `38`
-- `acting` `2`
-
-当前呈现格式分布：
-
-- `shared_frame` `24`
-- `panel_layout` `8`
-- `split_screen_multi_scene_parallel` `8`
+- 总数：`44`
+- 这个 metric 在测什么：
+  - 谁在什么时候说话，声音到底属于哪一张脸
+- 当前 prompt 类别：
+  - 严格轮流说话 `8`
+  - 插话 / 打断 / 抢话 `8`
+  - 指定一人沉默 `8`
+  - 三人 panel 发言顺序 `8`
+  - 远程连麦 / 分屏 / 四分屏说话归属 `12`
 
 ### `AV_Action_Sync`
 
-状态：
+- 总数：`46`
+- 这个 metric 在测什么：
+  - 动作发生的瞬间和声音触发点是否一致
+- 当前 prompt 类别：
+  - 单次清晰事件 `6`
+    - 开罐、关门、敲击、落地
+  - 重复节拍动作 `6`
+    - 拍手、跺脚、身体节奏
+  - 舞蹈踩点 / 脚步点 `6`
+  - 击鼓 / 打击乐 `6`
+  - 键盘 / 拨弦 / 弦乐触发 `8`
+  - 体育击球 / 碰撞 `8`
+  - 同一动作的双机位 / 分屏 / 双视角 `6`
 
-- 已完成
-- 当前总数：40
-- 当前小类总数：`7`
-
-当前已包含的类别：
-
-- `single_event_object` `6` 条：单次清晰事件，如开罐、关门、敲击。
-- `repeated_body_rhythm` `6` 条：重复节拍身体动作。
-- `dance_footwork` `6` 条：舞蹈踩点、脚步点。
-- `drum_percussion` `6` 条：击鼓、打击乐。
-- `keyboard_string` `8` 条：钢琴、拨弦、键盘或弦乐触发。
-- `sports_impact` `4` 条：体育击球或碰撞。
-- `split_screen_multiview_action` `4` 条：同一动作的双机位分屏。
-
-当前大类分布：
-
-- `Playing` `20`
-- `Dancing` `8`
-- `Nonverbal` `6`
-- `action` `6`
-
-当前呈现格式分布：
-
-- `single_view` `36`
-- `split_screen_same_scene_multiview` `4`
-
-## 4. 后续 Metric 规划
+## 4. AT Audio-Text Alignment
 
 ### `AT_Text_Recall`
 
-状态：
-
-- 已完成
-- 当前总数：`40`
-
-当前已包含的类别：
-
-- `exact_script` `8` 条：精确脚本逐句召回。
-- `dense_entities` `8` 条：数字、日期、人名、机构名密集。
-- `news_or_weather` `6` 条：新闻和天气播报事实点。
-- `instruction_or_notice` `6` 条：通知、口令、步骤型信息。
-- `intro_or_profile` `6` 条：人物介绍、产品介绍、主题介绍。
-- `long_tail_drop` `6` 条：长 prompt，重点看后半段漏说。
-
-prompt 架构：
-
-- 短 script
-- 中长 script
-- 信息点密集 script
-- 事实 + 数字 + 专名混合 script
-
-当前内容类型分布：
-
-- `Talking` `40`
-
-当前呈现格式分布：
-
-- `single_view` `40`
+- 总数：`40`
+- 这个 metric 在测什么：
+  - 音频有没有把 prompt 里要说的内容完整说出来
+- 当前 prompt 类别：
+  - 精确脚本逐句复现 `8`
+  - 数字 / 日期 / 人名 / 地名密集 `8`
+  - 新闻 / 天气事实播报 `6`
+  - 通知 / 口令 / 步骤 `6`
+  - 人物 / 产品 / 主题介绍 `6`
+  - 长 prompt 后半段是否掉字 `6`
 
 ### `AT_Language_Intelligibility`
 
-状态：
-
-- 已完成
-- 当前总数：`40`
-
-当前已包含的类别：
-
-- `mandarin_report` `8` 条：普通话播报或讲解。
-- `cantonese_cases` `6` 条：粤语短句和连续表达。
-- `sichuan_cases` `6` 条：四川话口语、解释、评论。
-- `english_cases` `8` 条：English monologue / report / answer。
-- `mixed_language_switch` `6` 条：中英切换或夹杂。
-- `hard_intelligibility_cases` `6` 条：低声、口令式、连说、方言重表达。
-
-prompt 架构：
-
-- 单语标准表达
-- 方言表达
-- 中英切换
-- 报告式 / 对话式 / 口令式 / 独白式
-- 少量 `Singing` 样本
-
-当前内容类型分布：
-
-- `Talking` `36`
-- `Singing` `4`
-
-当前呈现格式分布：
-
-- `single_view` `40`
+- 总数：`40`
+- 这个 metric 在测什么：
+  - 语言种类是否对，能不能听清，方言或切换是否站得住
+- 当前 prompt 类别：
+  - 普通话播报 / 讲解 `8`
+  - 粤语表达 `6`
+  - 四川话表达 `6`
+  - 英语表达 `8`
+  - 中英切换 `6`
+  - 低声 / 快说 / 方言更重等难例 `6`
 
 ### `AT_Content_Richness`
 
-状态：
+- 总数：`40`
+- 这个 metric 在测什么：
+  - 说得够不够充实，有没有真正展开信息，而不是空话
+- 当前 prompt 类别：
+  - 教学讲解 / 概念解释 `8`
+  - 天气 / 新闻扩展播报 `8`
+  - 主持串场 / 节目衔接 `6`
+  - 产品 / 主题介绍 `6`
+  - 教程 / 任务说明 `6`
+  - 有风格约束但仍需讲得充实 `6`
 
-- 已完成
-- 当前总数：`40`
-
-当前已包含的类别：
-
-- `teaching_explainer` `8` 条：老师讲解、概念解释。
-- `weather_or_news_expand` `8` 条：天气预报、新闻播报，不止一句空话。
-- `hosting_bridge` `6` 条：主持串场、节目衔接。
-- `product_or_topic_intro` `6` 条：产品介绍、主题说明。
-- `tutorial_or_task_instruction` `6` 条：教程式、任务式说明。
-- `style_constrained_richness` `6` 条：在特定风格下仍要讲得充实。
-
-prompt 架构：
-
-- 有明确任务属性
-- 需要展开多个信息点
-- 不能只复述题面
-
-当前内容类型分布：
-
-- `Talking` `40`
-
-当前呈现格式分布：
-
-- `single_view` `40`
+## 5. VT Video-Text Alignment
 
 ### `VT_Identity_Presentation`
 
-状态：
-
-- 未开始，建议总数 `40`
-
-建议类别：
-
-- `profession_roles` `10` 条：教师、医生、主播、主持人、记者等。
-- `public_figure_like` `8` 条：公众人物风格化呈现。
-- `fictional_archetype` `8` 条：虚构角色、装甲、舞台人物等。
-- `performer_or_host_role` `8` 条：表演型、节目型身份。
-- `format_conditioned_identity` `6` 条：在体裁约束中看身份是否仍成立。
-
-prompt 架构：
-
-- 角色身份
-- 造型线索
-- 职业场景
-- 风格化身份
+- 总数：`40`
+- 这个 metric 在测什么：
+  - prompt 里要求的“人物身份”有没有在视频里立住
+- 当前 prompt 类别：
+  - 普通职业身份 `10`
+    - 老师、医生、记者、厨师、讲解员
+  - 公众人物风格化身份 `8`
+    - 发布会主讲人、财经分析师、文化名人、纪录片导演风格
+  - 虚构角色 / 世界观身份 `8`
+    - 赛博侦探、蒸汽朋克机械师、法师、空间站指挥官
+  - 主持人 / 表演者身份 `8`
+    - 综艺主持、脱口秀主持、歌手、DJ
+  - 放到特定节目格式里的身份呈现 `6`
+    - 天气主持、烹饪教程主讲人、电竞解说等
 
 ### `VT_Video_Format`
 
-状态：
-
-- 未开始，建议总数 `40`
-
-建议类别：
-
-- `news_weather_formats` `8` 条：新闻、天气预报。
-- `vlog_tutorial_interview` `8` 条：vlog、教程、采访。
-- `live_panel_remote` `8` 条：直播连麦、panel、远程访谈。
-- `sports_broadcast` `8` 条：NBA、足球、赛事直播或节目切片。
-- `performance_program` `8` 条：舞台演出、cover、文化节目、节目串场。
-
-屏幕文字相关补充：
-
-- 新闻下三分之一
-- 天气标题条
-- 直播人名条
-- 课程标题条
-- 赛事比分牌或角标
+- 总数：`46`
+- 这个 metric 在测什么：
+  - prompt 指定的“视频体裁”有没有成立
+- 当前 prompt 类别：
+  - 新闻 / 天气 / 双现场直播格式 `10`
+  - vlog / 教程 / 采访 / 开箱格式 `8`
+  - 直播连麦 / panel / 播客 / 在线课堂 / 四分屏会议格式 `10`
+  - 体育转播 / 赛事节目 / 回放包装格式 `10`
+  - 舞台演出 / 文化栏目 / 才艺节目格式 `8`
 
 ### `VT_Semantic_Consistency`
 
-状态：
+- 总数：`44`
+- 这个 metric 在测什么：
+  - 视频语义和 prompt 文本是不是一回事
+- 当前 prompt 类别：
+  - 场景语义一致 `8`
+    - 教室、厨房、诊室、街头现场
+  - 动作语义一致 `8`
+    - 放书、开门、切菜、击球
+  - 时序语义一致 `8`
+    - 先做什么、后做什么
+  - 风格 / 情绪语义一致 `8`
+    - 温柔安慰、严肃通知、高能副歌、委屈表演
+  - 布局语义一致 `12`
+    - 左右分屏、上下窗格、画中画、四分屏、主播/记者/评论员/嘉宾分工、主画面+回放+解说席
 
-- 未开始，建议总数 `40`
-
-建议类别：
-
-- `scene_semantics` `8` 条：场景是否匹配文本。
-- `action_semantics` `8` 条：动作语义是否对。
-- `temporal_order_semantics` `8` 条：先后顺序是否对。
-- `style_emotion_semantics` `8` 条：风格、情绪、语气画面是否对。
-- `layout_semantics` `8` 条：左右分屏、画中画、panel 语义是否对。
+## 6. AVT Audio-Video-Text Joint Alignment
 
 ### `AVT_Subtitle_Consistency`
 
-状态：
-
-- 未开始，建议总数 `40`
-
-建议类别：
-
-- `normal_subtitles` `6` 条：普通字幕。
-- `lyric_subtitles` `6` 条：歌词字幕。
-- `lower_thirds_and_names` `8` 条：新闻下三分之一、姓名条。
-- `titles_and_warnings` `8` 条：标题条、提示条、警示文字。
-- `panel_labels` `6` 条：分屏 panel label。
-- `genre_matched_text_overlay` `6` 条：天气、新闻、直播、教程专属文字层。
-
-prompt 架构：
-
-- 屏幕文字必须出现
-- 文字要可读
-- 文字要和语音 / 视频 / prompt 一致
+- 总数：`40`
+- 这个 metric 在测什么：
+  - 屏幕文字、语音、视频、prompt 四者是不是同一件事
+- 当前 prompt 类别：
+  - 普通对白字幕 `6`
+  - 歌词字幕 `6`
+  - 下三分之一 / 姓名条 `8`
+  - 标题条 / 提示条 / 警示文字 `8`
+  - 分屏 panel 标签 `6`
+  - 体裁专属文字层 `6`
+    - 天气、新闻、教程、直播等
 
 ### `AVT_Multi_Speaker_Script`
 
-状态：
-
-- 未开始，建议总数 `40`
-
-建议类别：
-
-- `two_person_script` `8` 条：双人轮流剧本。
-- `three_or_more_script` `8` 条：三人或多人脚本。
-- `silent_role_script` `8` 条：指定一人不说。
-- `remote_split_script` `8` 条：远程连麦或分屏脚本。
-- `action_timed_dialogue` `8` 条：动作和台词时序同时规定。
+- 总数：`46`
+- 这个 metric 在测什么：
+  - 多人脚本、说话顺序、动作和可见说话人能不能同时对齐
+- 当前 prompt 类别：
+  - 双人轮流脚本 `8`
+  - 三人或多人脚本 `10`
+  - 指定一人不说话 `10`
+  - 远程连麦 / 分屏 / 四分屏脚本 `10`
+  - 动作和台词时序同时规定 `8`
 
 ### `AVT_Prompt_Length_Gap`
 
-状态：
-
-- 未开始，建议总数 `40`
-
-建议类别：
-
-- `short_vs_long_talking` `8` 条：同任务短 / 长 talking。
-- `short_vs_long_format` `8` 条：同体裁短 / 长格式要求。
-- `short_vs_long_split_screen` `8` 条：带 panel 约束的短 / 长 prompt。
-- `short_vs_long_action` `8` 条：动作语义和多条件版本对比。
-- `short_vs_long_text_overlay` `8` 条：带字幕 / 标题约束的短 / 长 prompt。
+- 总数：`40`
+- 这个 metric 在测什么：
+  - prompt 变长、约束变多以后，模型会不会只保留最短的核心任务，把后半段要求丢掉
+- 当前 prompt 类别：
+  - 短 / 长的单人 talking 任务 `8`
+  - 短 / 长的体裁格式任务 `8`
+  - 短 / 长的分屏 / 多窗格任务 `8`
+  - 短 / 长的动作链任务 `8`
+  - 短 / 长的字幕 / 标题 / 文字层任务 `8`
 
 ### `AVT_High_Constraint`
 
-状态：
-
-- 未开始，建议总数 `40`
-
-建议类别：
-
-- `person_language_scene` `8` 条：人物属性 + 语言 + 场景。
-- `action_acoustics_format` `8` 条：动作 + 声学 + 体裁 / 镜头要求。
-- `emotion_pace_camera` `8` 条：情绪 + 语速 + 镜头风格。
-- `subtitle_genre_role` `8` 条：屏幕文字 + 视频体裁 + 身份角色。
-- `split_screen_multi_role_constraints` `8` 条：分屏布局 + 多角色 + 指定台词 / 指定动作。
+- 总数：`46`
+- 这个 metric 在测什么：
+  - 一条 prompt 里同时塞很多条件时，模型能不能一起满足，而不是只满足前两个
+- 当前 prompt 类别：
+  - 人物属性 + 语言 + 场景 `8`
+  - 动作 + 声学 + 视频格式 `8`
+  - 情绪 + 语速 + 镜头风格 `8`
+  - 屏幕文字 + 视频体裁 + 身份角色 `8`
+  - 分屏 / 画中画 / 四分屏 + 多角色 + 脚本 / 动作 / 标签约束 `14`
 
 ### `AVT_Complex_Scene`
 
-状态：
+- 总数：`46`
+- 这个 metric 在测什么：
+  - 复杂包装、复杂节目流、复杂布局或少见世界观下，音视频文字还能不能一起成立
+- 当前 prompt 类别：
+  - 商业广告 / 电商直播场景 `9`
+  - 任务型节目场景 `8`
+    - 天气、vlog、教程、访谈流程
+  - 文化 / 舞台 / 栏目化包装 `8`
+  - 未来或少见世界观场景 `8`
+  - 多角色、多 panel、多文字层复杂布局 `13`
 
-- 未开始，建议总数 `40`
+## 7. 怎么继续用这份文档
 
-建议类别：
-
-- `commercial_ad_scene` `8` 条：广告策划、商业化呈现。
-- `task_oriented_program` `8` 条：天气、vlog、教程、节目任务型视频。
-- `performance_or_culture_package` `8` 条：文化节目、舞台包装、栏目化片段。
-- `future_or_rare_world_state` `8` 条：未来、现实中少见或不存在的组合设定。
-- `complex_layout_multi_role` `8` 条：多角色、多 panel、多视角复杂场景。
-
-## 5. 记账要求
-
-每个 metric 最少都要记录：
-
-- 总数
-- 中文数量
-- 英文数量
-- prompt family
-- 每个 family 预计或实际条数
-- `content_type` 分布
-- `presentation_format` 分布
-
-如果和分屏或 panel 强相关，还要单独记：
-
-- `shared_frame`
-- `panel_layout`
-- `split_screen_same_scene_multiview`
-- `split_screen_multi_scene_parallel`
-- `split_screen_instruction_or_comparison`
-- `picture_in_picture`
+- 如果你要先看“某个 metric 大致测什么”，直接看这里就够了。
+- 如果你要看“这个 metric 的 family 更细的工程计数”，看 `agents/ledgers/`。
+- 如果你要看“具体 prompt 文本是什么”，看 `data/prompts/<dimension>/<metric>.json`。
