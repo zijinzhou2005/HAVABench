@@ -21,6 +21,8 @@ def inject_default_arg(argv: list[str], flag: str, value: str) -> list[str]:
 
 def main() -> None:
     argv = sys.argv[1:]
+    argv = inject_default_arg(argv, "--prompt-root", str(REPO_ROOT / "data" / "prompts"))
+    argv = inject_default_arg(argv, "--video-root", str(REPO_ROOT / "data" / "videos"))
     argv = inject_default_arg(argv, "--model-name", "ltx23")
     argv = inject_default_arg(argv, "--manifest-root", str(THIS_DIR / "manifests"))
     argv = inject_default_arg(argv, "--ltx-root", str(THIS_DIR / "repo"))

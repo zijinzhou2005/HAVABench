@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import argparse
 import os
+import shlex
 import subprocess
 import sys
+from collections import deque
 from datetime import datetime
 from pathlib import Path
 
@@ -12,6 +14,7 @@ from pathlib import Path
 THIS_DIR = Path(__file__).resolve().parent
 GENERATE_SCRIPT = THIS_DIR / "generate_from_json.py"
 DEFAULT_RUNS_DIR = THIS_DIR / "runs"
+DEFAULT_ERROR_TAIL_LINES = 80
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -39,6 +42,12 @@ def build_parser() -> argparse.ArgumentParser:
         default="",
         help="Optional run label used in the log directory name.",
     )
+    parser.add_argument(
+        "--error-tail-lines",
+        type=int,
+        default=DEFAULT_ERROR_TAIL_LINES,
+        help="When a worker fails, print the last N log lines to stderr. Default: 80",
+    )
     return parser
 
 
@@ -60,6 +69,32 @@ def build_run_dir(runs_dir: Path, label: str) -> Path:
     return run_dir
 
 
+def read_log_tail(path: Path, max_lines: int) -> list[str]:
+    if max_lines <= 0 or not path.exists():
+        return []
+
+    tail: deque[str] = deque(maxlen=max_lines)
+    with path.open("r", encoding="utf-8", errors="replace") as handle:
+        for line in handle:
+            tail.append(line.rstrip("\n"))
+    return list(tail)
+
+
+def print_failure_details(gpu_id: str, log_path: Path, command: list[str], tail_lines: int) -> None:
+    print(f"gpu{gpu_id} failed. command: {shlex.join(command)}", file=sys.stderr, flush=True)
+    print(f"gpu{gpu_id} log: {log_path}", file=sys.stderr, flush=True)
+
+    lines = read_log_tail(log_path, tail_lines)
+    if not lines:
+        print(f"gpu{gpu_id} log is empty or unavailable.", file=sys.stderr, flush=True)
+        return
+
+    print(f"----- gpu{gpu_id} last {len(lines)} log lines -----", file=sys.stderr, flush=True)
+    for line in lines:
+        print(line, file=sys.stderr, flush=True)
+    print(f"----- end gpu{gpu_id} log -----", file=sys.stderr, flush=True)
+
+
 def main() -> None:
     args, passthrough = parse_args()
     gpu_ids = [part.strip() for part in args.gpus.split(",") if part.strip()]
@@ -68,7 +103,7 @@ def main() -> None:
 
     run_dir = build_run_dir(args.runs_dir, args.label)
     num_shards = len(gpu_ids)
-    processes: list[tuple[str, subprocess.Popen, Path]] = []
+    processes: list[tuple[str, subprocess.Popen, Path, list[str]]] = []
 
     for shard_index, gpu_id in enumerate(gpu_ids):
         log_path = run_dir / f"gpu{gpu_id}.log"
@@ -95,15 +130,16 @@ def main() -> None:
                 cwd=THIS_DIR,
                 env=env,
             )
-        processes.append((gpu_id, process, log_path))
-        print(f"launched gpu{gpu_id}: pid={process.pid} log={log_path}")
+        processes.append((gpu_id, process, log_path, command))
+        print(f"launched gpu{gpu_id}: pid={process.pid} log={log_path}", flush=True)
 
     failed = False
-    for gpu_id, process, log_path in processes:
+    for gpu_id, process, log_path, command in processes:
         return_code = process.wait()
         if return_code != 0:
             failed = True
-        print(f"gpu{gpu_id} finished with code={return_code} log={log_path}")
+            print_failure_details(gpu_id, log_path, command, args.error_tail_lines)
+        print(f"gpu{gpu_id} finished with code={return_code} log={log_path}", flush=True)
 
     if failed:
         raise SystemExit(1)
