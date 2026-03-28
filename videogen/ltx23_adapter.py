@@ -5,7 +5,10 @@ from pathlib import Path
 
 def build_ltx23_command(args, job: dict) -> list[str]:
     if args.ltx_root is None:
-        raise ValueError("--run requires --ltx-root pointing at the local LTX2.3 clone.")
+        raise ValueError(
+            "--run requires --ltx-root pointing at the local LTX2.3 clone, "
+            "or the LTX23_ROOT environment variable."
+        )
 
     if args.entry_script is None:
         raise ValueError(
@@ -14,6 +17,10 @@ def build_ltx23_command(args, job: dict) -> list[str]:
 
     ltx_root = Path(args.ltx_root).resolve()
     entry_script = Path(args.entry_script).resolve()
+    if not ltx_root.is_dir():
+        raise FileNotFoundError(f"LTX root does not exist: {ltx_root}")
+    if not entry_script.is_file():
+        raise FileNotFoundError(f"Entry script does not exist: {entry_script}")
 
     command = [
         args.python_bin,
@@ -40,6 +47,9 @@ def build_ltx23_command(args, job: dict) -> list[str]:
 
     if args.negative_prompt:
         command.extend(["--negative-prompt", args.negative_prompt])
+
+    if entry_script.name == "infer_one.py":
+        command.extend(["--repo-root", str(ltx_root)])
 
     for extra_arg in args.extra_arg:
         command.append(extra_arg)

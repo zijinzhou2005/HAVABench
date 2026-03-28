@@ -12,23 +12,25 @@ videogen/
     README.md
     generate_from_json.py
     infer_one.py
-    repo/              # 本地 clone 的上游 LTX2.3 仓库，默认不进 Git
+    repo/              # 随仓库提交的上游源码快照；不含上游 .git 和 docs/_static 大素材
     manifests/         # 任务清单，默认不进 Git
     runs/              # 运行日志，默认不进 Git
 ```
 
 ## Clone 时注意什么
 
-- 直接 clone 到 `videogen/LTX2.3/repo/`
+- 仓库里现在已经带了一份可运行的 `repo/` 源码快照，服务器 `pull` 后即可直接用
+- 如果你要手动更新到上游新版本，也是在 `videogen/LTX2.3/repo/` 这个目录同步
 - 不要 clone 到仓库根目录
-- 不要把上游 repo、权重、cache、生成视频提交进这个 benchmark 仓库
+- 不要把上游 `.git` 历史、权重、cache、`docs/_static` 演示素材、生成视频提交进这个 benchmark 仓库
 - 最好固定一个 commit 或 tag，后面复现更稳
 - 生成结果直接落到 `data/videos/<model_name>/<metric>_<id>.mp4`
 
 示例：
 
 ```bash
-git clone <official-ltx23-repo-url> videogen/LTX2.3/repo
+git clone <official-ltx23-repo-url> /tmp/LTX-Video
+rsync -a --delete --exclude .git --exclude docs/_static /tmp/LTX-Video/ videogen/LTX2.3/repo/
 ```
 
 ## 上游最少需要改什么
@@ -105,6 +107,21 @@ python videogen/LTX2.3/generate_from_json.py \
   --extra-arg=configs/ltxv-2b-0.9.8-distilled.yaml
 ```
 
+## LTX 源码目录
+
+默认只在两种情况下自动找到 LTX 源码目录：
+
+- 你本地真的有 `videogen/LTX2.3/repo/`
+- 你提前设置了环境变量 `LTX23_ROOT=/abs/path/to/LTX-Video`
+
+否则就需要显式传：
+
+```bash
+--ltx-root /abs/path/to/LTX-Video
+```
+
+如果你走的是默认 wrapper `infer_one.py`，现在只传一次 `--ltx-root` 就够了，不需要再额外手写 `--repo-root`。
+
 ## 8 卡并行
 
 默认推荐就是 8 卡并行，不再建议你手工单卡跑。
@@ -116,6 +133,7 @@ python videogen/LTX2.3/launch_8gpu.py \
   --label at_content_richness \
   --prompt-root /你的/HAVABench/data/prompts \
   --target AT_Content_Richness \
+  --ltx-root /你的/LTX-Video \
   --video-dir /你的/输出文件夹
 ```
 
@@ -135,6 +153,7 @@ python videogen/LTX2.3/launch_8gpu.py \
   --label at_all \
   --prompt-root /你的/HAVABench/data/prompts \
   -AT \
+  --ltx-root /你的/LTX-Video \
   --video-dir /你的/输出文件夹
 ```
 
@@ -145,6 +164,7 @@ python videogen/LTX2.3/launch_8gpu.py \
   --label smoke16 \
   --prompt-root /你的/HAVABench/data/prompts \
   --target AT_Content_Richness \
+  --ltx-root /你的/LTX-Video \
   --video-dir /你的/输出文件夹 \
   --limit 16
 ```
@@ -157,6 +177,7 @@ python videogen/LTX2.3/launch_8gpu.py \
   --label custom_gpus \
   --prompt-root /你的/HAVABench/data/prompts \
   --target AT_Content_Richness \
+  --ltx-root /你的/LTX-Video \
   --video-dir /你的/输出文件夹
 ```
 
@@ -166,6 +187,7 @@ python videogen/LTX2.3/launch_8gpu.py \
 CUDA_VISIBLE_DEVICES=0 python videogen/LTX2.3/generate_from_json.py \
   --run \
   --target AT_Content_Richness \
+  --ltx-root /你的/LTX-Video \
   --video-dir /你的/输出文件夹 \
   --num-shards 8 \
   --shard-index 0 \
