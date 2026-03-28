@@ -247,3 +247,13 @@
 - 用户要求：把当前本地修改提交并推送到远端仓库，同时保持 `.vscode/settings.json` 不进入版本库。
 - 我做的事情：检查当前 `master` 分支的工作区和暂存区状态，确认本轮需要提交的评测框架、prompt 扩充、环境文档和 `videogen/LTX2.3` 相关改动都已加入索引；随后补记这条日志，准备以不包含 `.vscode/settings.json` 的范围创建提交并推送到 `origin/master`。
 - 结果/产出：本轮提交范围已经明确，仓库内文档也同步记录了这次推送动作；下一步只需完成 `git commit` 和 `git push` 即可把当前本地状态同步到 GitHub。
+
+## [2026-03-28]
+- 用户要求：排查云端运行 `videogen/LTX2.3/generate_from_json.py` 时出现的 `ValueError: No prompt files were discovered under the prompt root.`，并确认 `smoke16` 的含义以及云端路径下应该怎么运行。
+- 我做的事情：检查了 `videogen/LTX2.3/generate_from_json.py`、`videogen/run_ltx23_batch.py` 和 `src/eval_lib/discovery.py`，定位到问题不是 prompt 文件不存在，而是 `generate_from_json.py` 之前只注入了 `--manifest-root` 和 `--ltx-root`，没有把 `--prompt-root`、`--video-root` 绑定到仓库绝对路径，导致一旦不在仓库根目录执行，或者通过 `launch_8gpu.py` 这种把 `cwd` 切到 `videogen/LTX2.3` 的入口运行，就会错误地去相对目录下找 `data/prompts`；随后我把默认 `prompt-root` 和 `video-root` 都改成基于仓库根目录的绝对路径。
+- 结果/产出：`generate_from_json.py` 现在即使从 `/tmp` 这类非仓库目录启动，也能正确发现 `data/prompts` 并产出 manifest；验证命令 `python3 /home/chatgpt9/repos/Benchmark/HAVABench/videogen/LTX2.3/generate_from_json.py --target AT_Content_Richness --limit 1` 已通过，首个输出路径为 `.../data/videos/ltx23/AT_Content_Richness_1.mp4`，说明默认路径推断已恢复正常。
+
+## [2026-03-28]
+- 用户要求：把这次修复更新到代码里，并让 `videogen/LTX2.3` 的 8 卡入口在 worker 失败时把报错直接打到终端，随后推送到远端，方便云端重新 `pull`。
+- 我做的事情：补强了 `videogen/LTX2.3/launch_8gpu.py`，新增失败日志尾部打印逻辑：当任一 GPU worker 非零退出时，launcher 会把对应 `gpu*.log` 的末尾若干行直接输出到 stderr，同时附上失败命令和日志路径；并把这个行为写入 `videogen/LTX2.3/README.md`，避免后续还要手动去 `runs/...` 目录排查。
+- 结果/产出：现在 `launch_8gpu.py` 不再只给出 `code=1` 这种低信息量状态，而是会把失败 worker 的关键 traceback 直接带到终端；结合前一条的默认路径修复，云端再 `pull` 之后就可以一边用 8 卡跑，一边直接在主终端看失败原因。

@@ -126,6 +126,7 @@ python videogen/LTX2.3/launch_8gpu.py \
 - 自动把任务分成 `8` 份
 - 每张卡只处理自己的 shard
 - 日志写到 `videogen/LTX2.3/runs/<timestamp>__<label>/gpu*.log`
+- 如果某张卡失败，launcher 会直接把该 `gpu*.log` 的末尾报错打印到终端，不用再手动翻日志
 
 如果你要跑整个维度，比如 `AT`：
 
