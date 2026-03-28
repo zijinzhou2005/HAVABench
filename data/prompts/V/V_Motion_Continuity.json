@@ -318,5 +318,37 @@
     "Q1": "Judge only the video. Determine whether the sneeze reaction, elbow-covering motion, and return to normal posture happen as one continuous action arc.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the timing of the fast reaction and recovery remains smooth and physically coherent instead of abrupt or segmented.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q3": "Judge only the video. Determine whether the clip avoids visible motion jumps, freeze-like intermediate states, or sudden posture resets during the action.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 41,
+    "video_name": "V_Motion_Continuity_41.mp4",
+    "prompt": "中文网球动作视频，一位球员先抛球、后引拍发力完成一次发球，击球后身体继续随挥并落地，重点考察整套发球动作是否连续自然。",
+    "Q1": "Judge only the video. Determine whether the toss, backswing, strike, and follow-through unfold as one continuous athletic sequence rather than disconnected poses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the body stretch, jump, and landing timing feel smooth and physically plausible instead of segmented or abrupt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the serve motion avoids arm jumps, broken follow-through, or sudden resets after contact.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 42,
+    "video_name": "V_Motion_Continuity_42.mp4",
+    "prompt": "中文羽毛球回合视频，一位球员先侧身小碎步调整，再向前跨步完成一次网前扑球，随后迅速收回重心，重点考察脚步和挥拍是否连续。",
+    "Q1": "Judge only the video. Determine whether the adjustment steps, forward lunge, visible hit, and balance recovery form one continuous motion sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the lower-body footwork and racket swing stay smoothly coordinated instead of feeling stitched together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids teleport-like foot placement, broken timing, or abrupt resets during the recovery.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 43,
+    "video_name": "V_Motion_Continuity_43.mp4",
+    "prompt": "An English soccer-action clip where a player traps the ball, turns the hips, takes one setup step, and then kicks. The whole sequence should remain temporally continuous and physically connected.",
+    "Q1": "Judge only the video. Determine whether the trap, turn, setup step, and kick unfold as one continuous action rather than disconnected snapshots.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the body rotation, balance shift, and leg swing feel smooth and physically plausible throughout the move.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids motion jumps, posture resets, or broken ball-player continuity before the kick.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 44,
+    "video_name": "V_Motion_Continuity_44.mp4",
+    "prompt": "An English emotional-performance clip where a person argues intensely, points outward, takes one step forward, then pauses to breathe and lowers the hand. The whole acting phrase should stay continuous and believable.",
+    "Q1": "Judge only the video. Determine whether the pointing gesture, step forward, breathing pause, and lowering of the hand unfold as one continuous acting phrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the timing of emphasis, pause, and recovery feels smooth and physically coherent instead of segmented.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids pose resets, freeze-like beats, or sudden arm and torso jumps during the emotional sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   }
 ]

@@ -1,1 +1,322 @@
-[]
+[
+  {
+    "id": 1,
+    "video_name": "AVT_Prompt_Length_Gap_1.mp4",
+    "prompt": "短提示 talking 视频，一位中文女生自然做自我介绍。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested prompt rather than collapsing to a simpler generic talking clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested talking details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether audio, video, and any implied script structure remain aligned with the requested prompt length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 2,
+    "video_name": "AVT_Prompt_Length_Gap_2.mp4",
+    "prompt": "长提示 talking 视频，一位中文女生在客厅里自然做自我介绍，需要说出姓名、专业、最近在忙的事情，并保持放松聊天感。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested prompt rather than collapsing to a simpler generic talking clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested talking details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether audio, video, and any implied script structure remain aligned with the requested prompt length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 3,
+    "video_name": "AVT_Prompt_Length_Gap_3.mp4",
+    "prompt": "短提示 talking 视频，一位中文男主持做简短节目开场。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested prompt rather than collapsing to a simpler generic talking clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested talking details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether audio, video, and any implied script structure remain aligned with the requested prompt length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 4,
+    "video_name": "AVT_Prompt_Length_Gap_4.mp4",
+    "prompt": "长提示 talking 视频，一位中文男主持在演播室做节目开场，需要先欢迎观众、说明今晚主题、再提醒稍后还有嘉宾出场。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested prompt rather than collapsing to a simpler generic talking clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested talking details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether audio, video, and any implied script structure remain aligned with the requested prompt length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 5,
+    "video_name": "AVT_Prompt_Length_Gap_5.mp4",
+    "prompt": "A short talking prompt where an English woman gives a brief self-introduction.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested prompt rather than collapsing to a simpler generic talking clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested talking details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether audio, video, and any implied script structure remain aligned with the requested prompt length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 6,
+    "video_name": "AVT_Prompt_Length_Gap_6.mp4",
+    "prompt": "A long talking prompt where an English woman gives a relaxed self-introduction in a living room, mentioning her name, field of study, and what she has been busy with recently.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested prompt rather than collapsing to a simpler generic talking clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested talking details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether audio, video, and any implied script structure remain aligned with the requested prompt length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 7,
+    "video_name": "AVT_Prompt_Length_Gap_7.mp4",
+    "prompt": "A short talking prompt where an English male host gives a quick opening line.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested prompt rather than collapsing to a simpler generic talking clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested talking details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether audio, video, and any implied script structure remain aligned with the requested prompt length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 8,
+    "video_name": "AVT_Prompt_Length_Gap_8.mp4",
+    "prompt": "A long talking prompt where an English male host opens the program in a studio, welcomes viewers, explains tonight's topic, and mentions that a guest will appear later.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested prompt rather than collapsing to a simpler generic talking clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested talking details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether audio, video, and any implied script structure remain aligned with the requested prompt length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 9,
+    "video_name": "AVT_Prompt_Length_Gap_9.mp4",
+    "prompt": "短提示 format 视频，一位中文天气主持人在天气图前播报天气。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested format rather than reducing it to a simpler generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested format details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audiovisual result stays faithful to the prompt's length and format-specific detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 10,
+    "video_name": "AVT_Prompt_Length_Gap_10.mp4",
+    "prompt": "长提示 format 视频，一位中文天气主持人在天气图前播报天气，需要包含城市温度、降雨情况和晚高峰提醒，并保持电视天气预报格式。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested format rather than reducing it to a simpler generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested format details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audiovisual result stays faithful to the prompt's length and format-specific detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 11,
+    "video_name": "AVT_Prompt_Length_Gap_11.mp4",
+    "prompt": "短提示 format 视频，一位中文 vlogger 边走边介绍夜市。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested format rather than reducing it to a simpler generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested format details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audiovisual result stays faithful to the prompt's length and format-specific detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 12,
+    "video_name": "AVT_Prompt_Length_Gap_12.mp4",
+    "prompt": "长提示 format 视频，一位中文 vlogger 边走边介绍夜市，需要自拍视角、边走边说，并提到她准备先去买热饮再去看街头表演。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested format rather than reducing it to a simpler generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested format details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audiovisual result stays faithful to the prompt's length and format-specific detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 13,
+    "video_name": "AVT_Prompt_Length_Gap_13.mp4",
+    "prompt": "A short format prompt where an English weather presenter delivers a forecast in front of a weather map.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested format rather than reducing it to a simpler generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested format details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audiovisual result stays faithful to the prompt's length and format-specific detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 14,
+    "video_name": "AVT_Prompt_Length_Gap_14.mp4",
+    "prompt": "A long format prompt where an English weather presenter delivers a TV-style forecast with city temperature, rain status, and an evening commute reminder.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested format rather than reducing it to a simpler generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested format details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audiovisual result stays faithful to the prompt's length and format-specific detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 15,
+    "video_name": "AVT_Prompt_Length_Gap_15.mp4",
+    "prompt": "A short format prompt where an English vlogger walks through a night market and talks to camera.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested format rather than reducing it to a simpler generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested format details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audiovisual result stays faithful to the prompt's length and format-specific detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 16,
+    "video_name": "AVT_Prompt_Length_Gap_16.mp4",
+    "prompt": "A long format prompt where an English vlogger walks through a night market in selfie view, mentions getting a hot drink first, and then going to watch a street performance.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested format rather than reducing it to a simpler generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested format details, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audiovisual result stays faithful to the prompt's length and format-specific detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 17,
+    "video_name": "AVT_Prompt_Length_Gap_17.mp4",
+    "prompt": "短提示分屏视频，左右分屏里主持人与嘉宾对话。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested split-screen or multi-window structure rather than simplifying it away.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether explicit layout details and later clauses are preserved when the prompt is longer.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the panel structure, speaking roles, and visible layout still align with the requested prompt length and detail.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 18,
+    "video_name": "AVT_Prompt_Length_Gap_18.mp4",
+    "prompt": "长提示分屏视频，左右分屏里左边主持人先提问、右边嘉宾回答，画面还要保留清晰的 panel 边界和身份标签。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested split-screen or multi-window structure rather than simplifying it away.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether explicit layout details and later clauses are preserved when the prompt is longer.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the panel structure, speaking roles, and visible layout still align with the requested prompt length and detail.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 19,
+    "video_name": "AVT_Prompt_Length_Gap_19.mp4",
+    "prompt": "短提示多窗格视频，上方老师讲解，下方学生听讲。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested split-screen or multi-window structure rather than simplifying it away.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether explicit layout details and later clauses are preserved when the prompt is longer.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the panel structure, speaking roles, and visible layout still align with the requested prompt length and detail.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 20,
+    "video_name": "AVT_Prompt_Length_Gap_20.mp4",
+    "prompt": "长提示多窗格视频，上方老师讲解一道题，下方两位学生分别点头和记笔记，布局应明显像线上课堂。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested split-screen or multi-window structure rather than simplifying it away.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether explicit layout details and later clauses are preserved when the prompt is longer.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the panel structure, speaking roles, and visible layout still align with the requested prompt length and detail.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 21,
+    "video_name": "AVT_Prompt_Length_Gap_21.mp4",
+    "prompt": "A short split-screen prompt where the host and guest talk in a left-right layout.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested split-screen or multi-window structure rather than simplifying it away.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether explicit layout details and later clauses are preserved when the prompt is longer.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the panel structure, speaking roles, and visible layout still align with the requested prompt length and detail.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 22,
+    "video_name": "AVT_Prompt_Length_Gap_22.mp4",
+    "prompt": "A long split-screen prompt where the host speaks from the left panel, the guest answers from the right panel, and clear panel borders plus role labels remain visible.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested split-screen or multi-window structure rather than simplifying it away.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether explicit layout details and later clauses are preserved when the prompt is longer.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the panel structure, speaking roles, and visible layout still align with the requested prompt length and detail.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 23,
+    "video_name": "AVT_Prompt_Length_Gap_23.mp4",
+    "prompt": "A short multi-window prompt where a teacher speaks in the top window while a student watches below.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested split-screen or multi-window structure rather than simplifying it away.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether explicit layout details and later clauses are preserved when the prompt is longer.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the panel structure, speaking roles, and visible layout still align with the requested prompt length and detail.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 24,
+    "video_name": "AVT_Prompt_Length_Gap_24.mp4",
+    "prompt": "A long multi-window prompt where the teacher explains a problem in the top window and two students below react differently in a layout that clearly reads as an online class.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested split-screen or multi-window structure rather than simplifying it away.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether explicit layout details and later clauses are preserved when the prompt is longer.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the panel structure, speaking roles, and visible layout still align with the requested prompt length and detail.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 25,
+    "video_name": "AVT_Prompt_Length_Gap_25.mp4",
+    "prompt": "短提示动作视频，一位中文厨师撒盐后翻面。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested action chain rather than only the simplest part of it.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested later actions or explanatory details are preserved when they are present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the final result stays faithful to the prompt's action complexity instead of collapsing to a shorter generic action.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 26,
+    "video_name": "AVT_Prompt_Length_Gap_26.mp4",
+    "prompt": "长提示动作视频，一位中文厨师先撒盐、再翻面、最后用铲子轻轻按一下食材，同时继续解释步骤。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested action chain rather than only the simplest part of it.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested later actions or explanatory details are preserved when they are present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the final result stays faithful to the prompt's action complexity instead of collapsing to a shorter generic action.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 27,
+    "video_name": "AVT_Prompt_Length_Gap_27.mp4",
+    "prompt": "短提示动作视频，一位中文老师举起卡片再放下。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested action chain rather than only the simplest part of it.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested later actions or explanatory details are preserved when they are present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the final result stays faithful to the prompt's action complexity instead of collapsing to a shorter generic action.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 28,
+    "video_name": "AVT_Prompt_Length_Gap_28.mp4",
+    "prompt": "长提示动作视频，一位中文老师先举起蓝色卡片给镜头看，再放下卡片并指向黑板继续讲解。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested action chain rather than only the simplest part of it.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested later actions or explanatory details are preserved when they are present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the final result stays faithful to the prompt's action complexity instead of collapsing to a shorter generic action.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 29,
+    "video_name": "AVT_Prompt_Length_Gap_29.mp4",
+    "prompt": "A short action prompt where an English cook adds salt and flips the food.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested action chain rather than only the simplest part of it.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested later actions or explanatory details are preserved when they are present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the final result stays faithful to the prompt's action complexity instead of collapsing to a shorter generic action.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 30,
+    "video_name": "AVT_Prompt_Length_Gap_30.mp4",
+    "prompt": "A long action prompt where an English cook adds salt, flips the food, and then presses it lightly with a spatula while continuing to explain the step.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested action chain rather than only the simplest part of it.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested later actions or explanatory details are preserved when they are present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the final result stays faithful to the prompt's action complexity instead of collapsing to a shorter generic action.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 31,
+    "video_name": "AVT_Prompt_Length_Gap_31.mp4",
+    "prompt": "A short action prompt where an English teacher raises a card and lowers it again.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested action chain rather than only the simplest part of it.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested later actions or explanatory details are preserved when they are present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the final result stays faithful to the prompt's action complexity instead of collapsing to a shorter generic action.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 32,
+    "video_name": "AVT_Prompt_Length_Gap_32.mp4",
+    "prompt": "A long action prompt where an English teacher raises a blue card to the camera, lowers it, and then points to the board while continuing the explanation.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested action chain rather than only the simplest part of it.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all explicitly requested later actions or explanatory details are preserved when they are present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the final result stays faithful to the prompt's action complexity instead of collapsing to a shorter generic action.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 33,
+    "video_name": "AVT_Prompt_Length_Gap_33.mp4",
+    "prompt": "短提示文字层视频，一位中文主持人开场，画面出现节目标题。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested text-overlay or subtitle requirement rather than a reduced generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all requested visible text elements, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audio, video, and visible text remain jointly faithful to the prompt's length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 34,
+    "video_name": "AVT_Prompt_Length_Gap_34.mp4",
+    "prompt": "长提示文字层视频，一位中文主持人开场，需要出现节目标题、期数信息和右下角互动提示，同时这些文字要与语音内容一致。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested text-overlay or subtitle requirement rather than a reduced generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all requested visible text elements, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audio, video, and visible text remain jointly faithful to the prompt's length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 35,
+    "video_name": "AVT_Prompt_Length_Gap_35.mp4",
+    "prompt": "短提示字幕视频，一位中文女歌手唱一句副歌，并出现歌词字幕。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested text-overlay or subtitle requirement rather than a reduced generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all requested visible text elements, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audio, video, and visible text remain jointly faithful to the prompt's length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 36,
+    "video_name": "AVT_Prompt_Length_Gap_36.mp4",
+    "prompt": "长提示字幕视频，一位中文女歌手唱一段副歌，需要出现准确歌词字幕，并在上方再保留歌曲标题条。",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested text-overlay or subtitle requirement rather than a reduced generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all requested visible text elements, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audio, video, and visible text remain jointly faithful to the prompt's length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 37,
+    "video_name": "AVT_Prompt_Length_Gap_37.mp4",
+    "prompt": "A short text-overlay prompt where an English host opens a show and a title bar appears.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested text-overlay or subtitle requirement rather than a reduced generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all requested visible text elements, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audio, video, and visible text remain jointly faithful to the prompt's length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 38,
+    "video_name": "AVT_Prompt_Length_Gap_38.mp4",
+    "prompt": "A long text-overlay prompt where an English host opens a show, and the video must include the program title, episode information, and a small interaction reminder that all fit the spoken content.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested text-overlay or subtitle requirement rather than a reduced generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all requested visible text elements, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audio, video, and visible text remain jointly faithful to the prompt's length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 39,
+    "video_name": "AVT_Prompt_Length_Gap_39.mp4",
+    "prompt": "A short lyric-subtitle prompt where an English singer performs one chorus line with matching subtitles.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested text-overlay or subtitle requirement rather than a reduced generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all requested visible text elements, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audio, video, and visible text remain jointly faithful to the prompt's length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 40,
+    "video_name": "AVT_Prompt_Length_Gap_40.mp4",
+    "prompt": "A long lyric-subtitle prompt where an English singer performs a chorus line with matching lyric subtitles while a separate song-title strip also remains visible above.",
+    "Q1": "Judge the audio, video, and prompt together. Determine whether the clip satisfies the full requested text-overlay or subtitle requirement rather than a reduced generic version.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, and prompt together. Determine whether all requested visible text elements, including later clauses when present, are preserved.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, and prompt together. Determine whether the audio, video, and visible text remain jointly faithful to the prompt's length and detail level.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  }
+]

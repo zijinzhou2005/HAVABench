@@ -70,6 +70,34 @@ Example:
 python agents/code/generate_at_prompts.py
 ```
 
+### `generate_remaining_prompts.py`
+
+Purpose:
+
+- generate the current remaining `V` / `VT` / `AVT` prompt files reproducibly
+- finalize `V_Identity_Consistency`
+- generate matching ledgers under `agents/ledgers/`
+
+Example:
+
+```bash
+python agents/code/generate_remaining_prompts.py
+```
+
+### `expand_prompt_coverage.py`
+
+Purpose:
+
+- expand already-finished metrics with extra hard cases instead of regenerating the whole file
+- target current coverage gaps such as `2x2` four-panel calls, dual live-site layouts, sports sync, and harder multi-window prompts
+- keep reruns safe by replacing the same new prompts instead of duplicating them
+
+Example:
+
+```bash
+python agents/code/expand_prompt_coverage.py
+```
+
 ## Recommended Order
 
 1. Generate or edit prompt content.

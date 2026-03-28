@@ -21,8 +21,7 @@
     "prompt": "教学视频镜头，一位中文老师在黑板前讲解，先是略带肩后视角拍到老师指黑板，随后自然切到正面中景继续讲解，重点考察切镜后空间关系和视角是否连贯。",
     "Q1": "Judge only the video. Determine whether the first shot and second shot both match the intended teaching-video camera language, including the over-shoulder view followed by a frontal medium shot.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the transition between the two camera setups feels natural rather than abrupt, disorienting, or physically broken.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the blackboard, teacher orientation, and room layout remain spatially consistent before and after the cut.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the cut preserves a believable sense of camera placement, rather than making the viewer feel the space has been rebuilt incorrectly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the blackboard, teacher orientation, and room layout remain spatially consistent before and after the cut.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 4,
@@ -54,8 +53,7 @@
     "prompt": "新闻播报双机位视频，一位中文主播先在正面中景播报，随后自然切到稍侧的近景继续说话，重点考察双机位切换是否像真实新闻节目而不是视角乱跳。",
     "Q1": "Judge only the video. Determine whether both shots match plausible news-broadcast camera setups, including a clean frontal shot and a coherent secondary angle.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the cut between the two camera angles feels smooth and professionally motivated rather than abrupt or disorienting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the anchor orientation, desk position, and studio layout remain consistent across the shot change.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the viewer can easily understand the same scene after the cut, without feeling the camera has teleported into an impossible space.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the anchor orientation, desk position, and studio layout remain consistent across the shot change.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 8,
@@ -63,8 +61,7 @@
     "prompt": "An English podcast-style clip where the speaker starts in a three-quarter side shot and then cuts to a closer frontal shot while continuing the same answer. The camera language should feel like a clean studio conversation setup.",
     "Q1": "Judge only the video. Determine whether both camera angles fit a believable podcast or studio-interview style.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the transition into the closer frontal shot feels intentional and smooth rather than like an accidental jump.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the speaker orientation and studio space remain coherent before and after the cut, without broken geometry or spatial confusion.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the overall camera behavior avoids fake motion, abrupt reframing, or impossible camera relocation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the speaker orientation and studio space remain coherent before and after the cut, without broken geometry or spatial confusion.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 9,
@@ -88,8 +85,7 @@
     "prompt": "中文演唱会镜头，先是观众视角远景看到歌手和舞台灯光，随后自然切到近景脸部特写继续唱，重点考察远景到近景的切镜是否像真实演唱会导播。",
     "Q1": "Judge only the video. Determine whether the wide audience-style shot and the later close-up both match a believable concert camera grammar.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the cut from wide shot to close-up feels motivated and natural rather than abrupt or visually confusing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the stage layout, singer position, and lighting logic remain consistent across the cut.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the transition preserves a clear sense of the same performance space instead of jumping to an impossible camera location.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the stage layout, singer position, and lighting logic remain consistent across the cut.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 12,
@@ -97,8 +93,7 @@
     "prompt": "An English stage-performance clip that opens with a brief overhead establishing shot and then cuts to a frontal medium shot of the singer. The transition should feel cinematic and spatially coherent, with no broken stage geometry.",
     "Q1": "Judge only the video. Determine whether the opening overhead angle is visually plausible and clearly established rather than physically impossible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the cut into the frontal performance shot feels natural and readable, without disorienting the viewer.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the singer position and stage layout remain spatially consistent between the overhead establishing shot and the frontal shot.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether both shots feel like they belong to the same real camera setup rather than disconnected or synthetic viewpoints.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the singer position and stage layout remain spatially consistent between the overhead establishing shot and the frontal shot.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 13,
@@ -122,8 +117,7 @@
     "prompt": "演唱会双镜头视频，一位中文歌手唱副歌时先是正面近景，随后切到低机位更近的特写，重点考察情绪高潮时切镜是否自然、镜头语言是否成立。",
     "Q1": "Judge only the video. Determine whether both the frontal close-up and the lower-angle close shot feel like believable concert camera choices.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the cut at the emotional peak feels smooth and purposeful instead of abrupt or over-synthetic.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the singer's orientation and the stage environment remain coherent across the cut.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the camera change increases intensity in a believable way without introducing spatial confusion or jumpy framing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the singer's orientation and the stage environment remain coherent across the cut.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 16,
@@ -139,8 +133,7 @@
     "prompt": "钢琴演奏视频，先用俯拍镜头展示双手按键，然后自然切到侧前方中景看到演奏者和钢琴，重点考察俯拍到侧前方的切换是否空间连贯、像真实演奏录像。",
     "Q1": "Judge only the video. Determine whether the overhead piano shot and the later side-front shot both look like plausible real camera setups.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the cut from overhead to side-front view feels natural and readable rather than abrupt or disorienting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the piano orientation, hand position, and room space remain spatially coherent across the two shots.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the camera change preserves a believable sense of the same performance scene instead of creating a broken layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the piano orientation, hand position, and room space remain spatially coherent across the two shots.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 18,
@@ -148,8 +141,7 @@
     "prompt": "An acoustic guitar performance shot from a slightly low angle near the instrument body, followed by a natural shift to a wider medium shot that includes the player. The camera language should feel like a real music-session recording.",
     "Q1": "Judge only the video. Determine whether both the low-angle instrument-focused shot and the wider medium shot feel plausible for a real guitar session.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the transition into the wider shot feels smooth and intentionally directed rather than like a broken jump.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the guitar, player, and room remain spatially consistent before and after the shot change.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the camera behavior remains physically believable instead of implying an impossible change in position or lens behavior.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the guitar, player, and room remain spatially consistent before and after the shot change.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 19,
@@ -165,8 +157,7 @@
     "prompt": "An English drum-session clip with a clean medium shot of the drummer, followed by a cut to a closer hand-and-stick shot during a fill. The change should feel like a believable music-video or live-session edit rather than a jumpy visual break.",
     "Q1": "Judge only the video. Determine whether both the medium drummer shot and the close hand-detail shot are plausible camera choices for a drum session.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the cut into the closer detail shot feels smooth and motivated by the performance rather than visually broken.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the drum kit layout and drummer orientation remain coherent across the edit.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the edit avoids false motion, scene rebuilding, or impossible camera relocation during the performance.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the drum kit layout and drummer orientation remain coherent across the edit.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 21,
@@ -198,8 +189,7 @@
     "prompt": "A synth performance clip that opens with a top-down hand shot and then cuts to an oblique angle showing both the performer and the keyboard. The two-shot structure should feel like a clean live-session edit, not a broken camera jump.",
     "Q1": "Judge only the video. Determine whether the top-down and oblique angles are both visually plausible for a keyboard performance setup.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the transition between these two views feels natural and readable rather than abrupt or spatially confusing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the keyboard orientation and performer location remain consistent across the edit.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the edit preserves a believable sense of camera placement rather than implying impossible repositioning.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the keyboard orientation and performer location remain consistent across the edit.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 25,
@@ -239,8 +229,7 @@
     "prompt": "舞台舞蹈导播镜头，先给出中文舞者的全身远景，随后切到更近的正面中景捕捉上半身动作，重点考察全景到中景的切换是否自然并保持同一舞台空间。",
     "Q1": "Judge only the video. Determine whether the wide full-body shot and the later medium shot both match plausible dance-stage camera choices.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the cut from wide to medium shot feels intentional and readable rather than abrupt or disorienting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the dancer orientation and stage layout remain spatially consistent across the cut.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the camera transition preserves a believable sense of one continuous performance space instead of a broken scene change.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the dancer orientation and stage layout remain spatially consistent across the cut.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 30,
@@ -248,8 +237,7 @@
     "prompt": "An English performance clip where a group dance opens in a front wide shot and then cuts to an overhead shot for a formation moment. The transition should feel like a believable choreographic reveal, not a spatial break.",
     "Q1": "Judge only the video. Determine whether the frontal wide shot and the later overhead shot are both believable camera choices for the group dance.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the cut to the overhead view feels purposeful and clear rather than abrupt or visually confusing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the dancers' positions and the stage geometry remain coherent between the wide view and the overhead view.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the transition avoids impossible camera relocation or broken spatial logic in the formation reveal.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the dancers' positions and the stage geometry remain coherent between the wide view and the overhead view.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 31,
@@ -257,8 +245,7 @@
     "prompt": "中文舞蹈教学视频，一位老师示范动作时先用正面全身固定机位，随后切到侧面全身机位展示侧向细节，重点考察教学场景中双机位切换是否清楚合理。",
     "Q1": "Judge only the video. Determine whether both the frontal full-body shot and the side full-body shot feel appropriate for a dance-teaching video.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the switch between the two teaching views feels smooth and informative rather than abrupt or confusing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the room geometry and dancer orientation remain coherent across the shot change.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the camera transition preserves a believable teaching-space layout instead of creating a broken spatial impression.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the room geometry and dancer orientation remain coherent across the shot change.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 32,
@@ -290,8 +277,7 @@
     "prompt": "开门动作视频，中文场景下先从人物身后略高角度拍到伸手握门把手，随后切到门侧面看到门被推开，重点考察动作过程中的镜头切换和空间关系是否合理。",
     "Q1": "Judge only the video. Determine whether the over-back shot and the side shot are both plausible camera setups for the door-opening action.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the transition between the two views feels natural and easy to follow rather than abrupt or disorienting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the door, handle, and person orientation remain spatially coherent across the cut.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the cut preserves a believable physical layout of the doorway rather than creating impossible camera positions.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the door, handle, and person orientation remain spatially coherent across the cut.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 36,
@@ -315,8 +301,7 @@
     "prompt": "An English acting clip of a silent argument filmed with a shot-reverse-shot pattern between two people. The camera changes should feel like a believable dramatic conversation scene, with stable screen direction and consistent space.",
     "Q1": "Judge only the video. Determine whether both sides of the shot-reverse-shot pattern feel like plausible dramatic camera placements.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the cuts between the two speakers feel smooth and readable rather than confusing or spatially broken.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the relative positions of the two people remain consistent across the reverse angles, preserving believable screen direction.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the overall scene feels like one continuous shared space rather than disconnected camera fragments.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the relative positions of the two people remain consistent across the reverse angles, preserving believable screen direction.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   },
   {
     "id": 39,
@@ -332,7 +317,38 @@
     "prompt": "An English soccer-action clip that starts in a wider sideline view of a player preparing to kick, then cuts to a closer sideline angle at the strike moment. The cut should feel like a believable sports-broadcast camera transition.",
     "Q1": "Judge only the video. Determine whether both the wider sideline shot and the closer strike-angle shot match believable sports-broadcast camera language.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "Q2": "Judge only the video. Determine whether the cut at the kick moment feels intentional and readable rather than abrupt or spatially confusing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q3": "Judge only the video. Determine whether the player orientation and field layout remain coherent across the shot change instead of breaking spatial logic.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
-    "Q4": "Judge only the video. Determine whether the camera change behaves like a plausible sports coverage decision rather than an impossible relocation or fake transition.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+    "Q3": "Judge only the video. Determine whether the player orientation and field layout remain coherent across the shot change instead of breaking spatial logic.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 41,
+    "video_name": "V_Camera_Transition_41.mp4",
+    "prompt": "中文网球转播视频，先从后场较宽机位拍球员发球准备，击球瞬间切到侧面更近机位，整体要像真实体育转播导播切换。",
+    "Q1": "Judge only the video. Determine whether both the wider back-court shot and the closer side shot match believable sports-broadcast camera language.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the cut at the serve moment feels intentional and easy to follow rather than abrupt or spatially confusing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the player orientation and court geometry remain coherent across the shot change instead of breaking spatial logic.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 42,
+    "video_name": "V_Camera_Transition_42.mp4",
+    "prompt": "An English badminton-broadcast clip that starts from a wider full-court angle and cuts to a tighter diagonal shot at the smash moment. The transition should feel like a believable sports-production edit.",
+    "Q1": "Judge only the video. Determine whether both the wide full-court view and the tighter diagonal shot feel like plausible sports-broadcast camera choices.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the cut at the smash moment feels smooth and readable rather than abrupt or over-synthetic.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the player orientation and court layout remain spatially coherent across the edit.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 43,
+    "video_name": "V_Camera_Transition_43.mp4",
+    "prompt": "中文四机位音乐排练分屏视频，左上是主唱正面，右上是吉他手侧面，左下是鼓手近景，右下是键盘手俯拍，四个窗格都应稳定像同一场排练的多机位导播画面。",
+    "Q1": "Judge only the video. Determine whether the four-panel layout reads as a believable same-session multi-camera music setup rather than broken composites.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether each panel maintains a stable and physically plausible camera viewpoint without drifting or collapsing into the others.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether borders, timing, and the shared room space stay coherent across all four panels.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 44,
+    "video_name": "V_Camera_Transition_44.mp4",
+    "prompt": "An English four-panel live-discussion clip where four guests stay in a 2x2 layout with stable borders and distinct camera views, and the overall presentation should read as a coherent remote call rather than a broken composite.",
+    "Q1": "Judge only the video. Determine whether the four-panel layout clearly reads as a believable live remote discussion rather than a broken composite.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether each window keeps a stable and physically plausible camera viewpoint instead of drifting, merging, or collapsing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the grid geometry, borders, and overall layout remain stable and readable throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
   }
 ]

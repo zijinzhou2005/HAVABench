@@ -1,90 +1,41 @@
 from __future__ import annotations
 
 import argparse
-import json
-import subprocess
-from dataclasses import dataclass
-from functools import lru_cache
+import os
+import platform
+import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
-
-SUPPORTED_DIMENSIONS = ("A", "V", "AV", "AT", "VT", "AVT")
-DEFAULT_PROMPT_ROOT = Path("data/prompts")
-DEFAULT_VIDEO_ROOT = Path("data/videos")
-DEFAULT_OUTPUT_ROOT = Path("outputs")
-DEFAULT_MODEL_NAME = "seed"
-DNSMOS_SR = 16000
-DNSMOS_PERSONALIZED = False
-
-
-@dataclass(frozen=True)
-class PromptSpec:
-    dimension: str
-    metric: str
-    path: Path
-
-
-def load_json(path: Path):
-    with path.open("r", encoding="utf-8") as handle:
-        return json.load(handle)
-
-
-def save_json(obj, path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as handle:
-        json.dump(obj, handle, ensure_ascii=False, indent=2)
-
-
-def ensure_dir(path: Path) -> None:
-    path.mkdir(parents=True, exist_ok=True)
-
-
-def extract_audio(video_path: Path, wav_path: Path, sr: int = 16000) -> Path:
-    ensure_dir(wav_path.parent)
-    cmd = [
-        "ffmpeg",
-        "-y",
-        "-i",
-        str(video_path),
-        "-ac",
-        "1",
-        "-ar",
-        str(sr),
-        str(wav_path),
-    ]
-    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-    return wav_path
-
-
-@lru_cache(maxsize=1)
-def load_audio_runtime():
-    import torch
-    import torchaudio
-    from torchmetrics.audio.dnsmos import DeepNoiseSuppressionMeanOpinionScore
-
-    metric = DeepNoiseSuppressionMeanOpinionScore(
-        fs=DNSMOS_SR,
-        personalized=DNSMOS_PERSONALIZED,
-    )
-    return torch, torchaudio, metric
-
-
-def discover_prompt_specs(prompt_root: Path) -> list[PromptSpec]:
-    specs: list[PromptSpec] = []
-    for dimension in SUPPORTED_DIMENSIONS:
-        dimension_dir = prompt_root / dimension
-        if not dimension_dir.is_dir():
-            continue
-        for path in sorted(dimension_dir.glob("*.json")):
-            specs.append(PromptSpec(dimension=dimension, metric=path.stem, path=path))
-    return specs
+from eval_lib.common import (
+    DEFAULT_EXPERT_CACHE_DIR,
+    DEFAULT_MLLM_MODEL,
+    DEFAULT_OUTPUT_ROOT,
+    DEFAULT_PROMPT_ROOT,
+    DEFAULT_VIDEO_MODEL_NAME,
+    DEFAULT_VIDEO_ROOT,
+    SUPPORTED_DIMENSIONS,
+    build_run_label,
+    build_sample_key,
+    ensure_dir,
+    normalize_target,
+    sanitize_name,
+    save_json,
+)
+from eval_lib.discovery import PromptSpec, discover_prompt_specs, load_samples, resolve_selected_specs
+from eval_lib.expert_registry import build_expert_registry, run_registered_experts
+from eval_lib.experts.nisqa import NISQA_REQUIRED_METRICS, prepare_nisqa_runtime_config
+from eval_lib.mllm_qwen import QwenOmniClient, QwenOmniConfig, run_qwen3_omni
+from eval_lib.summary import summarize_results
+from eval_lib.video_io import prepare_sample_media, resolve_video_base_dir, resolve_video_path
 
 
 def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
             "Evaluate text-to-audio-video benchmark outputs.\n"
-            "Prompt files stay separated by dimension/metric, but videos may be mixed in one folder as long as they follow <metric>_<id>.mp4."
+            "Prompt files stay separated by dimension/metric, but videos may be mixed "
+            "in one folder as long as they follow the official metric/id naming."
         ),
         formatter_class=argparse.RawTextHelpFormatter,
     )
@@ -98,20 +49,22 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         "--video-root",
         type=Path,
         default=DEFAULT_VIDEO_ROOT,
-        help="Directory that contains model folders. Default: data/videos",
+        help="Directory that contains evaluated video model folders. Default: data/videos",
     )
     parser.add_argument(
         "--video-dir",
         type=Path,
         help=(
             "Override the full video directory. If unset, evaluate from "
-            "<video-root>/<model-name>. Videos may all live directly in this folder."
+            "<video-root>/<video-model-name>."
         ),
     )
     parser.add_argument(
         "--model-name",
-        default=DEFAULT_MODEL_NAME,
-        help="Model folder name under --video-root. Default: seed",
+        "--video-model-name",
+        dest="video_model_name",
+        default=DEFAULT_VIDEO_MODEL_NAME,
+        help="Evaluated video model folder name under --video-root. Default: seed",
     )
     parser.add_argument(
         "--output-root",
@@ -129,18 +82,97 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         "--run-expert",
         action=argparse.BooleanOptionalAction,
         default=True,
-        help="Whether to run expert models. Default: enabled",
+        help="Whether to run registered expert models. Default: enabled",
     )
     parser.add_argument(
         "--run-mllm",
         action=argparse.BooleanOptionalAction,
         default=False,
-        help="Whether to run MLLM evaluators. Default: disabled",
+        help="Whether to run the Qwen3-Omni MLLM evaluator. Default: disabled",
+    )
+    parser.add_argument(
+        "--mllm-base-url",
+        default=os.getenv("QWEN_BASE_URL"),
+        help="Base URL for the user-hosted Qwen3-Omni endpoint. Default: $QWEN_BASE_URL",
+    )
+    parser.add_argument(
+        "--mllm-model",
+        default=os.getenv("QWEN_MODEL", DEFAULT_MLLM_MODEL),
+        help="Judge model name sent to the endpoint. Default: $QWEN_MODEL or Qwen3-Omni",
+    )
+    parser.add_argument(
+        "--mllm-endpoint-path",
+        default=os.getenv("QWEN_ENDPOINT_PATH", "/judge"),
+        help="Endpoint path under --mllm-base-url. Default: /judge",
+    )
+    parser.add_argument(
+        "--mllm-timeout-sec",
+        type=int,
+        default=int(os.getenv("QWEN_TIMEOUT_SEC", "300")),
+        help="Timeout for one Qwen3-Omni HTTP request. Default: 300",
+    )
+    parser.add_argument(
+        "--auto-download-experts",
+        action=argparse.BooleanOptionalAction,
+        default=os.getenv("HAVA_AUTO_DOWNLOAD_EXPERTS", "1") != "0",
+        help="Automatically download supported expert assets when paths are missing. Default: enabled",
+    )
+    parser.add_argument(
+        "--expert-asset-dir",
+        "--expert-cache-dir",
+        dest="expert_asset_dir",
+        type=Path,
+        default=Path(os.getenv("HAVA_EXPERT_CACHE_DIR", str(DEFAULT_EXPERT_CACHE_DIR))),
+        help="Local directory for downloaded expert repos and weights. Default: models/expert_assets",
+    )
+    parser.add_argument(
+        "--nisqa-python-bin",
+        default=os.getenv("NISQA_PYTHON_BIN", sys.executable),
+        help="Python binary used to run the official NISQA repo. Default: current python",
+    )
+    parser.add_argument(
+        "--nisqa-repo-ref",
+        default=os.getenv("NISQA_REPO_REF", "master"),
+        help="Git ref used when auto-downloading the official NISQA repo. Default: master",
+    )
+    parser.add_argument(
+        "--nisqa-repo-dir",
+        default=os.getenv("NISQA_REPO_DIR"),
+        help="Path to the official NISQA repository. Default: $NISQA_REPO_DIR",
+    )
+    parser.add_argument(
+        "--nisqa-quality-model",
+        default=os.getenv("NISQA_MODEL_PATH"),
+        help="Path to nisqa.tar. Default: $NISQA_MODEL_PATH",
+    )
+    parser.add_argument(
+        "--nisqa-tts-model",
+        default=os.getenv("NISQA_TTS_MODEL_PATH"),
+        help="Path to nisqa_tts.tar. Default: $NISQA_TTS_MODEL_PATH",
+    )
+    parser.add_argument(
+        "--nisqa-batch-size",
+        type=int,
+        default=int(os.getenv("NISQA_BATCH_SIZE", "1")),
+        help="Batch size passed to NISQA run_predict.py. Default: 1",
+    )
+    parser.add_argument(
+        "--nisqa-num-workers",
+        type=int,
+        default=int(os.getenv("NISQA_NUM_WORKERS", "0")),
+        help="Number of workers passed to NISQA run_predict.py. Default: 0",
     )
     parser.add_argument(
         "--strict-missing-video",
         action="store_true",
         help="Stop immediately if an expected video file is missing.",
+    )
+    parser.add_argument(
+        "--run-name",
+        help=(
+            "Optional run folder name under outputs/<video_model>/<judge>/<targets>/. "
+            "If unset, use a timestamp like 20260328_153000."
+        ),
     )
     parser.add_argument(
         "--target",
@@ -195,258 +227,124 @@ def parse_args() -> argparse.Namespace:
     return args
 
 
-def normalize_target(token: str) -> str:
-    return token.strip().lstrip("-")
+def build_judge_label(args: argparse.Namespace) -> str:
+    labels: list[str] = []
+    if args.run_expert:
+        labels.append("expert")
+    if args.run_mllm:
+        labels.append(f"mllm_{sanitize_name(args.mllm_model)}")
+    if not labels:
+        labels.append("metadata_only")
+    return "__".join(labels)
 
 
-def resolve_selected_specs(prompt_specs: list[PromptSpec], target_tokens: list[str]) -> list[PromptSpec]:
-    if not prompt_specs:
-        raise ValueError("No prompt files were discovered under the prompt root.")
+def build_run_name(args: argparse.Namespace) -> str:
+    if args.run_name:
+        return sanitize_name(args.run_name)
+    return datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
 
-    by_metric = {spec.metric: spec for spec in prompt_specs}
-    by_dimension: dict[str, list[PromptSpec]] = {dimension: [] for dimension in SUPPORTED_DIMENSIONS}
-    for spec in prompt_specs:
-        by_dimension.setdefault(spec.dimension, []).append(spec)
 
-    selected: list[PromptSpec] = []
-    seen_metrics: set[str] = set()
-
-    def add_spec(spec: PromptSpec) -> None:
-        if spec.metric in seen_metrics:
-            return
-        seen_metrics.add(spec.metric)
-        selected.append(spec)
-
-    for raw_token in target_tokens:
-        token = normalize_target(raw_token)
-        if not token:
-            continue
-
-        if token.lower() == "all":
-            for spec in prompt_specs:
-                add_spec(spec)
-            continue
-
-        if token in SUPPORTED_DIMENSIONS:
-            for spec in by_dimension.get(token, []):
-                add_spec(spec)
-            continue
-
-        metric_spec = by_metric.get(token)
-        if metric_spec is not None:
-            add_spec(metric_spec)
-            continue
-
-        available = sorted(by_metric)
+def build_mllm_client(args: argparse.Namespace) -> QwenOmniClient | None:
+    if not args.run_mllm:
+        return None
+    if not args.mllm_base_url:
         raise ValueError(
-            f"Unknown selector '{raw_token}'. Use all, one of {SUPPORTED_DIMENSIONS}, "
-            f"or one of the discovered metrics: {available}"
+            "--run-mllm is enabled, but no Qwen base URL was provided. "
+            "Set --mllm-base-url or $QWEN_BASE_URL."
         )
-
-    if not selected:
-        raise ValueError("No metrics were selected for evaluation.")
-
-    return selected
-
-
-def load_samples(prompt_specs: list[PromptSpec]) -> list[dict]:
-    samples: list[dict] = []
-    for spec in prompt_specs:
-        data = load_json(spec.path)
-        if not isinstance(data, list):
-            raise ValueError(f"{spec.path} must contain a JSON list.")
-
-        for index, item in enumerate(data, start=1):
-            if not isinstance(item, dict):
-                raise ValueError(f"Item {index} in {spec.path} must be a JSON object.")
-
-            sample = dict(item)
-            sample_id = sample.get("id")
-            if sample_id in (None, ""):
-                sample_id = index
-
-            sample["id"] = sample_id
-            sample["dimension"] = spec.dimension
-            sample["metric"] = spec.metric
-            sample["prompt_file"] = str(spec.path)
-            samples.append(sample)
-
-    return samples
+    config = QwenOmniConfig(
+        base_url=args.mllm_base_url,
+        model=args.mllm_model,
+        endpoint_path=args.mllm_endpoint_path,
+        timeout_sec=args.mllm_timeout_sec,
+        api_key=os.getenv("QWEN_API_KEY"),
+    )
+    return QwenOmniClient(config)
 
 
-def resolve_video_base_dir(args: argparse.Namespace) -> Path:
-    if args.video_dir is not None:
-        return args.video_dir
-    return args.video_root / args.model_name
-
-
-def resolve_video_path(video_base_dir: Path, sample: dict) -> Path:
-    stem = f"{sample['metric']}_{sample['id']}"
-    for suffix in (".mp4", ".MP4"):
-        candidate = video_base_dir / f"{stem}{suffix}"
-        if candidate.exists():
-            return candidate
-    return video_base_dir / f"{stem}.mp4"
-
-
-def build_run_label(target_tokens: list[str]) -> str:
-    normalized = [normalize_target(token) for token in target_tokens if normalize_target(token)]
-    if not normalized:
-        return "all"
-    return "__".join(normalized)
-
-
-def build_sample_key(sample: dict) -> str:
-    return f"{sample['metric']}_{sample['id']}"
-
-
-# =========================
-# DNSMOS
-# =========================
-def run_dnsmos(wav_path: Path) -> dict:
-    torch, torchaudio, dnsmos_metric = load_audio_runtime()
-    wav, sr = torchaudio.load(str(wav_path))
-
-    if wav.shape[0] > 1:
-        wav = wav.mean(dim=0, keepdim=True)
-
-    if sr != DNSMOS_SR:
-        wav = torchaudio.functional.resample(wav, sr, DNSMOS_SR)
-
-    wav = wav.squeeze(0)
-
-    with torch.no_grad():
-        score = dnsmos_metric(wav)
-
+def build_expert_runtime(args: argparse.Namespace, result_dir: Path, tmp_audio_dir: Path | None) -> dict:
     return {
-        "p808_mos": float(score[0]),
-        "mos_sig": float(score[1]),
-        "mos_bak": float(score[2]),
-        "mos_ovr": float(score[3]),
+        "result_dir": result_dir,
+        "tmp_audio_dir": tmp_audio_dir,
+        "nisqa": {
+            "python_bin": args.nisqa_python_bin,
+            "auto_download": args.auto_download_experts,
+            "cache_dir": args.expert_asset_dir,
+            "repo_ref": args.nisqa_repo_ref,
+            "repo_dir": args.nisqa_repo_dir,
+            "quality_model_path": args.nisqa_quality_model,
+            "tts_model_path": args.nisqa_tts_model,
+            "batch_size": args.nisqa_batch_size,
+            "num_workers": args.nisqa_num_workers,
+        },
     }
 
 
-# =========================
-# Expert pipeline
-# =========================
-def run_expert_pipeline(sample: dict, video_path: Path, tmp_audio_dir: Path) -> dict:
-    result: dict = {}
-    dimension = sample["dimension"]
-
-    if dimension == "A":
-        result["A"] = run_audio_experts(sample, video_path, tmp_audio_dir)
-    elif dimension == "V":
-        result["V"] = run_video_experts(sample, video_path)
-    elif dimension == "AV":
-        result["AV"] = run_av_experts(sample, video_path)
-    elif dimension == "AT":
-        result["AT"] = run_at_experts(sample, video_path)
-    elif dimension == "VT":
-        result["VT"] = run_vt_experts(sample, video_path)
-    elif dimension == "AVT":
-        result["AVT"] = run_avt_experts(sample, video_path)
-
-    return result
-
-
-def run_audio_experts(sample: dict, video_path: Path, tmp_audio_dir: Path) -> dict:
-    wav_path = tmp_audio_dir / f"{build_sample_key(sample)}.wav"
-    extract_audio(video_path, wav_path, sr=DNSMOS_SR)
-    return {"dnsmos": run_dnsmos(wav_path)}
-
-
-def run_video_experts(sample: dict, video_path: Path) -> dict:
-    return {"status": "not_implemented"}
-
-
-def run_av_experts(sample: dict, video_path: Path) -> dict:
-    return {"status": "not_implemented"}
-
-
-def run_at_experts(sample: dict, video_path: Path) -> dict:
-    return {"status": "not_implemented"}
-
-
-def run_vt_experts(sample: dict, video_path: Path) -> dict:
-    return {"status": "not_implemented"}
-
-
-def run_avt_experts(sample: dict, video_path: Path) -> dict:
-    return {"status": "not_implemented"}
-
-
-# =========================
-# MLLM pipeline
-# =========================
-def run_mllm_pipeline(sample: dict, video_path: Path) -> dict:
-    return {"status": "not_implemented"}
-
-
-# =========================
-# Summary
-# =========================
-def summarize_results(all_results: list[dict], prompt_specs: list[PromptSpec]) -> dict:
-    summary = {
-        "num_metrics": len(prompt_specs),
-        "metrics": [spec.metric for spec in prompt_specs],
-        "dimensions": sorted({spec.dimension for spec in prompt_specs}),
-        "num_samples": len(all_results),
-        "num_completed": sum(1 for item in all_results if item.get("status") == "ok"),
-        "num_missing_videos": sum(1 for item in all_results if item.get("status") == "missing_video"),
-        "missing_videos": [
-            item["expected_video_path"]
-            for item in all_results
-            if item.get("status") == "missing_video"
-        ],
-    }
-
-    dnsmos_values = {
-        "p808_mos": [],
-        "mos_sig": [],
-        "mos_bak": [],
-        "mos_ovr": [],
-    }
-    for item in all_results:
-        dnsmos = item.get("expert", {}).get("A", {}).get("dnsmos")
-        if dnsmos is None:
-            continue
-        for key in dnsmos_values:
-            if key in dnsmos:
-                dnsmos_values[key].append(dnsmos[key])
-
-    if any(dnsmos_values.values()):
-        summary["A"] = {"dnsmos_mean": {}}
-        for key, values in dnsmos_values.items():
-            summary["A"]["dnsmos_mean"][key] = sum(values) / len(values) if values else None
-
-    return summary
-
-
-# =========================
-# Main
-# =========================
 def main() -> None:
     args = parse_args()
     selected_specs = resolve_selected_specs(args.prompt_specs, args.target_tokens)
     samples = load_samples(selected_specs)
 
-    video_base_dir = resolve_video_base_dir(args)
-    result_dir = args.output_root / args.model_name / build_run_label(args.target_tokens)
+    expert_registry = build_expert_registry()
+    mllm_client = build_mllm_client(args)
+
+    video_base_dir = resolve_video_base_dir(args.video_dir, args.video_root, args.video_model_name)
+    judge_label = build_judge_label(args)
+    run_name = build_run_name(args)
+    result_dir = (
+        args.output_root
+        / args.video_model_name
+        / judge_label
+        / build_run_label(args.target_tokens)
+        / run_name
+    )
     tmp_audio_dir = result_dir / "_tmp_audio"
+    needs_audio_dir = any(spec.dimension == "A" for spec in selected_specs) and (args.run_expert or mllm_client is not None)
+    run_started_local = datetime.now().astimezone()
+    run_started_utc = run_started_local.astimezone(timezone.utc)
 
     ensure_dir(result_dir)
-    ensure_dir(tmp_audio_dir)
+    if needs_audio_dir:
+        ensure_dir(tmp_audio_dir)
+    expert_runtime = build_expert_runtime(args, result_dir, tmp_audio_dir if needs_audio_dir else None)
+    if args.run_expert and any(spec.metric in NISQA_REQUIRED_METRICS for spec in selected_specs):
+        expert_runtime["nisqa"] = prepare_nisqa_runtime_config(expert_runtime.get("nisqa"))
 
     save_json(
         {
-            "model_name": args.model_name,
+            "video_model_name": args.video_model_name,
             "prompt_root": str(args.prompt_root),
             "video_base_dir": str(video_base_dir),
             "selected_targets": [normalize_target(token) for token in args.target_tokens],
             "metrics": [spec.metric for spec in selected_specs],
             "dimensions": sorted({spec.dimension for spec in selected_specs}),
-            "naming_rule": "<metric>_<id>.mp4 (or .MP4)",
+            "run_name": run_name,
+            "run_started_at_local": run_started_local.isoformat(),
+            "run_started_at_utc": run_started_utc.isoformat(),
+            "output_layout": "outputs/<video_model_name>/<judge_label>/<targets>/<run_name>/",
+            "naming_rule": "Prefer sample.video_name, fallback to <metric>_<id>.mp4 (or .MP4)",
             "video_layout": "all selected videos may be mixed directly in one folder",
+            "judge_label": judge_label,
+            "a_dimension_rule": "All A-dimension evaluators must consume audio only after extracting waveform from the source video.",
+            "expert_registry": {
+                metric: [registration.name for registration in registrations]
+                for metric, registrations in sorted(expert_registry.items())
+            },
+            "expert_runtime": expert_runtime,
+            "mllm": (
+                {
+                    "enabled": True,
+                    "model": args.mllm_model,
+                    "base_url": args.mllm_base_url,
+                    "endpoint_path": args.mllm_endpoint_path,
+                    "timeout_sec": args.mllm_timeout_sec,
+                    "api_key_env": "QWEN_API_KEY",
+                }
+                if args.run_mllm
+                else {"enabled": False}
+            ),
+            "python_version": platform.python_version(),
+            "argv": sys.argv,
         },
         result_dir / "run_config.json",
     )
@@ -454,7 +352,7 @@ def main() -> None:
     all_results: list[dict] = []
 
     for sample in samples:
-        sample_key = build_sample_key(sample)
+        sample_key = build_sample_key(sample["metric"], sample["id"])
         video_path = resolve_video_path(video_base_dir, sample)
         one_result = {
             "id": sample["id"],
@@ -462,11 +360,9 @@ def main() -> None:
             "metric": sample["metric"],
             "dimension": sample["dimension"],
             "prompt": sample.get("prompt"),
-            "questions": {
-                key: value
-                for key, value in sample.items()
-                if key.startswith("Q")
-            },
+            "video_name": sample.get("video_name"),
+            "judge_input_modality": sample.get("judge_input_modality"),
+            "questions": sample["questions"],
             "prompt_file": sample["prompt_file"],
             "expected_video_path": str(video_path),
         }
@@ -483,12 +379,24 @@ def main() -> None:
 
         one_result["status"] = "ok"
         one_result["video_path"] = str(video_path)
+        prepared_media = prepare_sample_media(
+            sample=sample,
+            video_path=video_path,
+            tmp_audio_dir=tmp_audio_dir if needs_audio_dir else None,
+        )
+        if prepared_media.audio_path is not None:
+            one_result["audio_path"] = str(prepared_media.audio_path)
 
         if args.run_expert:
-            one_result["expert"] = run_expert_pipeline(sample, video_path, tmp_audio_dir)
+            one_result["expert"] = run_registered_experts(
+                sample=sample,
+                media=prepared_media,
+                runtime=expert_runtime,
+                registry=expert_registry,
+            )
 
-        if args.run_mllm:
-            one_result["mllm"] = run_mllm_pipeline(sample, video_path)
+        if mllm_client is not None:
+            one_result["mllm"] = run_qwen3_omni(mllm_client, sample, prepared_media)
 
         all_results.append(one_result)
 

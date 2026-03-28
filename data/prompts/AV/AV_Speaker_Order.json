@@ -318,5 +318,37 @@
     "Q3": "Judge only audio and video. Determine whether panel layout, simultaneous visibility, or border structure causes wrong-person or wrong-panel attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
     "id": 40,
     "video_name": "AV_Speaker_Order_40.mp4"
+  },
+  {
+    "prompt": "中文四分屏视频会议，左上主持人先开场，右上产品经理回应，左下工程师补充，右下设计师最后总结一句。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person or panel.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the speaking audio is attributed to the correct panel throughout the remote-call or split-screen layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether panel layout, simultaneous visibility, or border structure causes wrong-person or wrong-panel attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 41,
+    "video_name": "AV_Speaker_Order_41.mp4"
+  },
+  {
+    "prompt": "中文四分屏直播讨论视频，左上主播先提问，右上现场记者先答，左下评论员再补充，右下嘉宾最后回应。",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person or panel.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the speaking audio is attributed to the correct panel throughout the remote-call or split-screen layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether panel layout, simultaneous visibility, or border structure causes wrong-person or wrong-panel attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 42,
+    "video_name": "AV_Speaker_Order_42.mp4"
+  },
+  {
+    "prompt": "An English 2x2 video-call clip where the top-left host speaks first, the top-right guest answers second, the bottom-left analyst comments third, and the bottom-right reporter closes last.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person or panel.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the speaking audio is attributed to the correct panel throughout the remote-call or split-screen layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether panel layout, simultaneous visibility, or border structure causes wrong-person or wrong-panel attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 43,
+    "video_name": "AV_Speaker_Order_43.mp4"
+  },
+  {
+    "prompt": "An English four-panel team call where the top-left moderator opens, the bottom-left engineer answers, the top-right designer responds next, and the top-left moderator gives the final short line while the bottom-right manager stays visible.",
+    "Q1": "Judge only audio and video. Determine whether each spoken segment comes from the correct visible person or panel.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only audio and video. Determine whether the speaking audio is attributed to the correct panel throughout the remote-call or split-screen layout.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only audio and video. Determine whether panel layout, simultaneous visibility, or border structure causes wrong-person or wrong-panel attribution.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 44,
+    "video_name": "AV_Speaker_Order_44.mp4"
   }
 ]

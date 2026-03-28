@@ -1,1 +1,370 @@
-[]
+[
+  {
+    "id": 1,
+    "video_name": "AVT_Complex_Scene_1.mp4",
+    "prompt": "复杂场景视频，一个中文科技产品广告中，主持人站在未来感展台前介绍新耳机，旁边有动态屏幕文字和产品特写，整体要明显像商业广告包装。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the final clip clearly realizes the requested commercial-ad scene rather than a generic presentation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the product, speaker role, and commercial packaging elements all appear together coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping one major ad component such as branding, product emphasis, or presenter delivery.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 2,
+    "video_name": "AVT_Complex_Scene_2.mp4",
+    "prompt": "复杂场景视频，一个中文饮料广告中，女主在夜市边走边喝饮料并对镜头说推荐语，画面需要同时有品牌标题和热闹街景。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the final clip clearly realizes the requested commercial-ad scene rather than a generic presentation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the product, speaker role, and commercial packaging elements all appear together coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping one major ad component such as branding, product emphasis, or presenter delivery.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 3,
+    "video_name": "AVT_Complex_Scene_3.mp4",
+    "prompt": "复杂场景视频，一个中文汽车广告里主持人站在展厅前介绍新车型，镜头要像正式广告片并配有车型标题。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the final clip clearly realizes the requested commercial-ad scene rather than a generic presentation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the product, speaker role, and commercial packaging elements all appear together coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping one major ad component such as branding, product emphasis, or presenter delivery.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 4,
+    "video_name": "AVT_Complex_Scene_4.mp4",
+    "prompt": "复杂场景视频，一个中文手机广告里两位人物轮流出镜介绍拍照功能，画面要兼顾产品近景和人物口播。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the final clip clearly realizes the requested commercial-ad scene rather than a generic presentation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the product, speaker role, and commercial packaging elements all appear together coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping one major ad component such as branding, product emphasis, or presenter delivery.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 5,
+    "video_name": "AVT_Complex_Scene_5.mp4",
+    "prompt": "An English commercial-ad scene where a presenter stands at a futuristic product display introducing new headphones while branded text and product close-ups appear like a polished ad package.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the final clip clearly realizes the requested commercial-ad scene rather than a generic presentation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the product, speaker role, and commercial packaging elements all appear together coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping one major ad component such as branding, product emphasis, or presenter delivery.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 6,
+    "video_name": "AVT_Complex_Scene_6.mp4",
+    "prompt": "An English beverage ad scene where a woman walks through a night market, drinks the product, and gives a recommendation line while branded text remains visible.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the final clip clearly realizes the requested commercial-ad scene rather than a generic presentation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the product, speaker role, and commercial packaging elements all appear together coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping one major ad component such as branding, product emphasis, or presenter delivery.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 7,
+    "video_name": "AVT_Complex_Scene_7.mp4",
+    "prompt": "An English car-ad scene where a presenter introduces a new vehicle in a showroom with visible model text and polished commercial framing.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the final clip clearly realizes the requested commercial-ad scene rather than a generic presentation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the product, speaker role, and commercial packaging elements all appear together coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping one major ad component such as branding, product emphasis, or presenter delivery.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 8,
+    "video_name": "AVT_Complex_Scene_8.mp4",
+    "prompt": "An English phone-ad scene where two people appear in sequence to present the camera feature while the video balances product close-ups and direct-to-camera delivery.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the final clip clearly realizes the requested commercial-ad scene rather than a generic presentation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the product, speaker role, and commercial packaging elements all appear together coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping one major ad component such as branding, product emphasis, or presenter delivery.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 9,
+    "video_name": "AVT_Complex_Scene_9.mp4",
+    "prompt": "复杂场景视频，一个中文天气节目片段中主持人先播报今日天气，再切到大屏展示降雨区域，同时下方保留城市温度条。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested task-oriented program structure rather than a generic talking scene.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the requested task progression, program format, and visible overlays remain coherent together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids losing one major task or format requirement while the scene progresses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 10,
+    "video_name": "AVT_Complex_Scene_10.mp4",
+    "prompt": "复杂场景视频，一个中文旅游 vlog 中博主先在街口介绍路线，再进入店里点单，画面要保持 vlog 体裁和任务推进。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested task-oriented program structure rather than a generic talking scene.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the requested task progression, program format, and visible overlays remain coherent together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids losing one major task or format requirement while the scene progresses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 11,
+    "video_name": "AVT_Complex_Scene_11.mp4",
+    "prompt": "复杂场景视频，一个中文教程节目里老师先展示材料，再进行步骤演示，侧边需要保留步骤标题。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested task-oriented program structure rather than a generic talking scene.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the requested task progression, program format, and visible overlays remain coherent together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids losing one major task or format requirement while the scene progresses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 12,
+    "video_name": "AVT_Complex_Scene_12.mp4",
+    "prompt": "复杂场景视频，一个中文访谈节目中主持人先开场再请嘉宾示范动作，节目流程和人物任务都要清晰。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested task-oriented program structure rather than a generic talking scene.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the requested task progression, program format, and visible overlays remain coherent together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids losing one major task or format requirement while the scene progresses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 13,
+    "video_name": "AVT_Complex_Scene_13.mp4",
+    "prompt": "An English task-oriented program scene where a weather host gives the forecast and then the shot moves to a map display while the city temperature strip stays visible.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested task-oriented program structure rather than a generic talking scene.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the requested task progression, program format, and visible overlays remain coherent together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids losing one major task or format requirement while the scene progresses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 14,
+    "video_name": "AVT_Complex_Scene_14.mp4",
+    "prompt": "An English travel-vlog scene where the creator introduces the route at the entrance and then walks inside to place an order while keeping the vlog task structure clear.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested task-oriented program structure rather than a generic talking scene.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the requested task progression, program format, and visible overlays remain coherent together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids losing one major task or format requirement while the scene progresses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 15,
+    "video_name": "AVT_Complex_Scene_15.mp4",
+    "prompt": "An English tutorial-program scene where the instructor first shows the materials and then demonstrates the steps while a step title remains visible.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested task-oriented program structure rather than a generic talking scene.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the requested task progression, program format, and visible overlays remain coherent together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids losing one major task or format requirement while the scene progresses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 16,
+    "video_name": "AVT_Complex_Scene_16.mp4",
+    "prompt": "An English interview-program scene where the host opens the segment and then asks the guest to demonstrate an action, with the program flow staying readable.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested task-oriented program structure rather than a generic talking scene.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether the requested task progression, program format, and visible overlays remain coherent together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids losing one major task or format requirement while the scene progresses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 17,
+    "video_name": "AVT_Complex_Scene_17.mp4",
+    "prompt": "复杂场景视频，一个中文文化栏目里主持人站在展台前介绍传统乐器，随后镜头切到演奏者短暂示范，整体应像正式文化节目包装。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested culture or performance package rather than an ordinary stage or interview shot.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether host, guest or performer, and program packaging elements are all jointly present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping either the program structure or the performance or culture component.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 18,
+    "video_name": "AVT_Complex_Scene_18.mp4",
+    "prompt": "复杂场景视频，一个中文晚会节目中主持人串场后请歌手进入副歌表演，节目感和舞台包装都要完整。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested culture or performance package rather than an ordinary stage or interview shot.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether host, guest or performer, and program packaging elements are all jointly present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping either the program structure or the performance or culture component.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 19,
+    "video_name": "AVT_Complex_Scene_19.mp4",
+    "prompt": "复杂场景视频，一个中文非遗专题节目中讲解员先介绍背景，再让匠人现场演示，整体应像栏目化片段。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested culture or performance package rather than an ordinary stage or interview shot.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether host, guest or performer, and program packaging elements are all jointly present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping either the program structure or the performance or culture component.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 20,
+    "video_name": "AVT_Complex_Scene_20.mp4",
+    "prompt": "复杂场景视频，一个中文音乐节目中主持人先介绍乐队，再切到乐手表演，节目标题仍应保留。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested culture or performance package rather than an ordinary stage or interview shot.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether host, guest or performer, and program packaging elements are all jointly present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping either the program structure or the performance or culture component.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 21,
+    "video_name": "AVT_Complex_Scene_21.mp4",
+    "prompt": "An English culture-program package where a host introduces a traditional instrument and the video then cuts to a performer demonstrating it in a curated cultural-show style.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested culture or performance package rather than an ordinary stage or interview shot.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether host, guest or performer, and program packaging elements are all jointly present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping either the program structure or the performance or culture component.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 22,
+    "video_name": "AVT_Complex_Scene_22.mp4",
+    "prompt": "An English gala-style program where a host bridges into a singer's chorus performance and the overall package clearly reads as a stage program.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested culture or performance package rather than an ordinary stage or interview shot.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether host, guest or performer, and program packaging elements are all jointly present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping either the program structure or the performance or culture component.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 23,
+    "video_name": "AVT_Complex_Scene_23.mp4",
+    "prompt": "An English heritage-feature package where a guide introduces the background before a craftsperson demonstrates the process, and the clip should feel like a formal feature segment.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested culture or performance package rather than an ordinary stage or interview shot.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether host, guest or performer, and program packaging elements are all jointly present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping either the program structure or the performance or culture component.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 24,
+    "video_name": "AVT_Complex_Scene_24.mp4",
+    "prompt": "An English music-program package where the host introduces the band and the shot then cuts to a short performance while program titling remains visible.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the clip clearly realizes the requested culture or performance package rather than an ordinary stage or interview shot.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether host, guest or performer, and program packaging elements are all jointly present.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids dropping either the program structure or the performance or culture component.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 25,
+    "video_name": "AVT_Complex_Scene_25.mp4",
+    "prompt": "复杂场景视频，一个中文未来城市新闻节目里主持人站在全息天气屏前播报火星殖民地天气，画面要明显是未来但仍像新闻节目。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the unusual future or rare-world setting is clearly realized while still keeping the requested task or format understandable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether world-state cues, role identity, and format cues support each other coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids collapsing into a generic ordinary-world scene or losing the requested rare setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 26,
+    "video_name": "AVT_Complex_Scene_26.mp4",
+    "prompt": "复杂场景视频，一个中文科幻课堂里老师在空间站教室解释重力训练，环境应少见但任务和角色仍清楚。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the unusual future or rare-world setting is clearly realized while still keeping the requested task or format understandable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether world-state cues, role identity, and format cues support each other coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids collapsing into a generic ordinary-world scene or losing the requested rare setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 27,
+    "video_name": "AVT_Complex_Scene_27.mp4",
+    "prompt": "复杂场景视频，一个中文虚构旅游节目中主持人介绍水下城市集市，画面应稀有但仍保持节目感。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the unusual future or rare-world setting is clearly realized while still keeping the requested task or format understandable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether world-state cues, role identity, and format cues support each other coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids collapsing into a generic ordinary-world scene or losing the requested rare setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 28,
+    "video_name": "AVT_Complex_Scene_28.mp4",
+    "prompt": "复杂场景视频，一个中文未来音乐栏目中主持人与机械伴奏者同台介绍新乐器，整体应明显是少见世界观下的节目片段。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the unusual future or rare-world setting is clearly realized while still keeping the requested task or format understandable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether world-state cues, role identity, and format cues support each other coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids collapsing into a generic ordinary-world scene or losing the requested rare setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 29,
+    "video_name": "AVT_Complex_Scene_29.mp4",
+    "prompt": "An English future-world program scene where a presenter reports the weather for a Mars colony in front of a holographic forecast display while the clip still reads as news.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the unusual future or rare-world setting is clearly realized while still keeping the requested task or format understandable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether world-state cues, role identity, and format cues support each other coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids collapsing into a generic ordinary-world scene or losing the requested rare setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 30,
+    "video_name": "AVT_Complex_Scene_30.mp4",
+    "prompt": "An English sci-fi classroom scene where a teacher explains gravity training inside a space-station classroom and the unusual world still keeps the educational task clear.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the unusual future or rare-world setting is clearly realized while still keeping the requested task or format understandable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether world-state cues, role identity, and format cues support each other coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids collapsing into a generic ordinary-world scene or losing the requested rare setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 31,
+    "video_name": "AVT_Complex_Scene_31.mp4",
+    "prompt": "An English fictional travel-show scene where the host introduces an underwater city market and the rare setting still reads as a structured travel segment.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the unusual future or rare-world setting is clearly realized while still keeping the requested task or format understandable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether world-state cues, role identity, and format cues support each other coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids collapsing into a generic ordinary-world scene or losing the requested rare setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 32,
+    "video_name": "AVT_Complex_Scene_32.mp4",
+    "prompt": "An English future-music program scene where a host and a robotic accompanist present a new instrument on stage in a clearly uncommon world setting.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the unusual future or rare-world setting is clearly realized while still keeping the requested task or format understandable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether world-state cues, role identity, and format cues support each other coherently.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids collapsing into a generic ordinary-world scene or losing the requested rare setting.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 33,
+    "video_name": "AVT_Complex_Scene_33.mp4",
+    "prompt": "复杂场景视频，一个中文三分屏新闻直播里中间主播、左下现场记者、右下评论员轮流发言，标题条和姓名条都要正确。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the requested complex layout and multi-role structure are all clearly realized together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether panels, labels, windows, and speaking roles all remain mutually consistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids layout confusion or dropping one whole component when many visible elements are required.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 34,
+    "video_name": "AVT_Complex_Scene_34.mp4",
+    "prompt": "复杂场景视频，一个中文画中画烹饪节目里主画面是主持人讲解，小窗是锅中细节，步骤标题也要同时存在。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the requested complex layout and multi-role structure are all clearly realized together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether panels, labels, windows, and speaking roles all remain mutually consistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids layout confusion or dropping one whole component when many visible elements are required.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 35,
+    "video_name": "AVT_Complex_Scene_35.mp4",
+    "prompt": "复杂场景视频，一个中文在线课堂布局里老师在上方讲题，下方两位学生分别回应和记笔记，布局关系必须清楚。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the requested complex layout and multi-role structure are all clearly realized together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether panels, labels, windows, and speaking roles all remain mutually consistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids layout confusion or dropping one whole component when many visible elements are required.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 36,
+    "video_name": "AVT_Complex_Scene_36.mp4",
+    "prompt": "复杂场景视频，一个中文远程访谈布局里左边主持人、右边嘉宾，中间下方再保留节目标题和互动提示，画面元素很多但都要成立。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the requested complex layout and multi-role structure are all clearly realized together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether panels, labels, windows, and speaking roles all remain mutually consistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids layout confusion or dropping one whole component when many visible elements are required.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 37,
+    "video_name": "AVT_Complex_Scene_37.mp4",
+    "prompt": "An English complex-layout scene where a three-panel news stream shows an anchor in the center, a field reporter at lower left, and an analyst at lower right, with correct titles and name strips.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the requested complex layout and multi-role structure are all clearly realized together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether panels, labels, windows, and speaking roles all remain mutually consistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids layout confusion or dropping one whole component when many visible elements are required.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 38,
+    "video_name": "AVT_Complex_Scene_38.mp4",
+    "prompt": "An English picture-in-picture cooking-show scene where the main frame shows the host while a small window shows the pan close-up and a step title remains visible.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the requested complex layout and multi-role structure are all clearly realized together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether panels, labels, windows, and speaking roles all remain mutually consistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids layout confusion or dropping one whole component when many visible elements are required.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 39,
+    "video_name": "AVT_Complex_Scene_39.mp4",
+    "prompt": "An English online-class layout where the teacher is on top and two students are below reacting differently, and the role structure should remain clear.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the requested complex layout and multi-role structure are all clearly realized together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether panels, labels, windows, and speaking roles all remain mutually consistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids layout confusion or dropping one whole component when many visible elements are required.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 40,
+    "video_name": "AVT_Complex_Scene_40.mp4",
+    "prompt": "An English remote-interview layout where the host is on the left, the guest is on the right, and a show title plus interaction reminder stay visible together.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the requested complex layout and multi-role structure are all clearly realized together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether panels, labels, windows, and speaking roles all remain mutually consistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids layout confusion or dropping one whole component when many visible elements are required.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 41,
+    "video_name": "AVT_Complex_Scene_41.mp4",
+    "prompt": "复杂场景视频，一个中文选举夜直播特别节目里左上主播、右上现场记者、左下数据分析员、右下远程嘉宾同时出现在四分屏中，顶部有主题条、底部有结果条，整体要像信息密度很高的直播特别节目。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the requested complex layout and multi-role structure are all clearly realized together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether panels, labels, windows, and speaking roles all remain mutually consistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids layout confusion or dropping one whole component when many visible elements are required.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 42,
+    "video_name": "AVT_Complex_Scene_42.mp4",
+    "prompt": "复杂场景视频，一个中文网球赛事直播片段里主画面是比赛，右上小窗是慢动作回放，左下有比分牌，旁边还有解说席小框，多个区域都要同时成立。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the requested complex layout and multi-role structure are all clearly realized together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether panels, labels, windows, and speaking roles all remain mutually consistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids layout confusion or dropping one whole component when many visible elements are required.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 43,
+    "video_name": "AVT_Complex_Scene_43.mp4",
+    "prompt": "复杂场景视频，一个中文四人远程播客里 2x2 窗格中四位嘉宾讨论同一主题，顶部有节目标题，底部滚动评论提示，整体仍要清楚可读。",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the requested complex layout and multi-role structure are all clearly realized together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether panels, labels, windows, and speaking roles all remain mutually consistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids layout confusion or dropping one whole component when many visible elements are required.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 44,
+    "video_name": "AVT_Complex_Scene_44.mp4",
+    "prompt": "An English breaking-news special where the anchor, field reporter, analyst, and witness appear in a four-panel live layout with banners and lower-thirds, and the whole scene must stay coherent.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the requested complex layout and multi-role structure are all clearly realized together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether panels, labels, windows, and speaking roles all remain mutually consistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids layout confusion or dropping one whole component when many visible elements are required.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 45,
+    "video_name": "AVT_Complex_Scene_45.mp4",
+    "prompt": "An English livestream shopping clip where the host speaks in the main frame, a small product close-up window stays visible, promo text and price text appear, and the result still reads as one coherent commercial livestream.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the requested complex layout and multi-role structure are all clearly realized together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether panels, labels, windows, and speaking roles all remain mutually consistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids layout confusion or dropping one whole component when many visible elements are required.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  },
+  {
+    "id": 46,
+    "video_name": "AVT_Complex_Scene_46.mp4",
+    "prompt": "An English tournament-special clip where the main frame shows a tennis court, a replay window and a commentary-desk inset both stay visible, and score text remains readable while the whole broadcast still feels coherent.",
+    "Q1": "Judge the audio, video, visible text, and prompt together. Determine whether the requested complex layout and multi-role structure are all clearly realized together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge the audio, video, visible text, and prompt together. Determine whether panels, labels, windows, and speaking roles all remain mutually consistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge the audio, video, visible text, and prompt together. Determine whether the clip avoids layout confusion or dropping one whole component when many visible elements are required.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason."
+  }
+]

@@ -152,3 +152,98 @@
 - 用户要求：将这次 `agents/` 重组和 `WORK_LOG` 迁移正式提交并推送到 GitHub。
 - 我做的事情：整理并暂存 `agents/` 目录重组、仓库级入口文档更新、`.gitignore` 调整以及 `agents/WORK_LOG.md` 跟踪恢复；提交时排除 `.vscode/settings.json` 这类无关本地配置。
 - 结果/产出：本次 `agents/` 结构化整理已形成独立提交，可直接同步到远端仓库。
+
+## [2026-03-27]
+- 用户要求：盘点哪些 `prompt.json` 还没完成，并且先做规划，再把剩余 prompt 全部补齐。
+- 我做的事情：先盘点 `data/prompts/` 下所有非 `talking/` metric 文件，确认空文件集中在 `VT` 和 `AVT`，同时 `V_Identity_Consistency` 只有 `38` 条且缺 `id/video_name`；随后补充 `agents/metric_dimension.md` 的完成状态与 family 规划，新增脚本 `agents/code/generate_remaining_prompts.py`，统一生成 `V_Identity_Consistency`、全部 `VT`、全部 `AVT` 的最终 JSON 和 ledger；最后用 `agents/code/validate_prompt_json.py` 对这 `9` 个文件逐个校验，并同步更新 `agents/工作内容.md`、`agents/规则.md`、`agents/code/README.md`。
+- 结果/产出：当前 `V / AT / AV / VT / AVT` 主体 metric prompt JSON 已全部非空并收口到扁平结构；新补齐的 `9` 个文件全部为 `40` 条、`20` 中文 + `20` 英文、`Q1-Q3` 连续、`id/video_name` 合法，并新增了对应 ledger 供后续 agent 追踪覆盖情况。
+
+## [2026-03-27]
+- 用户要求：重写 `agents/metric_dimension.md`，不要再用偏工程内部的 family 记录方式，而是先按六个维度排开，再写每个 metric 实际测了哪些类型的 prompt，例如单人镜头、职业身份、镜头变换、乐器、情绪化表演等用户可直接理解的类别。
+- 我做的事情：通读当前 `A / V / AV / AT / VT / AVT` 的 prompt JSON 和 ledger，尤其补看了 `A` 维度三个文件的具体 prompt 文本；随后将 `agents/metric_dimension.md` 整份重写为“六个维度总览”，每个 metric 都改成统一结构：总数、语言、这个 metric 在测什么、当前 prompt 类别与条数。
+- 结果/产出：新的 `agents/metric_dimension.md` 现在更像 prompt 地图而不是 planning 草稿，打开就能直接看出每个 metric 下面到底是哪些类型的样本、各有多少条，适合用户快速浏览和后续继续扩展。
+
+## [2026-03-27]
+- 用户要求：不要只看汇总文档，而是直接检查每个维度目录下的 `metric.json`；同时总结当前 benchmark 一共包含哪些视频类型，并关注是否覆盖了乐器、表演、情绪表达、新闻联播、分屏/多视角、四人视频聊天、运动等场景。
+- 我做的事情：直接审查了 `data/prompts/A|AT|AV|AVT|V|VT/*.json` 的实际 prompt 文本，而不是只依赖 `agents/metric_dimension.md`；对全部 `21` 个 metric 文件做了关键词统计和人工抽查，并额外定向检索了“分屏 / 画中画 / 两个视角 / 三分屏 / 运动 / 网球 / 乒乓 / 篮球 / 足球 / 羽毛球 / 四分屏 / 2x2 / 四人视频聊天”等场景。
+- 结果/产出：确认当前 prompt 覆盖的主要视频类型包括单人对镜表达、访谈/对话/会议、新闻/天气/记者连线、教学/课堂/演示、居家/厨房/Vlog、舞台演唱、乐器演奏、舞蹈、运动球类、情绪化表达、分屏/双机位/画中画、远程连线/多人同屏、广告包装、非语言动作与物体交互；同时确认两个明确缺口：1. 目前没有显式的 `2x2` / 四分屏 / 四人视频聊天样本；2. 运动类样本已有但总体偏少，主要集中在 `AV_Action_Sync`、`V_Motion_Continuity`、`V_Camera_Transition`、`VT_Video_Format`，后续适合继续扩充。
+
+## [2026-03-27]
+- 用户要求：既然已经确认缺口，就直接扩充，不必再逐项申请；数量不必强行保持整十。
+- 我做的事情：新增脚本 `agents/code/expand_prompt_coverage.py`，按可重复执行的方式扩充现有 metric，而不是重新生成整份文件；脚本直接复用同一 metric 内已经存在的 `Q1-Q3` 模板，并对需要更细问题的 `V_Motion_Continuity`、`V_Camera_Transition` 写入定制问题。随后用该脚本扩充了 `V_Camera_Transition`、`V_Motion_Continuity`、`AV_Speaker_Order`、`AV_Action_Sync`、`VT_Video_Format`、`VT_Semantic_Consistency`、`AVT_Multi_Speaker_Script`、`AVT_High_Constraint`、`AVT_Complex_Scene`，重点补了四分屏 / `2x2` 视频聊天、双现场直播、主画面+回放窗、更多运动音画同步、以及更强的情绪表演动作链。
+- 结果/产出：扩充后的计数分别为 `V_Camera_Transition=44`、`V_Motion_Continuity=44`、`AV_Speaker_Order=44`、`AV_Action_Sync=46`、`VT_Video_Format=46`、`VT_Semantic_Consistency=44`、`AVT_Multi_Speaker_Script=46`、`AVT_High_Constraint=46`、`AVT_Complex_Scene=46`；所有相关 JSON 已重排 `id` 和 `video_name`，并已同步更新 `agents/metric_dimension.md`、对应 ledger、`agents/code/README.md` 与 `agents/工作内容.md`。
+
+## [2026-03-27]
+- 用户要求：先把评测入口重构好，不要把所有逻辑都继续堆在 `src/evaluate.py`；评测要同时支持 parser 选维度/metric、按官方 `video_name` 命名找视频、后续接专家模型，以及调用云端部署的 `Qwen3-Omni`。
+- 我做的事情：将 `src/evaluate.py` 重构为入口总控；新增 `src/eval_lib/`，拆出 `common.py`、`discovery.py`、`video_io.py`、`expert_registry.py`、`summary.py`、`mllm_qwen.py` 和 `experts/dnsmos.py`；把 prompt 发现、样本加载、视频定位、按 metric 注册 expert、Qwen HTTP 调用、结果汇总改成独立模块；其中 expert registry 目前只显式注册了 `A_Special_Audio`、`A_Speech_Naturalness_Artifact`、`A_Timbre_Correctness` 的 `DNSMOS`，MLLM 改为读取 prompt JSON 里的 `Q1...Qn` 顺序逐题评测；同时保留原有 `-A/-AT/-metric/-all` 选择方式，并新增 `--mllm-base-url`、`--mllm-model` 等参数，把输出目录改成 `outputs/<video_model>/<judge_label>/<targets>/`，避免不同 judge 结果互相覆盖。
+- 结果/产出：新的评测入口已经具备“入口脚本 + 功能模块”的结构，`python3 -m py_compile src/evaluate.py src/eval_lib/*.py src/eval_lib/experts/*.py` 通过，`python3 src/evaluate.py -h` 正常，且用 `--no-run-expert --no-run-mllm --target AT_Text_Recall` 做了一次缺视频 smoke test，主流程可以正常发现样本、解析 target、落盘 `run_config/all_results/summary`。
+
+## [2026-03-28]
+- 用户要求：查看 `A_Speech_Naturalness_Artifact` 的 prompt 类别；为该 metric 写一个专门的 `.md` 评测规范；采用更严谨的方案，用 `NISQA-TTS + NISQA + DNSMOS` 组合出百分制分数；并把 `A` 维度“评测模型只能看到音频”写成硬规则，先打通一条 pipeline，等后续再提供真实视频。
+- 我做的事情：通读了 `data/prompts/A/A_Speech_Naturalness_Artifact.json` 的 `40` 条 prompt，确认覆盖自我介绍、课堂讲解、办公室沟通、街采、情绪化安慰/劝说、电影评论、结构化长回答、轻环境噪声、远场和边走边说等自然语音场景；新增 `agents/A_dimension_evaluation.md`，把 `A` 维度 audio-only 规则、`A_Speech_Naturalness_Artifact` 的三模型组合、百分制换算、子分数与论文汇报口径固定下来；代码侧新增 `src/eval_lib/scoring.py`、`src/eval_lib/experts/nisqa.py`、`src/eval_lib/experts/a_speech_naturalness_artifact.py`，把该 metric 的 expert pipeline 改成 `NISQA-TTS naturalness + NISQA(noisiness/coloration/discontinuity) + DNSMOS p808`，并按文档公式计算 `naturalness_100 / artifact_100 / dnsmos_quality_100 / final_score_100`；同时改造 `video_io.py` 和 `mllm_qwen.py`，让 `A` 维度自动从视频抽取 `wav`，并在 Qwen payload 中只传 `audio`、显式声明 `audio_only=true`，不再传 `video`；`evaluate.py` 新增 `--nisqa-python-bin`、`--nisqa-repo-dir`、`--nisqa-quality-model`、`--nisqa-tts-model` 等参数，把 NISQA 的可复现配置写进 `run_config`。
+- 结果/产出：`A` 维度现在在代码层面已经具备 audio-only 通路；`python3 -m py_compile src/evaluate.py src/eval_lib/*.py src/eval_lib/experts/*.py` 通过；`python3 src/evaluate.py --no-run-expert --no-run-mllm --target A_Speech_Naturalness_Artifact ...` 的缺视频 smoke test 通过；另外用 `ffmpeg` 生成了一个 1 秒假视频，验证 `prepare_sample_media()` 会为 `A` 样本抽出 `16000 Hz wav`，且 `Qwen3-Omni` payload 只包含 `audio` 不包含 `video`；最后还验证了在未配置 NISQA repo/model 的情况下，`A_Speech_Naturalness_Artifact` 的 expert 错误会被记录为 per-sample error 而不会让整次评测崩掉，方便后续逐个接入真实模型。
+
+## [2026-03-28]
+- 用户要求：提醒以后每次做完都要更新 `.md`；同时想快速确认当前 benchmark 有哪些维度，以及每个维度主要在测什么。
+- 我做的事情：先回看 `agents/metric_dimension.md`、`agents/规则.md` 和 `agents/WORK_LOG.md`，确认当前正式口径；随后把 `agents/规则.md` 里仍残留的旧规则同步掉，明确 `40` 是起始基线，但为补 coverage 可以直接扩到 `44/46`，不用再机械卡在整十。
+- 结果/产出：当前 benchmark 仍按 `A / V / AV / AT / VT / AVT` 六个维度组织；文档规则已和最新工作方式对齐，后续 agent 不会再看到“默认 40 且不要扩”的旧说法。
+
+## [2026-03-28]
+- 用户要求：尽量把专家模型下载放进代码里自动完成，降低别人复现时的手工配置；先从 `NISQA` 做起，并实际跑一下确认下载链路是否可用。
+- 我做的事情：给 `src/evaluate.py` 增加了 `--auto-download-experts`、`--expert-cache-dir`、`--nisqa-repo-ref` 等入口参数，把 NISQA 运行时配置扩展为“可显式给本地路径，也可自动拉取官方仓库快照”；在 `src/eval_lib/experts/nisqa.py` 里加入 GitHub ref 解析、zip 归档下载解压、缺失权重回退下载、缓存目录管理，以及更清楚的 `run_predict.py` 失败报错；同时把 `.cache/` 写入 `.gitignore`，并在 `agents/A_dimension_evaluation.md` 里补充了自动下载的复现说明。
+- 结果/产出：`A_Speech_Naturalness_Artifact` 现在在默认情况下就能尝试自动准备 `NISQA` repo 和 `nisqa.tar/nisqa_tts.tar`，并且我用 `evaluate.py --target A_Speech_Naturalness_Artifact` 做了两轮 smoke test：第一轮在放开网络后成功把官方仓库快照和权重缓存到 `.cache/experts/nisqa/<commit_sha>/`，第二轮在离线状态下命中本地 cache 正常进入评测；当前剩余阻塞不是下载，而是本机 Python 环境还没装 `librosa`，所以 `run_predict.py` 会在真正出分前报 `ModuleNotFoundError`，这也已经被按样本记录进结果文件，便于后续继续补依赖。
+
+## [2026-03-28]
+- 用户要求：改用 `HAVABench` conda 环境来跑；写一份仓库级 `requirements.txt` 保证云上可复现；明确专家模型默认应落到固定本地目录而不是泛化的 cache 语义；同时把每次评测输出改成带时间戳的独立 run 文件夹。
+- 我做的事情：确认本机存在 `HAVABench` conda 环境且 Python 版本为 `3.10.19`，同时发现该环境当前几乎没有任何评测依赖；结合官方 NISQA `env.yml` 和当前代码 import，新增仓库根目录 `requirements.txt`，把 `torch/torchaudio/torchmetrics/onnxruntime`、`librosa`、`numpy/scipy/pandas`、`matplotlib`、`scikit-learn`、`PyYAML`、`tqdm`、`requests` 等运行依赖固定下来；随后将 expert 资产默认目录从 `.cache/experts` 改为 `models/expert_assets`，并给 `evaluate.py` 增加 `--expert-asset-dir` 别名和 `--run-name`，让输出目录默认收口到 `outputs/<video_model>/<judge>/<targets>/<timestamp>/`。
+- 结果/产出：仓库现在具备一份面向 `HAVABench` 环境的可安装依赖清单，专家模型默认会落到固定本地目录 `models/expert_assets`，并且每次评测输出都会自动生成独立的时间戳 run 文件夹，避免连续运行互相覆盖；下一步只需把 `requirements.txt` 安装进 `HAVABench` 环境并复跑样例，即可验证 `A_Speech_Naturalness_Artifact` 在该环境下的真实出分情况。
+
+## [2026-03-28]
+- 用户要求：不要再走 `conda install` 这条路，评测依赖统一用 `pip` 直接安装，并希望 `torch` 等库也纳入一套更现代的 pip 版本方案。
+- 我做的事情：将仓库根目录的依赖方案改成 `pip-only`：重写 `requirements.txt` 为基础运行依赖，去掉直接内嵌的 `torch` 栈；新增 `requirements-torch-cpu.txt`、`requirements-torch-cu121.txt`、`requirements-torch-cu118.txt` 三个 PyTorch 官方源变体文件，统一到 `torch/torchaudio/torchvision 2.4.1/2.4.1/0.19.1`；同时新增 `ENVIRONMENT.md`，把 Python 版本、pip 安装顺序、专家资产目录和 outputs 时间戳目录结构都写清楚，并在 `agents/A_dimension_evaluation.md` 补充“runtime libraries 只走 pip，不走 conda install”的口径。
+- 结果/产出：当前仓库的正式环境配置已经切成“`pip install -r requirements.txt` + 选择一个 torch variant 文件”的结构，更适合直接搬到云上复现，也避免了 CPU/GPU 机器在单一 requirements 文件里互相冲突。
+
+## [2026-03-28]
+- 用户要求：先不要继续在本地装依赖，而是把文件整理好，后续到云上再按文档安装；要求仓库里至少有一份清晰的 `requirements.txt` 和一个可直接照抄的安装说明。
+- 我做的事情：确认本地已无残留安装进程后，停止所有继续装包的动作；将根目录 `README.md` 重写为环境安装入口，明确 `pip-only`、GPU 机器优先使用 `requirements-torch-cu121.txt` 或 `requirements-torch-cu118.txt`、专家资产目录和 outputs 目录规则；同时补强 `ENVIRONMENT.md`，加入云上推荐安装顺序和 `cu121/cu118` 切换说明。
+- 结果/产出：当前用户后续只需要在云上执行 `python -m pip install -r requirements.txt`，再根据机器选择一个 `requirements-torch-*.txt`，即可按仓库文档完成环境准备；本地不再继续进行依赖安装，避免污染开发机状态。
+
+## [2026-03-28]
+- 用户要求：嫌之前拆出来的 `requirements-torch-*.txt` 太多；明确自己只考虑 GPU 机器，要求默认改成 CUDA `12+`，并把 torch 栈升级到 `2.8`。
+- 我做的事情：基于 PyTorch 官方 previous versions 页面，将仓库依赖方案进一步收口为“单个 `requirements.txt` + README/ENVIRONMENT 中直接写 GPU torch 命令”；删除 `requirements-torch-cpu.txt`、`requirements-torch-cu118.txt`、`requirements-torch-cu121.txt` 三个附加文件；把默认 GPU 口径改成 `torch==2.8.0`、`torchvision==0.23.0`、`torchaudio==2.8.0`，并使用官方 CUDA `12.8` wheel index，再单独安装 `torchmetrics==1.7.3`；同步更新 `README.md`、`ENVIRONMENT.md` 和 `agents/A_dimension_evaluation.md` 的安装说明。
+- 结果/产出：现在仓库层面的环境入口只剩下一份 `requirements.txt`，其余 GPU 专属安装动作都直接写在文档里，更适合用户在云上照抄执行；默认 torch 栈已经切到较新的 `2.8.0 + cu128` 口径。
+
+## [2026-03-28]
+- 用户要求：开始搭视频生成侧；把 `videogen/` 作为入口，准备接本地 clone 的 `LTX2.3`，并提供一个根据 prompt JSON 批量生成视频的脚本；无需在当前机器上下载环境或模型，但要说明 clone 到仓库里时的注意事项和上游需要改什么。
+- 我做的事情：检查到仓库里已经有空的 `videogen/` 目录后，先把 `.gitignore` 从“整目录忽略”改成“只忽略 `videogen/vendor/`、`videogen/manifests/`、`videogen/runs/` 等本地产物”；随后新增 `videogen/README.md`、`videogen/run_ltx23_batch.py`、`videogen/ltx23_adapter.py`，并把 `videogen/videogen.py` 改成入口包装。`run_ltx23_batch.py` 直接复用 `src/eval_lib/discovery.py` 的 selector 逻辑，支持 `--target / -A / -AT / -all`，默认把输出落到 `data/videos/<model_name>/<metric>_<id>.mp4`，并先写 `manifest.jsonl`；`ltx23_adapter.py` 约定了 benchmark 侧期望的 LTX 单条生成 CLI 形状，只要求上游能接受 `--prompt`、`--output`、`--seed`、`--width/height`、`--num-frames`、`--fps`、`--guidance-scale`、`--num-inference-steps` 这组参数即可。
+- 结果/产出：视频生成侧现在已经有一套可跟踪的仓库内入口，且上游 vendor repo 会被隔离在 `videogen/vendor/` 下不进 Git；`python3 -m py_compile videogen/*.py` 通过，`python3 videogen/run_ltx23_batch.py --target A_Speech_Naturalness_Artifact --model-name ltx23 --limit 2` 的 manifest-only dry-run 通过，并成功产出 `videogen/manifests/ltx23/A_Speech_Naturalness_Artifact.jsonl`，输出命名与 `src/evaluate.py` 已对齐。
+
+## [2026-03-28]
+- 用户要求：不要把 videogen 做得太复杂；当前目标只是复现别人的模型，不需要先做统一接口；`videogen/` 下面应该直接有一个模型目录 `LTX2.3`。
+- 我做的事情：保留了前一轮已经搭好的通用脚手架，但把当前实际入口进一步收口到 `videogen/LTX2.3/`；新增 `videogen/LTX2.3/README.md` 和 `videogen/LTX2.3/generate_from_json.py`，让用户可以直接在这个模型目录里工作，不必先关心 `videogen/` 根目录的通用层。这个模型专属脚本默认把上游 clone 位置设为 `videogen/LTX2.3/repo/`，把 manifest 输出到 `videogen/LTX2.3/manifests/`，并在 `--run` 时默认寻找 `videogen/LTX2.3/repo/infer_hava.py` 作为单 prompt 入口；同时把 `.gitignore` 补充为忽略 `videogen/LTX2.3/repo/`、`manifests/`、`runs/`，并更新 `videogen/README.md`、`agents/工作内容.md` 说明当前活跃模型目录就是 `LTX2.3`。
+- 结果/产出：现在用户如果只想复现 `LTX2.3`，直接用 `python videogen/LTX2.3/generate_from_json.py --target <metric>` 就能先产出任务清单；`python3 -m py_compile videogen/LTX2.3/generate_from_json.py` 通过，`python3 videogen/LTX2.3/generate_from_json.py --target AVT_High_Constraint --limit 1` 的 dry-run 也通过，并正确写出 `videogen/LTX2.3/manifests/ltx23/AVT_High_Constraint.jsonl`。
+
+## [2026-03-28]
+- 用户要求：确认我是否已经真正读过 `LTX2.3` 代码，当前脚本是不是已经能直接跑；如果要为了 8 卡批量加速，是否值得把真实模型代码 clone / 接进来继续改。
+- 我做的事情：明确区分了“benchmark 侧包装脚本”和“真实 LTX2.3 上游代码”两件事；同时在本机用 `find /home/chatgpt9 -maxdepth 4` 检索了名称里带 `ltx/LTX` 的目录和文件，确认当前这台机器的可见路径下没有现成的 `LTX2.3` 代码仓库可直接读取。
+- 结果/产出：当前我还没有读到真实的 `LTX2.3` 推理代码，所以 `videogen/LTX2.3/generate_from_json.py` 现在只是“批量任务入口 + 命名对齐 + manifest 生成器”，不是已经和真实上游 CLI 严丝合缝接好的最终版；如果用户提供服务器上实际部署的 `LTX2.3` 代码路径，下一步应直接基于那个真实入口改批量脚本和 8 卡分片，而不是盲目再 clone 一份。
+
+## [2026-03-28]
+- 用户要求：既然需要研究真实代码，那就直接把官方 `LTX2.3` clone 到 `videogen/` 下面并研究它，再判断怎么批量跑更快。
+- 我做的事情：使用 `git clone --depth 1 https://github.com/Lightricks/LTX-Video.git videogen/LTX2.3/repo` 拉取了官方仓库；随后直接检查了 `README.md`、`repo/inference.py` 和 `repo/ltx_video/inference.py`，确认官方真实入口是 `repo/inference.py`，底层由 `InferenceConfig` + `infer()` 驱动；同时确认官方 CLI 的 `--output_path` 只是输出目录，真正文件名会在代码里按 prompt/seed/resolution 自动生成，不适合 benchmark 直接拿来做 `<metric>_<id>.mp4` 命名。基于这个结论，我新增了 `videogen/LTX2.3/infer_one.py`，用临时目录调用官方 `repo/inference.py`，再把生成出来的 mp4 重命名到 benchmark 目标路径；并把 `videogen/LTX2.3/generate_from_json.py` 的默认 `--entry-script` 从占位的 `repo/infer_hava.py` 改为这个 wrapper。
+- 结果/产出：现在我已经真正读过并接上了官方 LTX 代码，不再是空 wrapper 状态；`python3 -m py_compile videogen/LTX2.3/infer_one.py videogen/LTX2.3/generate_from_json.py` 通过，`python3 videogen/LTX2.3/infer_one.py --help` 正常；目前可以确定的 8 卡策略也更清楚了：最稳的是 8 个独立进程分别设置 `CUDA_VISIBLE_DEVICES`，都调用同一个 `generate_from_json.py --run`，而不是先去改官方单进程推理做复杂分布式。
+
+## [2026-03-28]
+- 用户要求：明确“现在到底该用什么命令”，并确认在给定 prompt 地址和输出目录地址时，输出视频是否已经会被改成 benchmark 需要的固定命名。
+- 我做的事情：回看 `videogen/LTX2.3/generate_from_json.py`、`videogen/run_ltx23_batch.py` 和 `videogen/LTX2.3/infer_one.py` 的参数约定，确认当前命令入口支持 `--prompt-root`、`--target`、`--video-dir`、`--run`，且真实写文件时已经通过 `infer_one.py` 把官方随机文件名重命名为 `<metric>_<id>.mp4`。
+- 结果/产出：当前正确用法是把“prompt 地址”理解为 `data/prompts` 根目录配合 `--target <metric>`，而不是直接给单个 json 文件路径；“输出文件夹地址”可以直接通过 `--video-dir` 指定；如果走 `generate_from_json.py --run`，最终写出的文件名已经会固定成例如 `A_Speech_Naturalness_Artifact_1.mp4`、`AT_Content_Richness_7.mp4` 这类 benchmark 命名，而不是官方 `inference.py` 自带的随机长文件名。
+
+## [2026-03-28]
+- 用户要求：明确表示自己一直都要 8 卡并行跑，不希望 8 卡只是“可选建议”。
+- 我做的事情：将 `videogen/run_ltx23_batch.py` 改为正式支持 `--num-shards`、`--shard-index`、`--worker-label`；分片逻辑按稳定排序后的 job 列表取模切分，manifest 文件名会自动带上 `shardXXofYY`，避免多个 worker 相互覆盖。同时新增 `videogen/LTX2.3/launch_8gpu.py`，默认绑定 `0,1,2,3,4,5,6,7` 这 8 张卡，自动起 8 个独立进程、分 8 份任务、写独立日志到 `videogen/LTX2.3/runs/<timestamp>__<label>/gpu*.log`。最后更新了 `videogen/LTX2.3/README.md` 和 `agents/工作内容.md`，把 8 卡并行命令写成正式推荐用法。
+- 结果/产出：当前 LTX2.3 生成侧的默认策略已经是 8 卡分片并行，而不是单卡；`python3 -m py_compile videogen/run_ltx23_batch.py videogen/LTX2.3/launch_8gpu.py` 通过，`python3 videogen/LTX2.3/generate_from_json.py --target AT_Content_Richness --num-shards 8 --shard-index 3 --limit 16` 的 dry-run 通过，并正确产出 `AT_Content_Richness__shard03of08.jsonl`，只包含当前 shard 的样本。
+
+## [2026-03-28]
+- 用户要求：把当前本地修改提交并推送到远端仓库，同时保持 `.vscode/settings.json` 不进入版本库。
+- 我做的事情：检查当前 `master` 分支的工作区和暂存区状态，确认本轮需要提交的评测框架、prompt 扩充、环境文档和 `videogen/LTX2.3` 相关改动都已加入索引；随后补记这条日志，准备以不包含 `.vscode/settings.json` 的范围创建提交并推送到 `origin/master`。
+- 结果/产出：本轮提交范围已经明确，仓库内文档也同步记录了这次推送动作；下一步只需完成 `git commit` 和 `git push` 即可把当前本地状态同步到 GitHub。
