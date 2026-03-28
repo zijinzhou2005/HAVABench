@@ -107,6 +107,37 @@ python videogen/LTX2.3/generate_from_json.py \
   --extra-arg=configs/ltxv-2b-0.9.8-distilled.yaml
 ```
 
+如果你服务器上实际跑通的是官方 module 入口，例如：
+
+```bash
+python -m ltx_pipelines.ti2vid_two_stages \
+  --checkpoint-path path/to/checkpoint.safetensors \
+  --distilled-lora path/to/distilled_lora.safetensors 0.8 \
+  --spatial-upsampler-path path/to/upsampler.safetensors \
+  --gemma-root path/to/gemma \
+  --prompt "A beautiful sunset over the ocean" \
+  --output-path output.mp4
+```
+
+那就直接用 benchmark 这边的 8 卡入口透传成批量任务：
+
+```bash
+python videogen/LTX2.3/launch_8gpu.py \
+  --python-bin /你的/LTX环境/python \
+  --label smoke16 \
+  --target AT_Content_Richness \
+  --pipeline-module ltx_pipelines.ti2vid_two_stages \
+  --checkpoint-path /path/to/checkpoint.safetensors \
+  --distilled-lora-path /path/to/distilled_lora.safetensors \
+  --distilled-lora-scale 0.8 \
+  --spatial-upsampler-path /path/to/upsampler.safetensors \
+  --gemma-root /path/to/gemma \
+  --video-dir /你的/HAVABench/data/videos/ltx23 \
+  --limit 16
+```
+
+这条模式下不会调用 `repo/inference.py`，而是直接跑你环境里已经可用的 `python -m ltx_pipelines.ti2vid_two_stages`。
+
 ## LTX 源码目录
 
 默认只在两种情况下自动找到 LTX 源码目录：

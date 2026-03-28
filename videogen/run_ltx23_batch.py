@@ -123,6 +123,39 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         help="One-prompt inference entry inside the upstream LTX repo.",
     )
     parser.add_argument(
+        "--pipeline-module",
+        help=(
+            "Alternative upstream entry invoked as `python -m <module>`, "
+            "for example ltx_pipelines.ti2vid_two_stages."
+        ),
+    )
+    parser.add_argument(
+        "--checkpoint-path",
+        type=Path,
+        help="Checkpoint path used by --pipeline-module mode.",
+    )
+    parser.add_argument(
+        "--distilled-lora-path",
+        type=Path,
+        help="Distilled LoRA path used by --pipeline-module mode.",
+    )
+    parser.add_argument(
+        "--distilled-lora-scale",
+        type=float,
+        default=0.8,
+        help="Distilled LoRA scale paired with --distilled-lora-path. Default: 0.8",
+    )
+    parser.add_argument(
+        "--spatial-upsampler-path",
+        type=Path,
+        help="Spatial upsampler checkpoint path used by --pipeline-module mode.",
+    )
+    parser.add_argument(
+        "--gemma-root",
+        type=Path,
+        help="Gemma root path used by --pipeline-module mode.",
+    )
+    parser.add_argument(
         "--python-bin",
         default=sys.executable,
         help="Python binary used to execute the upstream entry script. Default: current python",

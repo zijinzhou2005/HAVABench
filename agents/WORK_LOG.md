@@ -272,3 +272,8 @@
 - 用户要求：明确要求当前 benchmark 仓库本身就应该 push 上去，服务器只要 `pull` 下来就能用，不接受再额外假设某个机器上“刚好已经有 `videogen/LTX2.3/repo`”。
 - 我做的事情：检查了本地 `videogen/LTX2.3/repo`，发现总大小约 `710M`，但其中 `356M` 是上游 `.git` 历史，另外约 `354M` 是 `docs/_static` 演示 gif；真正推理所需源码和配置不到 `1MB`。因此我把 `repo/` 转成随仓库提交的源码快照：将上游 `.git` 备份移到 `/tmp/ltx23_repo_git_backup_20260328`，将 `docs/_static` 备份移到 `/tmp/ltx23_repo_docs_static_backup_20260328`，并在根 `.gitignore` 中改为只忽略 `videogen/LTX2.3/repo/docs/_static/`，不再忽略整个 `repo/`。同时把 `videogen/LTX2.3/README.md` 改成“仓库已自带可运行的 `repo/` 快照”的口径。
 - 结果/产出：后续这个 benchmark 仓库 push 上去后，服务器只要 `git pull` 就会拿到 LTX 所需的源码目录，不再依赖机器上额外单独 clone 上游仓库；同时又避免把上游完整历史和几百 MB 的演示素材塞进主仓库历史。
+
+## [2026-03-28]
+- 用户要求：说明自己服务器上真正跑通的并不是 `repo/inference.py`，而是官方给的 `python -m ltx_pipelines.ti2vid_two_stages ...` 命令，希望 benchmark 批量脚本能对接这条入口。
+- 我做的事情：给 `videogen/run_ltx23_batch.py` 新增了 module 模式参数：`--pipeline-module`、`--checkpoint-path`、`--distilled-lora-path`、`--distilled-lora-scale`、`--spatial-upsampler-path`、`--gemma-root`；同时在 `videogen/ltx23_adapter.py` 里加入 `build_pipeline_module_command()`，让 batch launcher 可以直接组装 `python -m ltx_pipelines.ti2vid_two_stages --prompt ... --output-path ...` 这类官方命令，而不再强制走 vendored `repo/inference.py`。最后同步更新了 `videogen/LTX2.3/README.md` 的示例。
+- 结果/产出：现在 LTX2.3 批量生成侧已经支持两种上游模式：`repo/inference.py` 和你服务器上已跑通的 `ltx_pipelines.ti2vid_two_stages`；后者更适合你当前云端环境，因为它直接复用你已经配置好的权重和 Python 依赖。
