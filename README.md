@@ -27,6 +27,12 @@ This uses the official PyTorch CUDA 12.8 wheels for `torch 2.8.0`.
 If your cloud image is tied to another CUDA 12.x variant, switch the wheel
 index accordingly.
 
+`requirements.txt` already includes the non-torch expert stack for:
+
+- `NISQA` / `NISQA-TTS`
+- `InsightFace` / `ArcFace`-style face identity scoring
+- `onnxruntime-gpu` for CUDA 12.x inference
+
 ## Expert Assets
 
 Expert assets are downloaded automatically by default into:
@@ -39,8 +45,10 @@ This is mainly used for:
 
 - `NISQA`
 - `NISQA-TTS`
+- `InsightFace` model packs such as `buffalo_l`
 
 `DNSMOS` is loaded through `torchmetrics` and will prepare its own required files at runtime.
+`InsightFace` will auto-download model packs under `models/expert_assets/insightface/models/`.
 
 ## Running Evaluation
 
@@ -48,7 +56,7 @@ Example:
 
 ```bash
 python src/evaluate.py \
-  --target A_Speech_Naturalness_Artifact \
+  --target V_Identity_Consistency \
   --video-dir /path/to/videos \
   --run-expert \
   --no-run-mllm

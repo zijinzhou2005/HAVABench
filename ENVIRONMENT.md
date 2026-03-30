@@ -12,6 +12,13 @@ Recommended Python:
 python -m pip install -r requirements.txt
 ```
 
+This file already includes the non-torch runtime for:
+
+- `NISQA` / `NISQA-TTS`
+- `InsightFace`
+- `onnxruntime-gpu`
+- `opencv-python-headless`
+
 ## 2. Install Torch For GPU
 
 Default recommendation:
@@ -33,6 +40,12 @@ Practical recommendation for a GPU machine:
 
 ```text
 models/expert_assets
+```
+
+`InsightFace` model packs such as `buffalo_l` will also be cached under:
+
+```text
+models/expert_assets/insightface/models/
 ```
 
 This is controlled by:
@@ -59,7 +72,7 @@ If `--run-name` is not provided, `run_name` defaults to a timestamp such as:
 
 ```bash
 python src/evaluate.py \
-  --target A_Speech_Naturalness_Artifact \
+  --target V_Identity_Consistency \
   --video-dir /path/to/videos \
   --run-expert \
   --no-run-mllm

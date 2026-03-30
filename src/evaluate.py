@@ -24,6 +24,7 @@ from eval_lib.common import (
 )
 from eval_lib.discovery import PromptSpec, discover_prompt_specs, load_samples, resolve_selected_specs
 from eval_lib.expert_registry import build_expert_registry, run_registered_experts
+from eval_lib.experts.insightface_runtime import build_default_insightface_runtime
 from eval_lib.experts.nisqa import NISQA_REQUIRED_METRICS, prepare_nisqa_runtime_config
 from eval_lib.mllm_qwen import QwenOmniClient, QwenOmniConfig, run_qwen3_omni
 from eval_lib.summary import summarize_results
@@ -163,6 +164,35 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         help="Number of workers passed to NISQA run_predict.py. Default: 0",
     )
     parser.add_argument(
+        "--insightface-model-pack",
+        default=os.getenv("INSIGHTFACE_MODEL_PACK", "buffalo_l"),
+        help="InsightFace model pack used for V_Identity_Consistency. Default: buffalo_l",
+    )
+    parser.add_argument(
+        "--insightface-det-size",
+        type=int,
+        default=int(os.getenv("INSIGHTFACE_DET_SIZE", "640")),
+        help="Square detection size passed to InsightFace FaceAnalysis.prepare(). Default: 640",
+    )
+    parser.add_argument(
+        "--insightface-det-thresh",
+        type=float,
+        default=float(os.getenv("INSIGHTFACE_DET_THRESH", "0.50")),
+        help="Detection threshold for InsightFace FaceAnalysis.prepare(). Default: 0.50",
+    )
+    parser.add_argument(
+        "--insightface-max-sampled-frames",
+        type=int,
+        default=int(os.getenv("INSIGHTFACE_MAX_SAMPLED_FRAMES", "32")),
+        help="Maximum uniformly sampled frames per video for V_Identity_Consistency. Default: 32",
+    )
+    parser.add_argument(
+        "--insightface-min-valid-frames",
+        type=int,
+        default=int(os.getenv("INSIGHTFACE_MIN_VALID_FRAMES", "3")),
+        help="Minimum valid tracked face frames required to score V_Identity_Consistency. Default: 3",
+    )
+    parser.add_argument(
         "--strict-missing-video",
         action="store_true",
         help="Stop immediately if an expected video file is missing.",
@@ -263,6 +293,16 @@ def build_mllm_client(args: argparse.Namespace) -> QwenOmniClient | None:
 
 
 def build_expert_runtime(args: argparse.Namespace, result_dir: Path, tmp_audio_dir: Path | None) -> dict:
+    insightface_runtime = build_default_insightface_runtime(args.expert_asset_dir)
+    insightface_runtime.update(
+        {
+            "model_pack": args.insightface_model_pack,
+            "det_size": args.insightface_det_size,
+            "det_thresh": args.insightface_det_thresh,
+            "max_sampled_frames": args.insightface_max_sampled_frames,
+            "min_valid_frames": args.insightface_min_valid_frames,
+        }
+    )
     return {
         "result_dir": result_dir,
         "tmp_audio_dir": tmp_audio_dir,
@@ -277,6 +317,7 @@ def build_expert_runtime(args: argparse.Namespace, result_dir: Path, tmp_audio_d
             "batch_size": args.nisqa_batch_size,
             "num_workers": args.nisqa_num_workers,
         },
+        "insightface": insightface_runtime,
     }
 
 

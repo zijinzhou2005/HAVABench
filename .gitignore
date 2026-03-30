@@ -8,13 +8,3 @@ scripts/
 __pycache__/
 *.pyc
 .cache/
-
-# videogen source is tracked; runtime artifacts stay local-only
-videogen/vendor/
-videogen/manifests/
-videogen/runs/
-videogen/__pycache__/
-videogen/*.local.json
-videogen/LTX2.3/repo/docs/_static/
-videogen/LTX2.3/manifests/
-videogen/LTX2.3/runs/

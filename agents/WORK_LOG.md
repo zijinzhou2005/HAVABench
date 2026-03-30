@@ -199,6 +199,11 @@
 - 结果/产出：仓库现在具备一份面向 `HAVABench` 环境的可安装依赖清单，专家模型默认会落到固定本地目录 `models/expert_assets`，并且每次评测输出都会自动生成独立的时间戳 run 文件夹，避免连续运行互相覆盖；下一步只需把 `requirements.txt` 安装进 `HAVABench` 环境并复跑样例，即可验证 `A_Speech_Naturalness_Artifact` 在该环境下的真实出分情况。
 
 ## [2026-03-28]
+- 用户要求：开始为 `V_Identity_Consistency` 部署视频侧专家模型，希望基于 `ArcFace / InsightFace` 选出合适方案，并按当前 `evaluate` 框架接入一个可复现的第一版 pipeline。
+- 我做的事情：先核对 `V_Identity_Consistency` prompt，确认这个 metric 主要覆盖稳定近景、表情变化、视角变化和运动/遮挡下的身份一致性；随后决定第一版不单独维护 detector 与 ArcFace checkpoint，而是直接采用 `InsightFace FaceAnalysis + buffalo_l`，并在代码里新增 `src/eval_lib/experts/insightface_runtime.py` 与 `src/eval_lib/experts/v_identity_consistency.py`，实现自动下载模型包、按视频均匀抽帧、主脸跟踪、参考 embedding 构建和百分制聚合；同时把 expert 注册进 `src/eval_lib/expert_registry.py`，给 `src/evaluate.py` 增加 `InsightFace` 相关 CLI/runtime 配置，并将 `requirements.txt` 扩展为包含 `insightface`、`opencv-python-headless` 和 `onnxruntime-gpu`。最后补写 `agents/V_Identity_Consistency_evaluation.md`，明确模型选择、缓存位置、评分信号和 license 注意事项。
+- 结果/产出：当前仓库已经具备 `V_Identity_Consistency` 的第一版专家评测骨架，后续只需要在云上按现有 `requirements.txt + torch 2.8.0 cu128` 口径安装依赖，就能直接开始联调真实视频；当前分数映射仍是首版工程阈值，等拿到第一批生成视频后再统一校准一次并冻结即可。
+
+## [2026-03-28]
 - 用户要求：不要再走 `conda install` 这条路，评测依赖统一用 `pip` 直接安装，并希望 `torch` 等库也纳入一套更现代的 pip 版本方案。
 - 我做的事情：将仓库根目录的依赖方案改成 `pip-only`：重写 `requirements.txt` 为基础运行依赖，去掉直接内嵌的 `torch` 栈；新增 `requirements-torch-cpu.txt`、`requirements-torch-cu121.txt`、`requirements-torch-cu118.txt` 三个 PyTorch 官方源变体文件，统一到 `torch/torchaudio/torchvision 2.4.1/2.4.1/0.19.1`；同时新增 `ENVIRONMENT.md`，把 Python 版本、pip 安装顺序、专家资产目录和 outputs 时间戳目录结构都写清楚，并在 `agents/A_dimension_evaluation.md` 补充“runtime libraries 只走 pip，不走 conda install”的口径。
 - 结果/产出：当前仓库的正式环境配置已经切成“`pip install -r requirements.txt` + 选择一个 torch variant 文件”的结构，更适合直接搬到云上复现，也避免了 CPU/GPU 机器在单一 requirements 文件里互相冲突。
@@ -277,3 +282,13 @@
 - 用户要求：说明自己服务器上真正跑通的并不是 `repo/inference.py`，而是官方给的 `python -m ltx_pipelines.ti2vid_two_stages ...` 命令，希望 benchmark 批量脚本能对接这条入口。
 - 我做的事情：给 `videogen/run_ltx23_batch.py` 新增了 module 模式参数：`--pipeline-module`、`--checkpoint-path`、`--distilled-lora-path`、`--distilled-lora-scale`、`--spatial-upsampler-path`、`--gemma-root`；同时在 `videogen/ltx23_adapter.py` 里加入 `build_pipeline_module_command()`，让 batch launcher 可以直接组装 `python -m ltx_pipelines.ti2vid_two_stages --prompt ... --output-path ...` 这类官方命令，而不再强制走 vendored `repo/inference.py`。最后同步更新了 `videogen/LTX2.3/README.md` 的示例。
 - 结果/产出：现在 LTX2.3 批量生成侧已经支持两种上游模式：`repo/inference.py` 和你服务器上已跑通的 `ltx_pipelines.ti2vid_two_stages`；后者更适合你当前云端环境，因为它直接复用你已经配置好的权重和 Python 依赖。
+
+## [2026-03-30]
+- 用户要求：把当前仓库里所有和 `videogen` 相关的内容清掉，因为视频生成后续由另一个独立仓库负责。
+- 我做的事情：基于现有工作区状态，保留用户在评测实现侧的其他改动不动，只清理 `videogen` 这条线：确认 `videogen/` 目录及其下所有已跟踪文件都已进入删除状态；同时从 `.gitignore` 里移除 `videogen` 相关忽略规则，并把 `agents/工作内容.md` 里仍把 `videogen` 视作当前工作面的描述删掉。
+- 结果/产出：这个仓库会恢复成“只负责 benchmark prompt / evaluation”的范围，视频生成侧不再作为本仓库的组成部分；`WORK_LOG.md` 保留旧记录用于追溯，但最新状态已经明确 `videogen` 已迁出到外部仓库维护。
+
+## [2026-03-30]
+- 用户要求：将当前本地改动统一提交并推送到远端。
+- 我做的事情：在保留用户现有评测侧修改的前提下，准备把这轮工作区中的两部分内容一起提交：一是 `videogen/` 及其文档引用的清理，二是 `V_Identity_Consistency` 相关的专家实现、说明文档和 `evaluate.py` 侧接线更新。
+- 结果/产出：本轮提交会把仓库重新收口到 benchmark prompt / evaluation 主线，并把当前可见的本地评测实现改动一起同步到 `origin/master`。

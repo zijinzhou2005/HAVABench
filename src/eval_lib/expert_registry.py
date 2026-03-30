@@ -5,6 +5,7 @@ from typing import Callable
 
 from eval_lib.experts.a_speech_naturalness_artifact import evaluate as evaluate_a_speech_naturalness_artifact
 from eval_lib.experts.dnsmos import evaluate as evaluate_dnsmos
+from eval_lib.experts.v_identity_consistency import evaluate as evaluate_v_identity_consistency
 from eval_lib.video_io import PreparedMedia
 
 
@@ -26,6 +27,12 @@ DEFAULT_EXPERT_REGISTRY: dict[str, tuple[ExpertRegistration, ...]] = {
         ),
     ),
     "A_Timbre_Correctness": (ExpertRegistration(name="dnsmos", runner=evaluate_dnsmos),),
+    "V_Identity_Consistency": (
+        ExpertRegistration(
+            name="insightface_identity_consistency",
+            runner=evaluate_v_identity_consistency,
+        ),
+    ),
 }
 
 
