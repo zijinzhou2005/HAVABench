@@ -8,6 +8,8 @@ PYTHON_BIN="${PYTHON:-python3}"
 # Editable defaults. Command-line arguments still override these values.
 PROMPT_JSON="${PROMPT_JSON:-data/prompts/A/A1_SpeechNaturalness.json}"
 LTX_DIR="${LTX_DIR:-/home/chatgpt9/repos/magi/LTX-2}"
+LTX_RUNNER="${LTX_RUNNER:-module}"
+LTX_PIPELINE_MODULE="${LTX_PIPELINE_MODULE:-ltx_pipelines.ti2vid_two_stages}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-data/videos/ltx23}"
 IMAGE_ROOT="${IMAGE_ROOT:-data/image}"
 IDS="${IDS:-}"
@@ -34,17 +36,27 @@ SEED_STEP="${SEED_STEP:-1}"
 ATTEMPTS="${ATTEMPTS:-1}"
 RETRY_SLEEP="${RETRY_SLEEP:-10}"
 
-# Optional LTX checkpoint overrides. If unset, run_ltx2_distilled.sh uses its own defaults.
-CHECKPOINT_ROOT="${CHECKPOINT_ROOT:-}"
-DISTILLED_CHECKPOINT_PATH="${DISTILLED_CHECKPOINT_PATH:-}"
-SPATIAL_UPSAMPLER_PATH="${SPATIAL_UPSAMPLER_PATH:-}"
-GEMMA_ROOT="${GEMMA_ROOT:-}"
+# Official LTX two-stage defaults. Edit these on the server if your model files
+# live elsewhere. These are used by the direct Python module runner.
+CHECKPOINT_ROOT="${CHECKPOINT_ROOT:-$LTX_DIR/checkpoints}"
+CHECKPOINT_PATH="${CHECKPOINT_PATH:-${CHECKPOINT_ROOT}/ltx-2.3-22b-dev.safetensors}"
+DISTILLED_LORA_PATH="${DISTILLED_LORA_PATH:-${CHECKPOINT_ROOT}/ltx-2.3-22b-distilled-lora-384-1.1.safetensors}"
+DISTILLED_LORA_STRENGTH="${DISTILLED_LORA_STRENGTH:-1.0}"
+DISTILLED_CHECKPOINT_PATH="${DISTILLED_CHECKPOINT_PATH:-${CHECKPOINT_ROOT}/ltx-2.3-22b-distilled-1.1.safetensors}"
+SPATIAL_UPSAMPLER_PATH="${SPATIAL_UPSAMPLER_PATH:-${CHECKPOINT_ROOT}/ltx-2.3-spatial-upscaler-x2-1.1.safetensors}"
+GEMMA_ROOT="${GEMMA_ROOT:-${CHECKPOINT_ROOT}/gemma-3-12b-it-qat-q4_0-unquantized}"
 ENHANCE_PROMPT="${ENHANCE_PROMPT:-0}"
 USE_FP8_CAST="${USE_FP8_CAST:-0}"
+QUANTIZATION="${QUANTIZATION:-}"
+NUM_INFERENCE_STEPS="${NUM_INFERENCE_STEPS:-}"
+LTX_RUN_SCRIPT="${LTX_RUN_SCRIPT:-run_ltx2_distilled.sh}"
 
 args=(
   --prompt-json "$PROMPT_JSON"
   --ltx-dir "$LTX_DIR"
+  --runner "$LTX_RUNNER"
+  --pipeline-module "$LTX_PIPELINE_MODULE"
+  --run-script "$LTX_RUN_SCRIPT"
   --output-root "$OUTPUT_ROOT"
   --image-root "$IMAGE_ROOT"
   --missing-image-policy "$MISSING_IMAGE_POLICY"
@@ -74,17 +86,19 @@ fi
 if [[ -n "$LIMIT" ]]; then
   args+=(--limit "$LIMIT")
 fi
-if [[ -n "$CHECKPOINT_ROOT" ]]; then
-  args+=(--checkpoint-root "$CHECKPOINT_ROOT")
+args+=(--checkpoint-root "$CHECKPOINT_ROOT")
+args+=(--checkpoint-path "$CHECKPOINT_PATH")
+args+=(--distilled-lora-path "$DISTILLED_LORA_PATH")
+args+=(--distilled-lora-strength "$DISTILLED_LORA_STRENGTH")
+args+=(--distilled-checkpoint-path "$DISTILLED_CHECKPOINT_PATH")
+args+=(--spatial-upsampler-path "$SPATIAL_UPSAMPLER_PATH")
+args+=(--gemma-root "$GEMMA_ROOT")
+
+if [[ -n "$QUANTIZATION" ]]; then
+  args+=(--quantization "$QUANTIZATION")
 fi
-if [[ -n "$DISTILLED_CHECKPOINT_PATH" ]]; then
-  args+=(--distilled-checkpoint-path "$DISTILLED_CHECKPOINT_PATH")
-fi
-if [[ -n "$SPATIAL_UPSAMPLER_PATH" ]]; then
-  args+=(--spatial-upsampler-path "$SPATIAL_UPSAMPLER_PATH")
-fi
-if [[ -n "$GEMMA_ROOT" ]]; then
-  args+=(--gemma-root "$GEMMA_ROOT")
+if [[ -n "$NUM_INFERENCE_STEPS" ]]; then
+  args+=(--num-inference-steps "$NUM_INFERENCE_STEPS")
 fi
 if [[ "${OVERWRITE:-0}" == "1" || "${OVERWRITE:-false}" == "true" ]]; then
   args+=(--overwrite)

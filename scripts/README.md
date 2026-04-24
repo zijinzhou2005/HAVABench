@@ -12,7 +12,7 @@ Rules:
 ## Daily-Use Entrypoints
 
 - `generate_videos_davinci.sh`: generate videos from prompt JSON with daVinci-MagiHuman.
-- `generate_videos_ltx.sh`: generate videos from prompt JSON with LTX-2 distilled.
+- `generate_videos_ltx.sh`: generate videos from prompt JSON with LTX-2 two-stage.
 - `generate_images_gemini.sh`: generate TI2V reference images from prompt JSON through a Gemini/OpenAI-compatible API.
 - `serve_qwen3_omni_vllm.sh`: launch Qwen3-Omni with vLLM for MLLM judging.
 - `check_qwen_omni_vllm.sh`: sanity-check a Qwen-Omni vLLM endpoint.
@@ -77,6 +77,23 @@ HEIGHT=1088 WIDTH=1920 NUM_FRAMES=193 FRAME_RATE=24 CROP_TO_1080=1
 ```
 
 LTX requires `NUM_FRAMES = 8*K + 1`, so `193 / 24 = 8.04s`. The model generates `1920x1088`, then the wrapper crops to `1920x1080` by default. Outputs are saved under `data/videos/ltx23/<sample.video_path>`.
+
+The default runner calls the official recommended two-stage pipeline directly:
+
+```bash
+python -m ltx_pipelines.ti2vid_two_stages
+```
+
+The wrapper expects model files under `$LTX_DIR/checkpoints` by default:
+
+```text
+ltx-2.3-22b-dev.safetensors
+ltx-2.3-22b-distilled-lora-384-1.1.safetensors
+ltx-2.3-spatial-upscaler-x2-1.1.safetensors
+gemma-3-12b-it-qat-q4_0-unquantized/
+```
+
+Override paths with `CHECKPOINT_ROOT`, `CHECKPOINT_PATH`, `DISTILLED_LORA_PATH`, `SPATIAL_UPSAMPLER_PATH`, and `GEMMA_ROOT`.
 
 To run a dry plan for the first 16 prompts:
 
