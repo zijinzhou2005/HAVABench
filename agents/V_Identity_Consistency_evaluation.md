@@ -19,7 +19,7 @@ Reason:
 
 - it already includes face detection, keypoint alignment, and face recognition embedding in one inference stack
 - the recognition branch is ArcFace-style face identification
-- `buffalo_l` is the official model pack with python auto-download support
+- `buffalo_l` is the official model pack with the cleanest deployment path for this benchmark
 - deployment is simpler than managing a separate detector plus a separate ArcFace checkpoint
 
 Optional later upgrade:
@@ -61,20 +61,28 @@ Relevant CLI knobs:
 Expert assets are stored under:
 
 ```text
-models/expert_assets
+models/expert_model
 ```
 
-For `InsightFace`, the effective cache path is:
+For `InsightFace`, the required local model path is:
 
 ```text
-models/expert_assets/insightface/models/<model_pack>/
+models/expert_model/insightface/models/<model_pack>/
 ```
+
+The recommended first deployment is:
+
+```text
+models/expert_model/insightface/models/buffalo_l/
+```
+
+For this metric, prefer a manually prepared local model directory over runtime auto-download.
 
 ## Scoring Pipeline
 
 ### 1. Frame Sampling
 
-Uniformly sample up to `32` frames from each video.
+Uniformly sample up to `24` frames from each video.
 
 ### 2. Face Detection And Tracking
 

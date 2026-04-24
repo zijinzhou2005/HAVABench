@@ -99,18 +99,52 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
     parser.add_argument(
         "--mllm-model",
         default=os.getenv("QWEN_MODEL", DEFAULT_MLLM_MODEL),
-        help="Judge model name sent to the endpoint. Default: $QWEN_MODEL or Qwen3-Omni",
+        help=(
+            "Judge model name sent to the endpoint. Default: $QWEN_MODEL or "
+            "Qwen/Qwen3-Omni-30B-A3B-Thinking"
+        ),
+    )
+    parser.add_argument(
+        "--mllm-api-format",
+        choices=("openai_chat", "judge_http"),
+        default=os.getenv("QWEN_API_FORMAT", "openai_chat"),
+        help=(
+            "MLLM API format. Use openai_chat for vLLM/OpenAI-compatible "
+            "/v1/chat/completions, or judge_http for the legacy HAVABench /judge wrapper. "
+            "Default: $QWEN_API_FORMAT or openai_chat"
+        ),
     )
     parser.add_argument(
         "--mllm-endpoint-path",
-        default=os.getenv("QWEN_ENDPOINT_PATH", "/judge"),
-        help="Endpoint path under --mllm-base-url. Default: /judge",
+        default=os.getenv("QWEN_ENDPOINT_PATH"),
+        help=(
+            "Endpoint path under --mllm-base-url. Default: /v1/chat/completions "
+            "for openai_chat, /judge for judge_http."
+        ),
     )
     parser.add_argument(
         "--mllm-timeout-sec",
         type=int,
         default=int(os.getenv("QWEN_TIMEOUT_SEC", "300")),
         help="Timeout for one Qwen3-Omni HTTP request. Default: 300",
+    )
+    parser.add_argument(
+        "--mllm-max-tokens",
+        type=int,
+        default=int(os.getenv("QWEN_MAX_TOKENS", "2048")),
+        help="Maximum text tokens for one MLLM judge response. Default: 2048",
+    )
+    parser.add_argument(
+        "--mllm-temperature",
+        type=float,
+        default=float(os.getenv("QWEN_TEMPERATURE", "0")),
+        help="Sampling temperature for the MLLM judge. Default: 0",
+    )
+    parser.add_argument(
+        "--mllm-video-num-frames",
+        type=int,
+        default=int(os.getenv("QWEN_VIDEO_NUM_FRAMES", "32")),
+        help="Number of video frames requested from vLLM for video_url inputs. Default: 32",
     )
     parser.add_argument(
         "--auto-download-experts",
@@ -124,7 +158,7 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         dest="expert_asset_dir",
         type=Path,
         default=Path(os.getenv("HAVA_EXPERT_CACHE_DIR", str(DEFAULT_EXPERT_CACHE_DIR))),
-        help="Local directory for downloaded expert repos and weights. Default: models/expert_assets",
+        help="Local directory for local expert repos and weights. Default: models/expert_model",
     )
     parser.add_argument(
         "--nisqa-python-bin",
@@ -166,7 +200,7 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
     parser.add_argument(
         "--insightface-model-pack",
         default=os.getenv("INSIGHTFACE_MODEL_PACK", "buffalo_l"),
-        help="InsightFace model pack used for V_Identity_Consistency. Default: buffalo_l",
+        help="InsightFace model pack used for V1_IdentityConsistency. Default: buffalo_l",
     )
     parser.add_argument(
         "--insightface-det-size",
@@ -183,14 +217,14 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
     parser.add_argument(
         "--insightface-max-sampled-frames",
         type=int,
-        default=int(os.getenv("INSIGHTFACE_MAX_SAMPLED_FRAMES", "32")),
-        help="Maximum uniformly sampled frames per video for V_Identity_Consistency. Default: 32",
+        default=int(os.getenv("INSIGHTFACE_MAX_SAMPLED_FRAMES", "24")),
+        help="Maximum uniformly sampled frames per video for V1_IdentityConsistency. Default: 24",
     )
     parser.add_argument(
         "--insightface-min-valid-frames",
         type=int,
         default=int(os.getenv("INSIGHTFACE_MIN_VALID_FRAMES", "3")),
-        help="Minimum valid tracked face frames required to score V_Identity_Consistency. Default: 3",
+        help="Minimum valid tracked face frames required to score V1_IdentityConsistency. Default: 3",
     )
     parser.add_argument(
         "--strict-missing-video",
@@ -210,7 +244,7 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         action="append",
         help=(
             "Repeatable selector. Use a metric name, a dimension name, or all. "
-            "Example: --target A --target A_Speech_Naturalness_Artifact"
+            "Example: --target A --target A1_SpeechNaturalness"
         ),
     )
     parser.add_argument(
@@ -288,8 +322,18 @@ def build_mllm_client(args: argparse.Namespace) -> QwenOmniClient | None:
         endpoint_path=args.mllm_endpoint_path,
         timeout_sec=args.mllm_timeout_sec,
         api_key=os.getenv("QWEN_API_KEY"),
+        api_format=args.mllm_api_format,
+        max_tokens=args.mllm_max_tokens,
+        temperature=args.mllm_temperature,
+        video_num_frames=args.mllm_video_num_frames,
     )
     return QwenOmniClient(config)
+
+
+def selected_dimensions_need_audio(selected_specs: list[PromptSpec], run_expert: bool, run_mllm: bool) -> bool:
+    if run_mllm and any(spec.dimension in {"A", "AV", "AT", "AVT"} for spec in selected_specs):
+        return True
+    return run_expert and any(spec.dimension == "A" for spec in selected_specs)
 
 
 def build_expert_runtime(args: argparse.Namespace, result_dir: Path, tmp_audio_dir: Path | None) -> dict:
@@ -340,7 +384,11 @@ def main() -> None:
         / run_name
     )
     tmp_audio_dir = result_dir / "_tmp_audio"
-    needs_audio_dir = any(spec.dimension == "A" for spec in selected_specs) and (args.run_expert or mllm_client is not None)
+    needs_audio_dir = selected_dimensions_need_audio(
+        selected_specs=selected_specs,
+        run_expert=args.run_expert,
+        run_mllm=mllm_client is not None,
+    )
     run_started_local = datetime.now().astimezone()
     run_started_utc = run_started_local.astimezone(timezone.utc)
 
@@ -363,8 +411,8 @@ def main() -> None:
             "run_started_at_local": run_started_local.isoformat(),
             "run_started_at_utc": run_started_utc.isoformat(),
             "output_layout": "outputs/<video_model_name>/<judge_label>/<targets>/<run_name>/",
-            "naming_rule": "Prefer sample.video_name, fallback to <metric>_<id>.mp4 (or .MP4)",
-            "video_layout": "all selected videos may be mixed directly in one folder",
+            "naming_rule": "Prefer sample.video_path relative to the model video directory, fallback to sample.video_name, then <metric>_<id>.mp4.",
+            "video_layout": "videos are expected under data/videos/<model_name>/<sample.video_path>; reused metrics may point to another metric folder",
             "judge_label": judge_label,
             "a_dimension_rule": "All A-dimension evaluators must consume audio only after extracting waveform from the source video.",
             "expert_registry": {
@@ -377,8 +425,12 @@ def main() -> None:
                     "enabled": True,
                     "model": args.mllm_model,
                     "base_url": args.mllm_base_url,
-                    "endpoint_path": args.mllm_endpoint_path,
+                    "api_format": args.mllm_api_format,
+                    "endpoint_path": mllm_client.config.resolved_endpoint_path if mllm_client is not None else args.mllm_endpoint_path,
                     "timeout_sec": args.mllm_timeout_sec,
+                    "max_tokens": args.mllm_max_tokens,
+                    "temperature": args.mllm_temperature,
+                    "video_num_frames": args.mllm_video_num_frames,
                     "api_key_env": "QWEN_API_KEY",
                 }
                 if args.run_mllm
@@ -392,6 +444,11 @@ def main() -> None:
 
     all_results: list[dict] = []
 
+    print(f"[Config] model={args.video_model_name}")
+    print(f"[Config] targets={', '.join(normalize_target(token) for token in args.target_tokens)}")
+    print(f"[Config] video_base_dir={video_base_dir}")
+    print("[Config] video lookup: use sample.video_path first, relative to video_base_dir; fallback to video_name.")
+
     for sample in samples:
         sample_key = build_sample_key(sample["metric"], sample["id"])
         video_path = resolve_video_path(video_base_dir, sample)
@@ -401,7 +458,9 @@ def main() -> None:
             "metric": sample["metric"],
             "dimension": sample["dimension"],
             "prompt": sample.get("prompt"),
+            "declared_video_path": sample.get("video_path"),
             "video_name": sample.get("video_name"),
+            "declared_image_path": sample.get("image_path"),
             "judge_input_modality": sample.get("judge_input_modality"),
             "questions": sample["questions"],
             "prompt_file": sample["prompt_file"],

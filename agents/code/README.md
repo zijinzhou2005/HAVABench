@@ -98,6 +98,20 @@ Example:
 python agents/code/expand_prompt_coverage.py
 ```
 
+### `migrate_metric_ids_and_a1_package.py`
+
+Purpose:
+
+- one-off migration helper for old metric IDs and old prompt package names
+- kept here for traceability, not as a public user command
+
+### `show_repo_structure.py`
+
+Purpose:
+
+- local inspection helper for printing a shallow repository tree
+- useful for agent handoff, not part of the benchmark runtime
+
 ## Recommended Order
 
 1. Generate or edit prompt content.

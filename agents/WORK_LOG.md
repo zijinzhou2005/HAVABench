@@ -199,6 +199,11 @@
 - 结果/产出：仓库现在具备一份面向 `HAVABench` 环境的可安装依赖清单，专家模型默认会落到固定本地目录 `models/expert_assets`，并且每次评测输出都会自动生成独立的时间戳 run 文件夹，避免连续运行互相覆盖；下一步只需把 `requirements.txt` 安装进 `HAVABench` 环境并复跑样例，即可验证 `A_Speech_Naturalness_Artifact` 在该环境下的真实出分情况。
 
 ## [2026-03-28]
+- 用户要求：确认专家模型权重是否改放到仓库内固定目录 `models/expert_model/`，并希望 `V_Identity_Consistency` 先按“本地固定权重 + 标准 InsightFace 部署”收口，而不是依赖运行时自动下载。
+- 我做的事情：把全局专家默认目录从 `models/expert_assets` 改为 `models/expert_model`，同步更新 `src/eval_lib/common.py`、`src/evaluate.py`、`README.md`、`ENVIRONMENT.md`、`agents/A_dimension_evaluation.md` 和 `agents/V_Identity_Consistency_evaluation.md`；同时将 `V_Identity_Consistency` 的 `InsightFace` 运行逻辑改成先检查本地 `models/expert_model/insightface/models/<model_pack>/` 下是否已有 `.onnx` 权重，缺失时直接报清晰错误，不再偷偷触发模型下载；另外把这条 metric 的默认抽样帧数从 `32` 调整为 `24`，进一步向速度和稳定性折中靠拢。
+- 结果/产出：当前仓库已经切到新的专家目录口径，`V_Identity_Consistency` 的推荐默认路径为 `models/expert_model/insightface/models/buffalo_l/`，后续只要用户手动把官方权重解压进去即可开始联调；由于根 `.gitignore` 仍然忽略整个 `models/`，这些大文件不会进入版本库。
+
+## [2026-03-28]
 - 用户要求：开始为 `V_Identity_Consistency` 部署视频侧专家模型，希望基于 `ArcFace / InsightFace` 选出合适方案，并按当前 `evaluate` 框架接入一个可复现的第一版 pipeline。
 - 我做的事情：先核对 `V_Identity_Consistency` prompt，确认这个 metric 主要覆盖稳定近景、表情变化、视角变化和运动/遮挡下的身份一致性；随后决定第一版不单独维护 detector 与 ArcFace checkpoint，而是直接采用 `InsightFace FaceAnalysis + buffalo_l`，并在代码里新增 `src/eval_lib/experts/insightface_runtime.py` 与 `src/eval_lib/experts/v_identity_consistency.py`，实现自动下载模型包、按视频均匀抽帧、主脸跟踪、参考 embedding 构建和百分制聚合；同时把 expert 注册进 `src/eval_lib/expert_registry.py`，给 `src/evaluate.py` 增加 `InsightFace` 相关 CLI/runtime 配置，并将 `requirements.txt` 扩展为包含 `insightface`、`opencv-python-headless` 和 `onnxruntime-gpu`。最后补写 `agents/V_Identity_Consistency_evaluation.md`，明确模型选择、缓存位置、评分信号和 license 注意事项。
 - 结果/产出：当前仓库已经具备 `V_Identity_Consistency` 的第一版专家评测骨架，后续只需要在云上按现有 `requirements.txt + torch 2.8.0 cu128` 口径安装依赖，就能直接开始联调真实视频；当前分数映射仍是首版工程阈值，等拿到第一批生成视频后再统一校准一次并冻结即可。

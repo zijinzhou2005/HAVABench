@@ -7,10 +7,12 @@ Why this script exists:
   should not be redone manually each time
 
 What it checks:
-- root is a list
+- root is a list or an object with a `samples` list
 - prompt exists
 - `id` is sequential
-- `video_name` matches `{metric_name}_{index}.mp4`
+- `video_name` matches `{metric_code}_{index:03d}.mp4`
+- `video_path` matches `{metric_name}/{metric_code}_{index:03d}.mp4`
+- `image_path` is null unless `image_prompt` exists; then it matches `{metric_name}/{metric_code}_{index:03d}.png`
 - question keys are contiguous `Q1..Qn`
 - question count stays inside the allowed range
 - duplicate prompt text warning
@@ -33,11 +35,20 @@ from pathlib import Path
 
 ZH_RE = re.compile(r"[\u4e00-\u9fff]")
 Q_RE = re.compile(r"^Q(\d+)$")
+METRIC_CODE_RE = re.compile(r"^([A-Z]+[0-9]+)_")
 
 
 def infer_metric_name(path: Path) -> str:
     """Infer the metric name from the JSON filename."""
     return path.stem
+
+
+def infer_metric_code(metric_name: str) -> str:
+    """Infer compact metric code, e.g. A1 from A1_SpeechNaturalness."""
+    match = METRIC_CODE_RE.match(metric_name)
+    if match is None:
+        return metric_name
+    return match.group(1)
 
 
 def load_json(path: Path):
@@ -59,16 +70,23 @@ def main() -> int:
 
     path = args.json_path
     metric_name = args.metric_name or infer_metric_name(path)
+    metric_code = infer_metric_code(metric_name)
     data = load_json(path)
 
     errors: list[str] = []
     warnings: list[str] = []
 
-    if not isinstance(data, list):
-        raise SystemExit("Root JSON value must be a list.")
+    if isinstance(data, list):
+        items = data
+    elif isinstance(data, dict):
+        items = data.get("samples")
+        if not isinstance(items, list):
+            raise SystemExit("Object root must contain a `samples` list.")
+    else:
+        raise SystemExit("Root JSON value must be a list or an object with `samples`.")
 
-    if args.expect_count is not None and len(data) != args.expect_count:
-        errors.append(f"Expected {args.expect_count} entries, found {len(data)}.")
+    if args.expect_count is not None and len(items) != args.expect_count:
+        errors.append(f"Expected {args.expect_count} entries, found {len(items)}.")
 
     qcount_counter: Counter[int] = Counter()
     prompt_counter: Counter[str] = Counter()
@@ -76,7 +94,7 @@ def main() -> int:
     en_count = 0
 
     # Validate each sample object against the current minimal prompt-file schema.
-    for idx, item in enumerate(data, start=1):
+    for idx, item in enumerate(items, start=1):
         if not isinstance(item, dict):
             errors.append(f"Entry {idx} is not an object.")
             continue
@@ -95,11 +113,26 @@ def main() -> int:
         if item_id != idx:
             errors.append(f"Entry {idx} has id={item_id!r}, expected {idx}.")
 
-        expected_video_name = f"{metric_name}_{idx}.mp4"
+        expected_video_name = f"{metric_code}_{idx:03d}.mp4"
         if item.get("video_name") != expected_video_name:
             errors.append(
                 f"Entry {idx} has video_name={item.get('video_name')!r}, expected {expected_video_name!r}."
             )
+
+        expected_video_path = f"{metric_name}/{metric_code}_{idx:03d}.mp4"
+        if item.get("video_path") != expected_video_path:
+            errors.append(
+                f"Entry {idx} has video_path={item.get('video_path')!r}, expected {expected_video_path!r}."
+            )
+
+        expected_image_path = f"{metric_name}/{metric_code}_{idx:03d}.png"
+        if item.get("image_prompt"):
+            if item.get("image_path") != expected_image_path:
+                errors.append(
+                    f"Entry {idx} has image_path={item.get('image_path')!r}, expected {expected_image_path!r}."
+                )
+        elif item.get("image_path") is not None:
+            errors.append(f"Entry {idx} has image_path={item.get('image_path')!r}, expected null.")
 
         q_keys = sorted(
             (k for k in item.keys() if Q_RE.match(k)),
@@ -127,7 +160,7 @@ def main() -> int:
         warnings.append(f"Found {len(duplicate_prompts)} duplicate prompt text entries.")
 
     print(f"metric={metric_name}")
-    print(f"count={len(data)}")
+    print(f"count={len(items)}")
     print(f"zh={zh_count}")
     print(f"en={en_count}")
     print(f"qcounts={dict(sorted(qcount_counter.items()))}")

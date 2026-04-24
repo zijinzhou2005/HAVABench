@@ -39,13 +39,13 @@ Practical recommendation for a GPU machine:
 `NISQA` repo snapshots and weights are auto-downloaded by default into:
 
 ```text
-models/expert_assets
+models/expert_model
 ```
 
-`InsightFace` model packs such as `buffalo_l` will also be cached under:
+`InsightFace` model packs such as `buffalo_l` should be prepared locally under:
 
 ```text
-models/expert_assets/insightface/models/
+models/expert_model/insightface/models/buffalo_l/
 ```
 
 This is controlled by:
@@ -53,6 +53,8 @@ This is controlled by:
 - `--auto-download-experts`
 - `--expert-asset-dir`
 - `--nisqa-repo-ref`
+
+For `V_Identity_Consistency`, the recommended path is a manually prepared local model directory rather than runtime auto-download.
 
 ## 4. Output Layout
 

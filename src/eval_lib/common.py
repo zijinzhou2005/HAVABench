@@ -9,9 +9,9 @@ SUPPORTED_DIMENSIONS = ("A", "V", "AV", "AT", "VT", "AVT")
 DEFAULT_PROMPT_ROOT = Path("data/prompts")
 DEFAULT_VIDEO_ROOT = Path("data/videos")
 DEFAULT_OUTPUT_ROOT = Path("outputs")
-DEFAULT_EXPERT_CACHE_DIR = Path("models/expert_assets")
+DEFAULT_EXPERT_CACHE_DIR = Path("models/expert_model")
 DEFAULT_VIDEO_MODEL_NAME = "seed"
-DEFAULT_MLLM_MODEL = "Qwen3-Omni"
+DEFAULT_MLLM_MODEL = "Qwen/Qwen3-Omni-30B-A3B-Thinking"
 QUESTION_KEY_RE = re.compile(r"^Q(\d+)$")
 
 

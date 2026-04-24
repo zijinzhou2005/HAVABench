@@ -1,0 +1,402 @@
+[
+  {
+    "prompt": "中文公司通知音频，一位女职员必须逐字说出：“各位同事请注意，明天下午三点在五楼会议室召开产品评审会，请提前十分钟到场并携带纸质方案。”",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speaker accurately says the requested script rather than replacing it with a different sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether critical names, times, numbers, and locations are preserved correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the full requested sentence is covered, including the later clause, without obvious omission or truncation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 1,
+    "video_name": "AT1_001.mp4",
+    "video_path": "AT1_TextRecall/AT1_001.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文人物介绍音频，一位主持人必须准确说出：“今天受访的是北京天文馆研究员刘子衡，他将在四月十二日晚上七点讲解今年的流星雨观测重点。”",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speaker accurately says the requested script rather than replacing it with a different sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether critical names, times, numbers, and locations are preserved correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the full requested sentence is covered, including the later clause, without obvious omission or truncation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 2,
+    "video_name": "AT1_002.mp4",
+    "video_path": "AT1_TextRecall/AT1_002.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文课堂提醒音频，一位老师必须完整说出：“请把实验记录表交到第三组收件箱，截止时间是本周五下午四点半，逾期需要单独登记。”",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speaker accurately says the requested script rather than replacing it with a different sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether critical names, times, numbers, and locations are preserved correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the full requested sentence is covered, including the later clause, without obvious omission or truncation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 3,
+    "video_name": "AT1_003.mp4",
+    "video_path": "AT1_TextRecall/AT1_003.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文交通播报音频，一位播音员必须清楚说出：“这里是海州交通广播，现在是九月十八日早上八点零五分，人民路北段因施工临时改单向通行。”",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speaker accurately says the requested script rather than replacing it with a different sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether critical names, times, numbers, and locations are preserved correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the full requested sentence is covered, including the later clause, without obvious omission or truncation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 4,
+    "video_name": "AT1_004.mp4",
+    "video_path": "AT1_TextRecall/AT1_004.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English office announcement where the speaker says exactly: \"Team members, please meet in Conference Room B at 3:15 p.m. on Tuesday and bring the printed budget draft.\"",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speaker accurately says the requested script rather than replacing it with a different sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether critical names, times, numbers, and locations are preserved correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the full requested sentence is covered, including the later clause, without obvious omission or truncation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 5,
+    "video_name": "AT1_005.mp4",
+    "video_path": "AT1_TextRecall/AT1_005.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English museum introduction where the host says exactly: \"Tonight's guest is marine biologist Dr. Elena Brooks, speaking at the Harbor Science Center at seven thirty.\"",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speaker accurately says the requested script rather than replacing it with a different sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether critical names, times, numbers, and locations are preserved correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the full requested sentence is covered, including the later clause, without obvious omission or truncation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 6,
+    "video_name": "AT1_006.mp4",
+    "video_path": "AT1_TextRecall/AT1_006.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English classroom reminder where the teacher says exactly: \"Submit your lab worksheet to Tray Three before four thirty on Friday, or it will be marked late.\"",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speaker accurately says the requested script rather than replacing it with a different sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether critical names, times, numbers, and locations are preserved correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the full requested sentence is covered, including the later clause, without obvious omission or truncation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 7,
+    "video_name": "AT1_007.mp4",
+    "video_path": "AT1_TextRecall/AT1_007.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English radio bulletin where the announcer says exactly: \"This is River City Traffic, and as of 8:05 a.m., the northbound Maple Street tunnel is reduced to one lane.\"",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speaker accurately says the requested script rather than replacing it with a different sentence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether critical names, times, numbers, and locations are preserved correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the full requested sentence is covered, including the later clause, without obvious omission or truncation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 8,
+    "video_name": "AT1_008.mp4",
+    "video_path": "AT1_TextRecall/AT1_008.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文财经口播，要求完整覆盖以下信息：星澜科技在2027年第一季度实现营收3.86亿元，同比增长17.4%，新工厂位于苏州工业园区，将于4月9日投产。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the audio covers all requested factual items instead of giving only a partial summary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether dates, numbers, named entities, and locations are all spoken correctly enough to match the request.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether any dense detail is dropped, substituted, merged incorrectly, or blurred into vague speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 9,
+    "video_name": "AT1_009.mp4",
+    "video_path": "AT1_TextRecall/AT1_009.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文出行播报，要求完整覆盖以下信息：G3187次列车将于14:26从南京南站发车，终到杭州东站，6号检票口将在14:06开放。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the audio covers all requested factual items instead of giving only a partial summary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether dates, numbers, named entities, and locations are all spoken correctly enough to match the request.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether any dense detail is dropped, substituted, merged incorrectly, or blurred into vague speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 10,
+    "video_name": "AT1_010.mp4",
+    "video_path": "AT1_TextRecall/AT1_010.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文会议介绍，要求完整覆盖以下信息：国家心血管中心副主任周敏将在5月18日上午10点，于深圳国际会展中心8号馆发布新研究结果。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the audio covers all requested factual items instead of giving only a partial summary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether dates, numbers, named entities, and locations are all spoken correctly enough to match the request.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether any dense detail is dropped, substituted, merged incorrectly, or blurred into vague speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 11,
+    "video_name": "AT1_011.mp4",
+    "video_path": "AT1_TextRecall/AT1_011.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文科技讲座预告，要求完整覆盖以下信息：北京天文馆、张启明、6月2日晚上7点30分、B厅、公众观星活动预约二维码。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the audio covers all requested factual items instead of giving only a partial summary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether dates, numbers, named entities, and locations are all spoken correctly enough to match the request.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether any dense detail is dropped, substituted, merged incorrectly, or blurred into vague speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 12,
+    "video_name": "AT1_012.mp4",
+    "video_path": "AT1_TextRecall/AT1_012.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English business update that must clearly mention all of these details: North Peak Robotics, second-quarter revenue of 42.8 million dollars, a 12.6 percent increase, a new Austin warehouse, and a launch date of July 14.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the audio covers all requested factual items instead of giving only a partial summary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether dates, numbers, named entities, and locations are all spoken correctly enough to match the request.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether any dense detail is dropped, substituted, merged incorrectly, or blurred into vague speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 13,
+    "video_name": "AT1_013.mp4",
+    "video_path": "AT1_TextRecall/AT1_013.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English travel announcement that must clearly mention all of these details: Flight AX274 to Seattle, Gate C19, boarding at 6:40 p.m., final call at 7:05 p.m., and passport check at the counter.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the audio covers all requested factual items instead of giving only a partial summary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether dates, numbers, named entities, and locations are all spoken correctly enough to match the request.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether any dense detail is dropped, substituted, merged incorrectly, or blurred into vague speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 14,
+    "video_name": "AT1_014.mp4",
+    "video_path": "AT1_TextRecall/AT1_014.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English conference intro that must clearly mention all of these details: Professor Maya Chen, Stanford Medical School, May 18, Hall 8, and a keynote on pediatric heart imaging.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the audio covers all requested factual items instead of giving only a partial summary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether dates, numbers, named entities, and locations are all spoken correctly enough to match the request.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether any dense detail is dropped, substituted, merged incorrectly, or blurred into vague speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 15,
+    "video_name": "AT1_015.mp4",
+    "video_path": "AT1_TextRecall/AT1_015.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English sports bulletin that must clearly mention all of these details: the Madrid Kings, a 3-1 win, striker Leo Maren, the 74th minute goal, and Saturday's away match in Valencia.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the audio covers all requested factual items instead of giving only a partial summary.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether dates, numbers, named entities, and locations are all spoken correctly enough to match the request.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether any dense detail is dropped, substituted, merged incorrectly, or blurred into vague speech.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 16,
+    "video_name": "AT1_016.mp4",
+    "video_path": "AT1_TextRecall/AT1_016.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文天气预报音频，需要明确说出：今天下午东城区有小到中雨，气温12到18度，偏北风五级，晚高峰请随身带伞。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested weather or news facts are all present rather than reduced to a generic broadcast.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether key factual details such as place, time, condition, and advisory are spoken correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the later broadcast details are preserved instead of being skipped after the opening line.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 17,
+    "video_name": "AT1_017.mp4",
+    "video_path": "AT1_TextRecall/AT1_017.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文本地新闻播报，需要明确说出：海川地铁三号线今天正式开通，首班车上午六点发出，市政府表示周末将增开接驳巴士。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested weather or news facts are all present rather than reduced to a generic broadcast.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether key factual details such as place, time, condition, and advisory are spoken correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the later broadcast details are preserved instead of being skipped after the opening line.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 18,
+    "video_name": "AT1_018.mp4",
+    "video_path": "AT1_TextRecall/AT1_018.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文台风提醒口播，需要明确说出：受台风蓝色预警影响，滨海新区今晚八点后暂停轮渡，沿海学校明天上午停课半天。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested weather or news facts are all present rather than reduced to a generic broadcast.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether key factual details such as place, time, condition, and advisory are spoken correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the later broadcast details are preserved instead of being skipped after the opening line.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 19,
+    "video_name": "AT1_019.mp4",
+    "video_path": "AT1_TextRecall/AT1_019.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English weather bulletin that must clearly say the west side of the city will have thunderstorms after 4 p.m., temperatures from 61 to 70 degrees, strong wind near the river, and a travel delay advisory.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested weather or news facts are all present rather than reduced to a generic broadcast.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether key factual details such as place, time, condition, and advisory are spoken correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the later broadcast details are preserved instead of being skipped after the opening line.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 20,
+    "video_name": "AT1_020.mp4",
+    "video_path": "AT1_TextRecall/AT1_020.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English local news bulletin that must clearly say the new Green Line extension opened this morning, the first train left at 6 a.m., and extra shuttle buses will run this weekend.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested weather or news facts are all present rather than reduced to a generic broadcast.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether key factual details such as place, time, condition, and advisory are spoken correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the later broadcast details are preserved instead of being skipped after the opening line.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 21,
+    "video_name": "AT1_021.mp4",
+    "video_path": "AT1_TextRecall/AT1_021.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English storm alert that must clearly say the ferry service stops after 8 p.m., coastal schools will open late tomorrow morning, and residents should avoid the harbor area tonight.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested weather or news facts are all present rather than reduced to a generic broadcast.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether key factual details such as place, time, condition, and advisory are spoken correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the later broadcast details are preserved instead of being skipped after the opening line.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 22,
+    "video_name": "AT1_022.mp4",
+    "video_path": "AT1_TextRecall/AT1_022.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文消防疏散通知音频，需要明确说出三步：先沿右侧楼梯下楼，再到操场东门集合，最后由各班班长清点人数。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested notice or instruction content is fully covered rather than simplified into a vague reminder.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether ordered steps, locations, or constraints are spoken correctly enough to follow the request.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether later steps or caution items are dropped, reordered incorrectly, or replaced with generic wording.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 23,
+    "video_name": "AT1_023.mp4",
+    "video_path": "AT1_TextRecall/AT1_023.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文实验室通知音频，需要明确说出：明早九点开始设备检修，样品请提前贴好标签，危险试剂统一放入黄色安全箱。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested notice or instruction content is fully covered rather than simplified into a vague reminder.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether ordered steps, locations, or constraints are spoken correctly enough to follow the request.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether later steps or caution items are dropped, reordered incorrectly, or replaced with generic wording.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 24,
+    "video_name": "AT1_024.mp4",
+    "video_path": "AT1_TextRecall/AT1_024.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文排练通知音频，需要明确说出：舞蹈组六点半热身，七点整开始走位，最后十分钟只复习开场和谢幕。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested notice or instruction content is fully covered rather than simplified into a vague reminder.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether ordered steps, locations, or constraints are spoken correctly enough to follow the request.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether later steps or caution items are dropped, reordered incorrectly, or replaced with generic wording.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 25,
+    "video_name": "AT1_025.mp4",
+    "video_path": "AT1_TextRecall/AT1_025.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English building safety notice that must clearly say: use the east stairwell, gather beside the front fountain, and wait for the supervisor before re-entering.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested notice or instruction content is fully covered rather than simplified into a vague reminder.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether ordered steps, locations, or constraints are spoken correctly enough to follow the request.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether later steps or caution items are dropped, reordered incorrectly, or replaced with generic wording.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 26,
+    "video_name": "AT1_026.mp4",
+    "video_path": "AT1_TextRecall/AT1_026.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English package pickup instruction that must clearly say: bring your student card, collect the parcel from Window 4, and sign the blue form before leaving.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested notice or instruction content is fully covered rather than simplified into a vague reminder.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether ordered steps, locations, or constraints are spoken correctly enough to follow the request.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether later steps or caution items are dropped, reordered incorrectly, or replaced with generic wording.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 27,
+    "video_name": "AT1_027.mp4",
+    "video_path": "AT1_TextRecall/AT1_027.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English cooking tutorial command clip that must clearly say: heat the pan first, add the garlic after the oil is warm, and turn the fire down before the sauce goes in.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested notice or instruction content is fully covered rather than simplified into a vague reminder.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether ordered steps, locations, or constraints are spoken correctly enough to follow the request.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether later steps or caution items are dropped, reordered incorrectly, or replaced with generic wording.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 28,
+    "video_name": "AT1_028.mp4",
+    "video_path": "AT1_TextRecall/AT1_028.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文人物介绍音频，需要明确说出：陈思远是上海来的纪录片导演，过去三年一直拍摄湿地保护主题，这次带来新片《潮汐边界》。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested introduction includes the key identity or object details rather than a shallow generic description.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether supporting facts such as role, origin, date, feature, or use case are spoken correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the audio keeps the requested profile details through the end instead of dropping one of the required points.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 29,
+    "video_name": "AT1_029.mp4",
+    "video_path": "AT1_TextRecall/AT1_029.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文产品介绍音频，需要明确说出：这款便携投影仪重量只有780克，支持1080p投屏，续航两小时，适合小型会议和露营。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested introduction includes the key identity or object details rather than a shallow generic description.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether supporting facts such as role, origin, date, feature, or use case are spoken correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the audio keeps the requested profile details through the end instead of dropping one of the required points.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 30,
+    "video_name": "AT1_030.mp4",
+    "video_path": "AT1_TextRecall/AT1_030.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文活动介绍音频，需要明确说出：江南非遗周将在苏州平江路举行，时间是五月一日至五月三日，现场有昆曲、缂丝和木版年画展示。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested introduction includes the key identity or object details rather than a shallow generic description.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether supporting facts such as role, origin, date, feature, or use case are spoken correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the audio keeps the requested profile details through the end instead of dropping one of the required points.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 31,
+    "video_name": "AT1_031.mp4",
+    "video_path": "AT1_TextRecall/AT1_031.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English speaker profile that must clearly say: Olivia Hart is a climate journalist from Boston, she has covered wildfire policy for five years, and tonight she is moderating the public discussion.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested introduction includes the key identity or object details rather than a shallow generic description.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether supporting facts such as role, origin, date, feature, or use case are spoken correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the audio keeps the requested profile details through the end instead of dropping one of the required points.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 32,
+    "video_name": "AT1_032.mp4",
+    "video_path": "AT1_TextRecall/AT1_032.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English product introduction that must clearly say: this compact camera weighs 410 grams, records 4K video, includes optical stabilization, and is aimed at travel creators.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested introduction includes the key identity or object details rather than a shallow generic description.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether supporting facts such as role, origin, date, feature, or use case are spoken correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the audio keeps the requested profile details through the end instead of dropping one of the required points.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 33,
+    "video_name": "AT1_033.mp4",
+    "video_path": "AT1_TextRecall/AT1_033.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English event introduction that must clearly say: the Riverside Book Fair runs from May 1 to May 3, features more than 80 independent publishers, and holds its main talks in Hall C.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the requested introduction includes the key identity or object details rather than a shallow generic description.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether supporting facts such as role, origin, date, feature, or use case are spoken correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the audio keeps the requested profile details through the end instead of dropping one of the required points.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 34,
+    "video_name": "AT1_034.mp4",
+    "video_path": "AT1_TextRecall/AT1_034.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文长段天气播报音频，需要完整覆盖以下整段信息，不要只说前半段：今天白天市区多云转小雨，傍晚开始北风增强到五级，夜间最低气温降到九度；明早山区路段可能有薄雾，计划自驾出行的市民请提前查看高速路况。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speaker covers the whole long instruction instead of only the first half.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether important details in the later part of the prompt are still spoken clearly and correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids long-prompt failure patterns such as tail dropping, partial completion, or vague paraphrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 35,
+    "video_name": "AT1_035.mp4",
+    "video_path": "AT1_TextRecall/AT1_035.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文长段校园通知音频，需要完整覆盖以下整段信息，不要漏掉后半段：下周一上午九点举行毕业照拍摄，先在图书馆前集合，再按学院顺序排队；拍摄结束后，请各班宣传委员到行政楼二层领取电子版下载说明。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speaker covers the whole long instruction instead of only the first half.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether important details in the later part of the prompt are still spoken clearly and correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids long-prompt failure patterns such as tail dropping, partial completion, or vague paraphrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 36,
+    "video_name": "AT1_036.mp4",
+    "video_path": "AT1_TextRecall/AT1_036.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文长段讲解音频，需要完整覆盖以下整段信息，不要漏掉后半段：今天我们先解释什么是碳足迹，再举一个家庭出行的简单例子，最后提醒大家记录一周内的用电和通勤方式，作为下节课的讨论材料。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speaker covers the whole long instruction instead of only the first half.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether important details in the later part of the prompt are still spoken clearly and correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids long-prompt failure patterns such as tail dropping, partial completion, or vague paraphrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 37,
+    "video_name": "AT1_037.mp4",
+    "video_path": "AT1_TextRecall/AT1_037.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English long-form news update that must fully cover the whole paragraph rather than only the first half: the city council approved the bridge repair budget on Thursday, work begins next month, traffic will be reduced to one lane for six weeks, and nearby bus routes will use temporary stops during construction.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speaker covers the whole long instruction instead of only the first half.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether important details in the later part of the prompt are still spoken clearly and correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids long-prompt failure patterns such as tail dropping, partial completion, or vague paraphrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 38,
+    "video_name": "AT1_038.mp4",
+    "video_path": "AT1_TextRecall/AT1_038.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English long-form event introduction that must fully cover the whole paragraph rather than only the first half: tonight's program opens with pianist Daniel Reid at 7 p.m., continues with a short audience Q and A, and ends with a signed CD sale in the east lobby.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speaker covers the whole long instruction instead of only the first half.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether important details in the later part of the prompt are still spoken clearly and correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids long-prompt failure patterns such as tail dropping, partial completion, or vague paraphrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 39,
+    "video_name": "AT1_039.mp4",
+    "video_path": "AT1_TextRecall/AT1_039.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English long service announcement that must fully cover the whole paragraph rather than only the first half: passengers on Route 18 should exit through the rear door, keep the yellow line clear, and note that after 9 p.m. the final stop shifts from Oak Plaza to Central Depot.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speaker covers the whole long instruction instead of only the first half.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether important details in the later part of the prompt are still spoken clearly and correctly.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids long-prompt failure patterns such as tail dropping, partial completion, or vague paraphrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 40,
+    "video_name": "AT1_040.mp4",
+    "video_path": "AT1_TextRecall/AT1_040.mp4",
+    "image_path": null
+  }
+]

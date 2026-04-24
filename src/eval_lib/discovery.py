@@ -75,6 +75,22 @@ def resolve_selected_specs(prompt_specs: list[PromptSpec], target_tokens: list[s
 
 
 def extract_questions(item: dict) -> list[dict[str, str]]:
+    structured_questions = item.get("mllm_questions")
+    if isinstance(structured_questions, list):
+        normalized: list[dict[str, str]] = []
+        for index, question in enumerate(structured_questions, start=1):
+            if not isinstance(question, dict):
+                continue
+            question_id = question.get("id")
+            question_text = question.get("text")
+            if not isinstance(question_text, str) or not question_text.strip():
+                continue
+            if not isinstance(question_id, str) or not question_id.strip():
+                question_id = f"Q{index}"
+            normalized.append({"id": question_id, "text": question_text})
+        if normalized:
+            return normalized
+
     questions: list[tuple[int, str, str]] = []
     for key, value in item.items():
         if not isinstance(value, str):
@@ -92,10 +108,16 @@ def load_samples(prompt_specs: list[PromptSpec]) -> list[dict]:
     samples: list[dict] = []
     for spec in prompt_specs:
         data = load_json(spec.path)
-        if not isinstance(data, list):
-            raise ValueError(f"{spec.path} must contain a JSON list.")
+        if isinstance(data, list):
+            items = data
+        elif isinstance(data, dict):
+            items = data.get("samples")
+            if not isinstance(items, list):
+                raise ValueError(f"{spec.path} must contain a JSON list or an object with a `samples` list.")
+        else:
+            raise ValueError(f"{spec.path} must contain a JSON list or an object root.")
 
-        for index, item in enumerate(data, start=1):
+        for index, item in enumerate(items, start=1):
             if not isinstance(item, dict):
                 raise ValueError(f"Item {index} in {spec.path} must be a JSON object.")
 
@@ -109,9 +131,16 @@ def load_samples(prompt_specs: list[PromptSpec]) -> list[dict]:
                 "metric": spec.metric,
                 "prompt_file": str(spec.path),
                 "prompt": item.get("prompt"),
+                "video_path": item.get("video_path"),
                 "video_name": item.get("video_name") or f"{spec.metric}_{sample_id}.mp4",
                 "questions": extract_questions(item),
                 "judge_input_modality": "audio" if spec.dimension == "A" else "video",
+                "generation_mode": item.get("generation_mode"),
+                "image_path": item.get("image_path"),
+                "image_prompt": item.get("image_prompt"),
+                "shared_media_id": item.get("shared_media_id"),
+                "reusable_by_metrics": item.get("reusable_by_metrics"),
+                "tags": item.get("tags"),
             }
             samples.append(sample)
 
