@@ -27,7 +27,7 @@ These are not normal generation commands. They rewrite JSON metadata and should 
 
 ## daVinci-MagiHuman Parallel Modes
 
-Default mode uses simple 8-GPU data parallel generation: 8 independent workers, one model per GPU, one shard of samples per worker.
+Default mode uses simple 8-GPU data parallel generation: 8 independent workers, one model per GPU, one shard of samples per worker. It also defaults to `PROFILE=sr_1080p` and `SECONDS=8`.
 
 The default is equivalent to:
 
@@ -52,3 +52,9 @@ CHECKPOINT_ROOT=/path/to/checkpoints bash scripts/generate_videos_davinci.sh
 ```
 
 or override individual paths such as `BASE_CHECKPOINT`, `AUDIO_MODEL_PATH`, `TEXT_MODEL_PATH`, `VAE_MODEL_PATH`, `TURBO_VAE_CONFIG`, `TURBO_VAE_CKPT`, and `SR_1080P_CHECKPOINT`.
+
+If you directly edit the config files inside daVinci-MagiHuman, no checkpoint override is required:
+
+```bash
+bash scripts/generate_videos_davinci.sh
+```
