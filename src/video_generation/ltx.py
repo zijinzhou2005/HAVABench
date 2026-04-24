@@ -212,9 +212,19 @@ def ensure_ffmpeg_available(args: argparse.Namespace) -> None:
         return
     if shutil.which(args.ffmpeg_bin) is not None:
         return
+    try:
+        import imageio_ffmpeg
+
+        args.ffmpeg_bin = imageio_ffmpeg.get_ffmpeg_exe()
+        if Path(args.ffmpeg_bin).exists():
+            return
+    except Exception:
+        pass
     raise FileNotFoundError(
-        "ffmpeg was not found. Install ffmpeg, add it to PATH, set FFMPEG_BIN=/path/to/ffmpeg, "
-        "or run with CROP_TO_1080=0 to keep the raw 1920x1088 output."
+        "ffmpeg executable was not found. The PyPI package named `ffmpeg` is only a Python wrapper "
+        "and does not provide the ffmpeg command-line binary. Install the binary with apt/conda, "
+        "install `imageio-ffmpeg`, set FFMPEG_BIN=/path/to/ffmpeg, or run with CROP_TO_1080=0 "
+        "to keep the raw 1920x1088 output."
     )
 
 
