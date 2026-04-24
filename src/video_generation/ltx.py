@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import shlex
+import shutil
 import subprocess
 import sys
 import time
@@ -180,7 +181,7 @@ def run_command(cmd: list[str], *, cwd: Path | None = None, env: dict[str, str] 
 def crop_raw_video(args: argparse.Namespace, raw_path: Path, target_path: Path) -> None:
     target_path.parent.mkdir(parents=True, exist_ok=True)
     cmd = [
-        "ffmpeg",
+        args.ffmpeg_bin,
         "-loglevel",
         "error",
         "-y",
@@ -205,6 +206,18 @@ def crop_raw_video(args: argparse.Namespace, raw_path: Path, target_path: Path) 
     run_command(cmd)
 
 
+def ensure_ffmpeg_available(args: argparse.Namespace) -> None:
+    ffmpeg_path = Path(args.ffmpeg_bin)
+    if ffmpeg_path.is_absolute() and ffmpeg_path.exists():
+        return
+    if shutil.which(args.ffmpeg_bin) is not None:
+        return
+    raise FileNotFoundError(
+        "ffmpeg was not found. Install ffmpeg, add it to PATH, set FFMPEG_BIN=/path/to/ffmpeg, "
+        "or run with CROP_TO_1080=0 to keep the raw 1920x1088 output."
+    )
+
+
 def build_ltx_env(args: argparse.Namespace, job: dict[str, Any]) -> dict[str, str]:
     env = os.environ.copy()
     ltx_dir = resolve_from_repo(args.ltx_dir)
@@ -216,7 +229,9 @@ def build_ltx_env(args: argparse.Namespace, job: dict[str, Any]) -> dict[str, st
     env["PYTHONPATH"] = os.pathsep.join(
         [*package_paths, current_pythonpath] if current_pythonpath else package_paths
     )
-    env.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+    if "PYTORCH_ALLOC_CONF" not in env:
+        env["PYTORCH_ALLOC_CONF"] = env.get("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+    env.pop("PYTORCH_CUDA_ALLOC_CONF", None)
     env["PROMPT"] = str(job["prompt"])
     env["OUTPUT_PATH"] = str(job["raw_output_path"])
     env["HEIGHT"] = str(args.height)
@@ -415,6 +430,8 @@ def run_controller(args: argparse.Namespace, passthrough_args: list[str]) -> int
 
     if (args.num_frames - 1) % 8 != 0:
         raise ValueError(f"LTX requires NUM_FRAMES = 8*K + 1, got {args.num_frames}.")
+    if args.crop_to_1080:
+        ensure_ffmpeg_available(args)
 
     ltx_dir = resolve_from_repo(args.ltx_dir)
     if not ltx_dir.is_dir():
@@ -475,6 +492,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--crop-codec", default="libx264")
     parser.add_argument("--crop-crf", type=int, default=18)
     parser.add_argument("--crop-preset", default="slow")
+    parser.add_argument("--ffmpeg-bin", default=os.getenv("FFMPEG_BIN", "ffmpeg"))
     parser.add_argument("--delete-raw-after-crop", action="store_true")
     parser.add_argument("--enhance-prompt", action="store_true")
     parser.add_argument("--use-fp8-cast", action="store_true")
