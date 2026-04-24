@@ -240,13 +240,19 @@ def build_ltx_env(args: argparse.Namespace, job: dict[str, Any]) -> dict[str, st
     }
     for name, value in optional_env.items():
         if value:
-            env[name] = str(resolve_from_repo(value) if isinstance(value, Path) else value)
+            env[name] = str(resolve_ltx_path(args, value) if isinstance(value, Path) else value)
     return env
 
 
-def optional_path_arg(cmd: list[str], name: str, value: Path | None) -> None:
+def resolve_ltx_path(args: argparse.Namespace, path: Path) -> Path:
+    if path.is_absolute():
+        return path
+    return resolve_from_repo(args.ltx_dir) / path
+
+
+def optional_path_arg(cmd: list[str], args: argparse.Namespace, name: str, value: Path | None) -> None:
     if value:
-        cmd.extend([name, str(resolve_from_repo(value))])
+        cmd.extend([name, str(resolve_ltx_path(args, value))])
 
 
 def build_module_command(args: argparse.Namespace, job: dict[str, Any], passthrough_args: list[str]) -> list[str]:
@@ -257,15 +263,15 @@ def build_module_command(args: argparse.Namespace, job: dict[str, Any], passthro
     ]
 
     if args.pipeline_module.endswith("distilled"):
-        optional_path_arg(cmd, "--distilled-checkpoint-path", args.distilled_checkpoint_path)
+        optional_path_arg(cmd, args, "--distilled-checkpoint-path", args.distilled_checkpoint_path)
     else:
-        optional_path_arg(cmd, "--checkpoint-path", args.checkpoint_path)
-        optional_path_arg(cmd, "--distilled-lora", args.distilled_lora_path)
+        optional_path_arg(cmd, args, "--checkpoint-path", args.checkpoint_path)
+        optional_path_arg(cmd, args, "--distilled-lora", args.distilled_lora_path)
         if args.distilled_lora_path:
             cmd.append(str(args.distilled_lora_strength))
 
-    optional_path_arg(cmd, "--spatial-upsampler-path", args.spatial_upsampler_path)
-    optional_path_arg(cmd, "--gemma-root", args.gemma_root)
+    optional_path_arg(cmd, args, "--spatial-upsampler-path", args.spatial_upsampler_path)
+    optional_path_arg(cmd, args, "--gemma-root", args.gemma_root)
     cmd.extend(
         [
             "--prompt",
@@ -327,7 +333,7 @@ def validate_module_paths(args: argparse.Namespace) -> None:
         if value is None:
             missing.append(f"{flag} is not set")
             continue
-        path = resolve_from_repo(value)
+        path = resolve_ltx_path(args, value)
         if not path.exists():
             missing.append(f"{flag} does not exist: {path}")
     if missing:

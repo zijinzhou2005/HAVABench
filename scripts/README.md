@@ -88,9 +88,9 @@ The wrapper expects model files under `$LTX_DIR/checkpoints` by default:
 
 ```text
 ltx-2.3-22b-dev.safetensors
-ltx-2.3-22b-distilled-lora-384-1.1.safetensors
-ltx-2.3-spatial-upscaler-x2-1.1.safetensors
-gemma-3-12b-it-qat-q4_0-unquantized/
+ltx-2.3-22b-distilled-lora-384.safetensors
+ltx-2.3-spatial-upscaler-x2-1.0.safetensors
+gemma/
 ```
 
 Override paths with `CHECKPOINT_ROOT`, `CHECKPOINT_PATH`, `DISTILLED_LORA_PATH`, `SPATIAL_UPSAMPLER_PATH`, and `GEMMA_ROOT`.
