@@ -14,6 +14,7 @@ from typing import Any
 DEFAULT_PROMPT_JSON = Path("data/prompts/A/A1_SpeechNaturalness.json")
 DEFAULT_LTX_DIR = Path(os.getenv("LTX_DIR", "/home/chatgpt9/repos/magi/LTX-2"))
 DEFAULT_VIDEO_MODEL_NAME = "ltx23"
+DEFAULT_PIPELINE_MODULE = "ltx_pipelines.ti2vid_two_stages"
 
 
 def repo_root() -> Path:
@@ -204,6 +205,16 @@ def crop_raw_video(args: argparse.Namespace, raw_path: Path, target_path: Path) 
 
 def build_ltx_env(args: argparse.Namespace, job: dict[str, Any]) -> dict[str, str]:
     env = os.environ.copy()
+    ltx_dir = resolve_from_repo(args.ltx_dir)
+    package_paths = [
+        str(ltx_dir / "packages" / "ltx-core" / "src"),
+        str(ltx_dir / "packages" / "ltx-pipelines" / "src"),
+    ]
+    current_pythonpath = env.get("PYTHONPATH", "")
+    env["PYTHONPATH"] = os.pathsep.join(
+        [*package_paths, current_pythonpath] if current_pythonpath else package_paths
+    )
+    env.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     env["PROMPT"] = str(job["prompt"])
     env["OUTPUT_PATH"] = str(job["raw_output_path"])
     env["HEIGHT"] = str(args.height)
@@ -231,7 +242,105 @@ def build_ltx_env(args: argparse.Namespace, job: dict[str, Any]) -> dict[str, st
     return env
 
 
-def run_job(args: argparse.Namespace, ltx_dir: Path, run_script: Path, job: dict[str, Any]) -> None:
+def optional_path_arg(cmd: list[str], name: str, value: Path | None) -> None:
+    if value:
+        cmd.extend([name, str(resolve_from_repo(value))])
+
+
+def build_module_command(args: argparse.Namespace, job: dict[str, Any], passthrough_args: list[str]) -> list[str]:
+    cmd = [
+        args.python_bin,
+        "-m",
+        args.pipeline_module,
+    ]
+
+    if args.pipeline_module.endswith("distilled"):
+        optional_path_arg(cmd, "--distilled-checkpoint-path", args.distilled_checkpoint_path)
+    else:
+        optional_path_arg(cmd, "--checkpoint-path", args.checkpoint_path)
+        optional_path_arg(cmd, "--distilled-lora", args.distilled_lora_path)
+        if args.distilled_lora_path:
+            cmd.append(str(args.distilled_lora_strength))
+
+    optional_path_arg(cmd, "--spatial-upsampler-path", args.spatial_upsampler_path)
+    optional_path_arg(cmd, "--gemma-root", args.gemma_root)
+    cmd.extend(
+        [
+            "--prompt",
+            str(job["prompt"]),
+            "--output-path",
+            str(job["raw_output_path"]),
+            "--height",
+            str(args.height),
+            "--width",
+            str(args.width),
+            "--num-frames",
+            str(args.num_frames),
+            "--frame-rate",
+            str(args.frame_rate),
+            "--seed",
+            str(job["seed"]),
+        ]
+    )
+    if args.num_inference_steps is not None and not args.pipeline_module.endswith("distilled"):
+        cmd.extend(["--num-inference-steps", str(args.num_inference_steps)])
+    if args.negative_prompt and not args.pipeline_module.endswith("distilled"):
+        cmd.extend(["--negative-prompt", args.negative_prompt])
+    if job.get("image_path"):
+        cmd.extend(
+            [
+                "--image",
+                str(job["image_path"]),
+                str(args.image_frame_idx),
+                str(args.image_strength),
+            ]
+        )
+        if args.image_crf is not None:
+            cmd.append(str(args.image_crf))
+    if args.enhance_prompt:
+        cmd.append("--enhance-prompt")
+    if args.quantization:
+        cmd.extend(["--quantization", args.quantization])
+    if args.use_fp8_cast and not args.quantization:
+        cmd.extend(["--quantization", "fp8-cast"])
+    return [*cmd, *passthrough_args]
+
+
+def validate_module_paths(args: argparse.Namespace) -> None:
+    required: list[tuple[str, Path | None]] = [
+        ("--spatial-upsampler-path", args.spatial_upsampler_path),
+        ("--gemma-root", args.gemma_root),
+    ]
+    if args.pipeline_module.endswith("distilled"):
+        required.append(("--distilled-checkpoint-path", args.distilled_checkpoint_path))
+    else:
+        required.extend(
+            [
+                ("--checkpoint-path", args.checkpoint_path),
+                ("--distilled-lora", args.distilled_lora_path),
+            ]
+        )
+    missing = []
+    for flag, value in required:
+        if value is None:
+            missing.append(f"{flag} is not set")
+            continue
+        path = resolve_from_repo(value)
+        if not path.exists():
+            missing.append(f"{flag} does not exist: {path}")
+    if missing:
+        raise FileNotFoundError(
+            "LTX module mode requires valid checkpoint paths:\n  - " + "\n  - ".join(missing)
+        )
+
+
+def run_job(
+    args: argparse.Namespace,
+    ltx_dir: Path,
+    run_script: Path | None,
+    job: dict[str, Any],
+    passthrough_args: list[str],
+) -> None:
     target_path = Path(job["target_path"])
     raw_output_path = Path(job["raw_output_path"])
     target_path.parent.mkdir(parents=True, exist_ok=True)
@@ -246,7 +355,12 @@ def run_job(args: argparse.Namespace, ltx_dir: Path, run_script: Path, job: dict
                 path.unlink()
 
     env = build_ltx_env(args, job)
-    cmd = ["bash", str(run_script)]
+    if args.runner == "shell":
+        if run_script is None:
+            raise ValueError("shell runner requires --run-script")
+        cmd = ["bash", str(run_script)]
+    else:
+        cmd = build_module_command(args, job, passthrough_args)
     last_error: Exception | None = None
     for attempt in range(1, args.attempts + 1):
         try:
@@ -278,7 +392,7 @@ def run_job(args: argparse.Namespace, ltx_dir: Path, run_script: Path, job: dict
     print(f"[Saved] #{job['id']:03d} {target_path}")
 
 
-def run_controller(args: argparse.Namespace) -> int:
+def run_controller(args: argparse.Namespace, passthrough_args: list[str]) -> int:
     jobs = build_jobs(args)
     print(f"[Plan] selected {len(jobs)} job(s)")
     for job in jobs[:20]:
@@ -298,13 +412,17 @@ def run_controller(args: argparse.Namespace) -> int:
     if not ltx_dir.is_dir():
         raise FileNotFoundError(f"LTX directory does not exist: {ltx_dir}")
 
-    run_script = ltx_dir / args.run_script
-    if not run_script.exists():
-        raise FileNotFoundError(f"LTX run script does not exist: {run_script}")
+    run_script = None
+    if args.runner == "shell":
+        run_script = ltx_dir / args.run_script
+        if not run_script.exists():
+            raise FileNotFoundError(f"LTX run script does not exist: {run_script}")
+    else:
+        validate_module_paths(args)
 
     for index, job in enumerate(jobs, start=1):
         print(f"[Generate] {index}/{len(jobs)} #{job['id']:03d} mode={job['mode']}")
-        run_job(args, ltx_dir, run_script, job)
+        run_job(args, ltx_dir, run_script, job, passthrough_args)
     return 0
 
 
@@ -312,6 +430,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Generate HAVABench videos with LTX from prompt JSON.")
     parser.add_argument("--prompt-json", type=Path, default=DEFAULT_PROMPT_JSON)
     parser.add_argument("--ltx-dir", type=Path, default=DEFAULT_LTX_DIR)
+    parser.add_argument("--runner", choices=("module", "shell"), default="module")
+    parser.add_argument("--pipeline-module", default=DEFAULT_PIPELINE_MODULE)
+    parser.add_argument("--python-bin", default=sys.executable)
     parser.add_argument("--run-script", default="run_ltx2_distilled.sh")
     parser.add_argument(
         "--output-root",
@@ -349,10 +470,19 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--delete-raw-after-crop", action="store_true")
     parser.add_argument("--enhance-prompt", action="store_true")
     parser.add_argument("--use-fp8-cast", action="store_true")
+    parser.add_argument("--quantization", choices=("fp8-cast", "fp8-scaled-mm"))
     parser.add_argument("--checkpoint-root", type=Path)
+    parser.add_argument("--checkpoint-path", type=Path)
     parser.add_argument("--distilled-checkpoint-path", type=Path)
+    parser.add_argument("--distilled-lora-path", type=Path)
+    parser.add_argument("--distilled-lora-strength", type=float, default=1.0)
     parser.add_argument("--spatial-upsampler-path", type=Path)
     parser.add_argument("--gemma-root", type=Path)
+    parser.add_argument("--image-frame-idx", type=int, default=0)
+    parser.add_argument("--image-strength", type=float, default=0.8)
+    parser.add_argument("--image-crf", type=int)
+    parser.add_argument("--num-inference-steps", type=int)
+    parser.add_argument("--negative-prompt")
     parser.add_argument("--seed", type=int, default=10)
     parser.add_argument("--seed-step", type=int, default=1)
     parser.add_argument("--attempts", type=int, default=1)
@@ -373,10 +503,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> int:
-    args = build_parser().parse_args()
+    args, passthrough_args = build_parser().parse_known_args()
     if args.attempts < 1:
         raise ValueError("--attempts must be >= 1")
-    return run_controller(args)
+    return run_controller(args, passthrough_args)
 
 
 if __name__ == "__main__":
