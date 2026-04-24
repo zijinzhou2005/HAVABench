@@ -12,6 +12,7 @@ Rules:
 ## Daily-Use Entrypoints
 
 - `generate_videos_davinci.sh`: generate videos from prompt JSON with daVinci-MagiHuman.
+- `generate_videos_ltx.sh`: generate videos from prompt JSON with LTX-2 distilled.
 - `generate_images_gemini.sh`: generate TI2V reference images from prompt JSON through a Gemini/OpenAI-compatible API.
 - `serve_qwen3_omni_vllm.sh`: launch Qwen3-Omni with vLLM for MLLM judging.
 - `check_qwen_omni_vllm.sh`: sanity-check a Qwen-Omni vLLM endpoint.
@@ -57,4 +58,34 @@ If you directly edit the config files inside daVinci-MagiHuman, no checkpoint ov
 
 ```bash
 bash scripts/generate_videos_davinci.sh
+```
+
+## LTX-2 Parallel Modes
+
+Default mode uses simple 8-GPU data parallel generation: 8 independent workers, one LTX process per GPU, one shard of prompt samples per worker.
+
+The default is equivalent to:
+
+```bash
+PARALLEL_WORKERS=8 GPU_IDS=0,1,2,3,4,5,6,7 bash scripts/generate_videos_ltx.sh
+```
+
+The LTX defaults are configured for 8-second 16:9 output:
+
+```bash
+HEIGHT=1088 WIDTH=1920 NUM_FRAMES=193 FRAME_RATE=24 CROP_TO_1080=1
+```
+
+LTX requires `NUM_FRAMES = 8*K + 1`, so `193 / 24 = 8.04s`. The model generates `1920x1088`, then the wrapper crops to `1920x1080` by default. Outputs are saved under `data/videos/ltx23/<sample.video_path>`.
+
+To run a dry plan for the first 16 prompts:
+
+```bash
+DRY_RUN=1 IDS=1-16 bash scripts/generate_videos_ltx.sh
+```
+
+If your LTX checkout is not at `/home/chatgpt9/repos/magi/LTX-2`, override it:
+
+```bash
+LTX_DIR=/path/to/LTX-2 bash scripts/generate_videos_ltx.sh
 ```
