@@ -87,6 +87,16 @@ def select_samples(samples: list[dict[str, Any]], args: argparse.Namespace) -> l
         selected.append(sample)
     if args.limit is not None:
         selected = selected[: args.limit]
+    if args.num_shards < 1:
+        raise ValueError("--num-shards must be >= 1")
+    if args.shard_index < 0 or args.shard_index >= args.num_shards:
+        raise ValueError("--shard-index must satisfy 0 <= shard_index < num_shards")
+    if args.num_shards > 1:
+        selected = [
+            sample
+            for position, sample in enumerate(selected)
+            if position % args.num_shards == args.shard_index
+        ]
     return selected
 
 
@@ -392,6 +402,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--node-rank", type=int, default=int(os.getenv("NODE_RANK", "0")))
     parser.add_argument("--gpus-per-node", type=int, default=int(os.getenv("GPUS_PER_NODE", "1")))
     parser.add_argument("--cp-size", type=int, default=int(os.getenv("CP_SIZE", os.getenv("GPUS_PER_NODE", "1"))))
+    parser.add_argument(
+        "--num-shards",
+        type=int,
+        default=int(os.getenv("NUM_SHARDS", "1")),
+        help="Split selected samples into this many data-parallel shards.",
+    )
+    parser.add_argument(
+        "--shard-index",
+        type=int,
+        default=int(os.getenv("SHARD_INDEX", "0")),
+        help="0-based shard index for data-parallel sample splitting.",
+    )
     parser.add_argument("--launch-prefix", default=os.getenv("LAUNCH_PREFIX", ""))
     return parser
 

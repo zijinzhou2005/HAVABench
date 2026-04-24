@@ -24,3 +24,15 @@ These are not normal generation commands. They rewrite JSON metadata and should 
 - `maintenance/refresh_prompt_media_paths.sh`: recompute `video_path` and `image_path` fields from metric IDs and sample IDs.
 - `maintenance/refresh_prompt_video_paths.sh`: older video-only path refresher; prefer `refresh_prompt_media_paths.sh` when image paths are also needed.
 - `maintenance/refresh_prompt_tag_summary.sh`: recompute summary/statistics at the top of `data/prompt_tag.json`.
+
+## daVinci-MagiHuman Parallel Modes
+
+Default mode uses the original daVinci distributed path controlled by `GPUS_PER_NODE` and `CP_SIZE`.
+
+For simple data parallel generation, where each GPU loads its own model and handles a shard of samples, use:
+
+```bash
+PARALLEL_WORKERS=8 GPU_IDS=0,1,2,3,4,5,6,7 bash scripts/generate_videos_davinci.sh
+```
+
+In this mode each worker runs with `CUDA_VISIBLE_DEVICES=<one gpu>`, `--gpus-per-node 1`, `--cp-size 1`, and a different `--shard-index`.
