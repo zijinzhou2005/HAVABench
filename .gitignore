@@ -32,6 +32,8 @@ scripts/
 scripts/*
 !scripts/README.md
 !scripts/*.sh
+!scripts/maintenance/
+!scripts/maintenance/*.sh
 
 # Python caches.
 __pycache__/

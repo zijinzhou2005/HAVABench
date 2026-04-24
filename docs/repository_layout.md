@@ -5,7 +5,7 @@ This repository should keep benchmark logic reproducible while avoiding accident
 ## Directory Roles
 
 - `src/`: importable benchmark code. Put reusable evaluation, prompt-generation, schema, media, and model-integration code here.
-- `scripts/`: stable shell entrypoints. Each `.sh` file should represent one user-facing function and call Python implementation code from `src/`.
+- `scripts/`: stable shell entrypoints. Top-level scripts are daily-use commands; `scripts/maintenance/` contains JSON/schema maintenance commands.
 - `data/prompts/`: metric prompt JSON files. Each sample owns its prompt, tags, questions, and relative `video_path` / `image_path`.
 - `data/videos/<model_name>/`: generated videos for each tested model. This is output data and should not be tracked.
 - `outputs/`: temporary API responses, generated images, evaluation outputs, and dry-run metadata. This should not be tracked.
@@ -22,7 +22,8 @@ This repository should keep benchmark logic reproducible while avoiding accident
 
 ## Script Policy
 
-- `scripts/*.sh`: functional shell entrypoints, for example prompt maintenance, video generation, service checks, or one-click server launch.
+- `scripts/*.sh`: daily-use shell entrypoints, for example image/video generation, service checks, or one-click server launch.
+- `scripts/maintenance/*.sh`: metadata maintenance entrypoints that may rewrite prompt JSON files.
 - `src/**/*.py`: Python implementation code called by the shell entrypoints.
 - `agents/code/*.py`: scratch or migration helpers. These may be useful later, but they are not public entrypoints.
 

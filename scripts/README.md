@@ -9,13 +9,18 @@ Rules:
 - Do not put API keys or machine-local secrets in this directory.
 - One-off inspection, migration, and patch helpers belong in `agents/code/`.
 
-Current public entrypoints:
+## Daily-Use Entrypoints
 
 - `generate_videos_davinci.sh`: generate videos from prompt JSON with daVinci-MagiHuman.
 - `generate_images_gemini.sh`: generate TI2V reference images from prompt JSON through a Gemini/OpenAI-compatible API.
 - `serve_qwen3_omni_vllm.sh`: launch Qwen3-Omni with vLLM for MLLM judging.
 - `check_qwen_omni_vllm.sh`: sanity-check a Qwen-Omni vLLM endpoint.
-- `add_metric_questions.sh`: add or refresh metric evaluation questions.
-- `refresh_prompt_media_paths.sh`: refresh prompt media paths.
-- `refresh_prompt_video_paths.sh`: refresh prompt video paths.
-- `refresh_prompt_tag_summary.sh`: refresh prompt tag summary metadata.
+
+## Maintenance Entrypoints
+
+These are not normal generation commands. They rewrite JSON metadata and should be used only when the prompt schema or metric naming rules change.
+
+- `maintenance/add_metric_questions.sh`: add or refresh metric evaluation questions inside prompt JSON files.
+- `maintenance/refresh_prompt_media_paths.sh`: recompute `video_path` and `image_path` fields from metric IDs and sample IDs.
+- `maintenance/refresh_prompt_video_paths.sh`: older video-only path refresher; prefer `refresh_prompt_media_paths.sh` when image paths are also needed.
+- `maintenance/refresh_prompt_tag_summary.sh`: recompute summary/statistics at the top of `data/prompt_tag.json`.
