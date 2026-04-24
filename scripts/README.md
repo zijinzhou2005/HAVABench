@@ -101,7 +101,7 @@ To run a dry plan for the first 16 prompts:
 DRY_RUN=1 IDS=1-16 bash scripts/generate_videos_ltx.sh
 ```
 
-If your LTX checkout is not at `/home/chatgpt9/repos/magi/LTX-2`, override it:
+If your LTX checkout is not at `/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/LTX-2`, override it:
 
 ```bash
 LTX_DIR=/path/to/LTX-2 bash scripts/generate_videos_ltx.sh
