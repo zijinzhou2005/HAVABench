@@ -7,7 +7,7 @@ PYTHON_BIN="${PYTHON:-python3}"
 
 # Editable defaults. Command-line arguments still override these values.
 PROMPT_JSON="${PROMPT_JSON:-data/prompts/A/A1_SpeechNaturalness.json}"
-DAVINCI_DIR="${DAVINCI_MAGIHUMAN_DIR:-/home/chatgpt9/repos/magi/daVinci-MagiHuman}"
+DAVINCI_DIR="${DAVINCI_MAGIHUMAN_DIR:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/daVinci-MagiHuman/daVinci-MagiHuman}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-data/videos/magi}"
 IMAGE_ROOT="${IMAGE_ROOT:-data/image}"
 PROFILE="${PROFILE:-base}"
@@ -17,11 +17,11 @@ END_ID="${END_ID:-}"
 LIMIT="${LIMIT:-}"
 SECONDS="${SECONDS:-4}"
 GPUS_PER_NODE="${GPUS_PER_NODE:-1}"
-CP_SIZE="${CP_SIZE:-$GPUS_PER_NODE}"
+CP_SIZE="${CP_SIZE:-1}"
 MASTER_PORT="${MASTER_PORT:-6013}"
 MISSING_IMAGE_POLICY="${MISSING_IMAGE_POLICY:-error}"
-PARALLEL_WORKERS="${PARALLEL_WORKERS:-1}"
-GPU_IDS="${GPU_IDS:-}"
+PARALLEL_WORKERS="${PARALLEL_WORKERS:-8}"
+GPU_IDS="${GPU_IDS:-0,1,2,3,4,5,6,7}"
 
 args=(
   --prompt-json "$PROMPT_JSON"

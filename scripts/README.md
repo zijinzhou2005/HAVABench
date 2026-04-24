@@ -27,12 +27,20 @@ These are not normal generation commands. They rewrite JSON metadata and should 
 
 ## daVinci-MagiHuman Parallel Modes
 
-Default mode uses the original daVinci distributed path controlled by `GPUS_PER_NODE` and `CP_SIZE`.
+Default mode uses simple 8-GPU data parallel generation: 8 independent workers, one model per GPU, one shard of samples per worker.
 
-For simple data parallel generation, where each GPU loads its own model and handles a shard of samples, use:
+The default is equivalent to:
 
 ```bash
 PARALLEL_WORKERS=8 GPU_IDS=0,1,2,3,4,5,6,7 bash scripts/generate_videos_davinci.sh
 ```
 
-In this mode each worker runs with `CUDA_VISIBLE_DEVICES=<one gpu>`, `--gpus-per-node 1`, `--cp-size 1`, and a different `--shard-index`.
+Each worker runs with `CUDA_VISIBLE_DEVICES=<one gpu>`, `--gpus-per-node 1`, `--cp-size 1`, and a different `--shard-index`.
+
+To force single-worker mode:
+
+```bash
+PARALLEL_WORKERS=1 bash scripts/generate_videos_davinci.sh
+```
+
+If you need daVinci's original multi-GPU distributed mode instead of data parallelism, set `PARALLEL_WORKERS=1` and then configure `GPUS_PER_NODE` and `CP_SIZE`.

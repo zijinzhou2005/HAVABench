@@ -13,7 +13,12 @@ from typing import Any
 
 
 DEFAULT_PROMPT_JSON = Path("data/prompts/A/A1_SpeechNaturalness.json")
-DEFAULT_DAVINCI_DIR = Path(os.getenv("DAVINCI_MAGIHUMAN_DIR", "/home/chatgpt9/repos/magi/daVinci-MagiHuman"))
+DEFAULT_DAVINCI_DIR = Path(
+    os.getenv(
+        "DAVINCI_MAGIHUMAN_DIR",
+        "/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/daVinci-MagiHuman/daVinci-MagiHuman",
+    )
+)
 DEFAULT_VIDEO_MODEL_NAME = "daVinci-MagiHuman"
 PROFILE_CONFIGS = {
     "base": "example/base/config.json",
@@ -240,18 +245,10 @@ def build_torchrun_command(args: argparse.Namespace, job_file: Path, config_path
 
 
 def run_controller(args: argparse.Namespace) -> int:
-    davinci_dir = resolve_from_repo(args.davinci_dir)
-    if not davinci_dir.is_dir():
-        raise FileNotFoundError(f"daVinci-MagiHuman directory does not exist: {davinci_dir}")
-
     profile_defaults = PROFILE_DEFAULTS[args.profile]
     for key, value in profile_defaults.items():
         if getattr(args, key) is None:
             setattr(args, key, value)
-
-    config_path = resolve_from_repo(args.config_path) if args.config_path else davinci_dir / PROFILE_CONFIGS[args.profile]
-    if not config_path.exists():
-        raise FileNotFoundError(f"Config file does not exist: {config_path}")
 
     jobs = build_jobs(args)
     print(f"[Plan] selected {len(jobs)} job(s)")
@@ -263,6 +260,14 @@ def run_controller(args: argparse.Namespace) -> int:
 
     if args.dry_run or not jobs:
         return 0
+
+    davinci_dir = resolve_from_repo(args.davinci_dir)
+    if not davinci_dir.is_dir():
+        raise FileNotFoundError(f"daVinci-MagiHuman directory does not exist: {davinci_dir}")
+
+    config_path = resolve_from_repo(args.config_path) if args.config_path else davinci_dir / PROFILE_CONFIGS[args.profile]
+    if not config_path.exists():
+        raise FileNotFoundError(f"Config file does not exist: {config_path}")
 
     tmp_root = resolve_from_repo(args.tmp_root) if args.tmp_root else resolve_from_repo(args.output_root) / "_davinci_tmp"
     job_dir = tmp_root / "jobs"
