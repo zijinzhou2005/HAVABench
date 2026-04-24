@@ -1,0 +1,82 @@
+# Qwen-Omni vLLM Judge
+
+## Model Choice
+
+For local vLLM deployment, use `Qwen/Qwen3-Omni-30B-A3B-Thinking` by default.
+
+Reasoning:
+
+- `Qwen3.5-Omni` is stronger as an API model, but current public usage is through Alibaba Cloud / DashScope OpenAI-compatible APIs, not a local vLLM open-weight deployment path.
+- `Qwen/Qwen3-Omni-30B-A3B-Thinking` is the strongest open Qwen-Omni variant suitable for judging audio/video/text samples locally.
+- `Qwen/Qwen3-Omni-30B-A3B-Instruct` is the fallback if Thinking is too slow or unstable on the available GPUs.
+
+## Start vLLM
+
+```bash
+cd /home/chatgpt9/repos/Benchmark/HAVABench
+
+# Single GPU / smaller context
+bash scripts/serve_qwen3_omni_vllm.sh
+
+# Example multi-GPU run
+TENSOR_PARALLEL_SIZE=4 MAX_MODEL_LEN=65536 bash scripts/serve_qwen3_omni_vllm.sh
+```
+
+The script starts:
+
+```bash
+vllm serve Qwen/Qwen3-Omni-30B-A3B-Thinking \
+  --host 127.0.0.1 \
+  --port 8901 \
+  --dtype bfloat16 \
+  --max-model-len 32768 \
+  --allowed-local-media-path / \
+  -tp 1
+```
+
+## Smoke Test
+
+```bash
+bash scripts/check_qwen_omni_vllm.sh \
+  --base-url http://127.0.0.1:8901 \
+  --model Qwen/Qwen3-Omni-30B-A3B-Thinking
+```
+
+With media:
+
+```bash
+bash scripts/check_qwen_omni_vllm.sh \
+  --base-url http://127.0.0.1:8901 \
+  --model Qwen/Qwen3-Omni-30B-A3B-Thinking \
+  --video-path data/videos/<video_model>/A1_SpeechNaturalness/A1_001.mp4 \
+  --prompt "Describe the visible person and the speech quality briefly."
+```
+
+## Run HAVABench Evaluation
+
+```bash
+python3 src/evaluate.py \
+  --target A1_SpeechNaturalness \
+  --video-model-name <video_model> \
+  --run-mllm \
+  --no-run-expert \
+  --mllm-base-url http://127.0.0.1:8901 \
+  --mllm-model Qwen/Qwen3-Omni-30B-A3B-Thinking \
+  --mllm-api-format openai_chat
+```
+
+Default MLLM media routing:
+
+- `A` and `AT`: send extracted audio only, plus prompt text in the judge instruction.
+- `V` and `VT`: send video frames only, plus prompt text in the judge instruction.
+- `AV` and `AVT`: send video frames and separately extracted audio, plus prompt text when needed.
+
+## Fallbacks
+
+If `Thinking` is too slow or GPU memory is tight:
+
+```bash
+MODEL=Qwen/Qwen3-Omni-30B-A3B-Instruct bash scripts/serve_qwen3_omni_vllm.sh
+```
+
+Then pass the same model name to `src/evaluate.py`.

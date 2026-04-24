@@ -2,9 +2,38 @@
 VABench/
 VBench/
 models/
-data/videos
+
+# Generated model artifacts and benchmark outputs.
+data/videos/
+outputs/
+
+# Local editor / agent state.
 .vscode/settings.json
+.codex
+agents/local/
+
+# Secrets and local API credentials.
+.env
+.env.*
+*.env
+*.key
+*.pem
+*_response.json
+*.response.json
+
+# Local API playground code. Keep production-safe API integration under src/eval_lib.
+src/api_clients/
+scripts/gemini_api_demo.py
+scripts/gemini_chat_inline_example.py
+
+# scripts/ is for public shell entrypoints. Keep Python implementations under src/.
 scripts/
+!scripts/
+scripts/*
+!scripts/README.md
+!scripts/*.sh
+
+# Python caches.
 __pycache__/
-*.pyc
+*.py[cod]
 .cache/

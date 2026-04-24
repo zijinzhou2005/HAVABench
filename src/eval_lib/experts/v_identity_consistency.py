@@ -4,7 +4,7 @@ import math
 from dataclasses import dataclass
 from pathlib import Path
 
-from eval_lib.experts.insightface_runtime import load_face_analysis
+from eval_lib.experts.insightface_runtime import load_face_analysis, require_local_model_pack
 from eval_lib.scoring import linear_scale_to_percent_100, weighted_average_100
 from eval_lib.video_io import PreparedMedia
 
@@ -35,11 +35,13 @@ class FaceTrackObservation:
 
 def evaluate(sample: dict, media: PreparedMedia, runtime: dict) -> dict:
     if media.video_path is None:
-        raise RuntimeError("V_Identity_Consistency requires video input.")
+        raise RuntimeError("V1_IdentityConsistency requires video input.")
 
     config = runtime.get("insightface") or {}
+    root_dir = Path(config["root_dir"])
+    require_local_model_pack(root_dir=root_dir, model_pack=str(config["model_pack"]))
     analysis_app = load_face_analysis(
-        root_dir=str(Path(config["root_dir"])),
+        root_dir=str(root_dir),
         model_pack=str(config["model_pack"]),
         det_size=int(config["det_size"]),
         det_thresh=float(config["det_thresh"]),

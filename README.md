@@ -38,7 +38,7 @@ index accordingly.
 Expert assets are downloaded automatically by default into:
 
 ```text
-models/expert_assets
+models/expert_model
 ```
 
 This is mainly used for:
@@ -48,7 +48,13 @@ This is mainly used for:
 - `InsightFace` model packs such as `buffalo_l`
 
 `DNSMOS` is loaded through `torchmetrics` and will prepare its own required files at runtime.
-`InsightFace` will auto-download model packs under `models/expert_assets/insightface/models/`.
+For `V_Identity_Consistency`, `InsightFace` is expected to be prepared locally under:
+
+```text
+models/expert_model/insightface/models/buffalo_l/
+```
+
+The recommended workflow is to unpack the official model pack there before evaluation instead of relying on runtime auto-download.
 
 ## Running Evaluation
 

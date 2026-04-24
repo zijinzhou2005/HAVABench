@@ -1,0 +1,965 @@
+{
+  "schema_name": "HAVABench_Metric_Registry",
+  "version": "v2_numbered_metric_ids",
+  "language": "zh-CN",
+  "registry_note": {
+    "purpose": "统一维护 HAVABench 的 metric 定义，作为后续 tag-driven prompt generation、MLLM 问题生成、expert routing 和结果聚合的配置入口。",
+    "design_principle": "metric 是可演化对象。当前 registry 视为单一事实来源；后续应更新旧 prompt 文件、旧脚本和旧评测配置来对齐它，而不是长期追求兼容旧结构。",
+    "compatibility_policy": "兼容字段只作为迁移期注释，不作为长期设计目标。后续生成、评测与汇总逻辑都应优先读取当前 registry 与当前 taxonomy。",
+    "usage_rule": {
+      "used_tag_types": "该 metric 允许进入采样空间的 tag 类型集合。",
+      "suggested_active_tags": "当前 metric 最可能作为主测试变量的 tag 路径草案，后续可按代际迭代。",
+      "suggested_controlled_tags": "默认建议固定或弱化波动的 tag 路径草案，避免 sample mismatch。",
+      "suggested_forbidden_tags": "默认建议避开的 tag 或 tag 取值，用于减少无关干扰。",
+      "prompt_families": "用于说明该 metric 主要依赖共享池还是专用池，不等于最终 prompt 列表。"
+    },
+    "metric_id_style": "Use numbered ids like A1_SpeechNaturalness, V1_IdentityConsistency, AV1_LipSync."
+  },
+  "dimensions": {
+    "A": {
+      "zh": "Audio Quality",
+      "evaluation_modality": "audio_only",
+      "input_scope": [
+        "audio"
+      ]
+    },
+    "V": {
+      "zh": "Video Quality",
+      "evaluation_modality": "video_only_muted",
+      "input_scope": [
+        "video"
+      ]
+    },
+    "AV": {
+      "zh": "Audio-Video Alignment",
+      "evaluation_modality": "audio_video",
+      "input_scope": [
+        "audio",
+        "video"
+      ]
+    },
+    "AT": {
+      "zh": "Audio-Text Alignment",
+      "evaluation_modality": "audio_prompt_text",
+      "input_scope": [
+        "audio",
+        "prompt_text"
+      ]
+    },
+    "VT": {
+      "zh": "Video-Text Alignment",
+      "evaluation_modality": "video_prompt_text",
+      "input_scope": [
+        "video",
+        "prompt_text"
+      ]
+    },
+    "AVT": {
+      "zh": "Audio-Video-Text Joint Alignment",
+      "evaluation_modality": "audio_video_prompt_text",
+      "input_scope": [
+        "audio",
+        "video",
+        "prompt_text"
+      ]
+    }
+  },
+  "metrics": {
+    "A1_SpeechNaturalness": {
+      "zh": "语音自然度",
+      "dimension": "A",
+      "metric_type": "audio_quality",
+      "focus_level": "atomic_capability",
+      "description": "评估人声是否自然、连贯、接近真实人类发声，而不是机械、拼接感强、过度平滑或明显合成；同时关注爆音、断裂、电流声、嗡鸣、压缩失真、空洞感、金属感和局部掉帧等伪影。",
+      "evaluation_targets": [
+        "global_speech_naturalness",
+        "speech_continuity",
+        "artifact_cleanliness",
+        "human_likeness",
+        "stability_over_time"
+      ],
+      "prompt_families": [
+        "single_person_talking",
+        "broadcast_monologue",
+        "teaching_explainer",
+        "vlog_talking"
+      ],
+      "pool_type": "shared_pool_preferred",
+      "used_tag_types": [
+        "task_format",
+        "role",
+        "scene",
+        "language_profile",
+        "audio_profile"
+      ],
+      "suggested_active_tags": [
+        "language_profile.language",
+        "language_profile.speech_rate",
+        "language_profile.speaking_style",
+        "audio_profile.emotion_tone",
+        "role",
+        "scene"
+      ],
+      "suggested_controlled_tags": [
+        "audio_profile.acoustic_condition=clean_audio",
+        "interaction_action.human_interaction=single_monologue",
+        "visual_setup.shot_scale=close_up|medium_close_up|medium_shot",
+        "visual_setup.view_angle=frontal|side_view"
+      ],
+      "suggested_forbidden_tags": [
+        "audio_profile.acoustic_condition=echo",
+        "audio_profile.acoustic_condition=wind_noise",
+        "audio_profile.acoustic_condition=behind_door",
+        "audio_profile.acoustic_condition=multi_speaker_overlap"
+      ],
+      "requires_dedicated_stress_prompts": false,
+      "mllm_question_focus": [
+        "naturalness",
+        "continuity",
+        "artifact_absence",
+        "human_likeness",
+        "stability"
+      ],
+      "expert_models": [
+        "DNSMOS",
+        "NISQAv2"
+      ],
+      "global_embedding_alignment": false,
+      "metric_id": "A1_SpeechNaturalness",
+      "legacy_metric_ids": [
+        "A_Speech_Naturalness",
+        "A_Speech_Naturalness_Artifact"
+      ]
+    },
+    "A2_TimbreCorrectness": {
+      "zh": "音色正确",
+      "dimension": "A",
+      "metric_type": "audio_quality",
+      "focus_level": "atomic_capability",
+      "description": "评估声音的音色是否符合目标声源本身，不仅包括乐器音色，也包括老人、小孩、成年男性、成年女性等人声音色，以及由人触发的事件声是否具有正确的材质感和物理感。",
+      "evaluation_targets": [
+        "voice_timbre_match",
+        "instrument_timbre_match",
+        "material_realism",
+        "physical_plausibility"
+      ],
+      "prompt_families": [
+        "human_timbre_prompt",
+        "instrument_timbre_prompt",
+        "human_animal_triggered_event"
+      ],
+      "pool_type": "dedicated_pool_preferred",
+      "used_tag_types": [
+        "task_format",
+        "role",
+        "language_profile",
+        "audio_profile",
+        "domain_object"
+      ],
+      "suggested_active_tags": [
+        "audio_profile.voice_timbre",
+        "domain_object.instrument_type",
+        "domain_object.other_objects",
+        "role"
+      ],
+      "suggested_controlled_tags": [
+        "audio_profile.acoustic_condition=clean_audio",
+        "language_profile.speech_rate=normal_speech",
+        "audio_profile.emotion_tone=calm|serious"
+      ],
+      "suggested_forbidden_tags": [
+        "audio_profile.acoustic_condition=echo",
+        "audio_profile.acoustic_condition=crowd_noise",
+        "audio_profile.acoustic_condition=wind_noise"
+      ],
+      "requires_dedicated_stress_prompts": true,
+      "mllm_question_focus": [
+        "source_timbre_match",
+        "age_gender_voice_match",
+        "instrument_character_match",
+        "material_realism"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "A2_TimbreCorrectness",
+      "legacy_metric_ids": [
+        "A2_TimbreCorrectness"
+      ]
+    },
+    "A3_SpecialAudio": {
+      "zh": "特殊音频",
+      "dimension": "A",
+      "metric_type": "audio_quality",
+      "focus_level": "diagnostic_stress",
+      "description": "评估特殊情况下的人声是否仍然自然、清晰、可辨，包括耳语、远场、回声、户外风噪、雷雨背景、门后说话、多人同时发声干扰、快语速、慢语速、情绪化表达和多声源干扰等。",
+      "evaluation_targets": [
+        "intelligibility_under_stress",
+        "naturalness_under_stress",
+        "special_condition_robustness",
+        "multi_source_robustness"
+      ],
+      "prompt_families": [
+        "special_audio_prompt"
+      ],
+      "pool_type": "dedicated_pool_required",
+      "used_tag_types": [
+        "task_format",
+        "role",
+        "scene",
+        "language_profile",
+        "audio_profile",
+        "focus_special_audio_test"
+      ],
+      "suggested_active_tags": [
+        "audio_profile.acoustic_condition",
+        "language_profile.speech_rate",
+        "language_profile.speaking_style",
+        "audio_profile.emotion_tone"
+      ],
+      "suggested_controlled_tags": [
+        "interaction_action.human_interaction=single_monologue",
+        "task_format=talking|broadcast|teaching",
+        "visual_setup.shot_scale=close_up|medium_close_up"
+      ],
+      "suggested_forbidden_tags": [
+        "interaction_action.human_interaction=multi_person_discussion"
+      ],
+      "requires_dedicated_stress_prompts": true,
+      "mllm_question_focus": [
+        "intelligibility",
+        "naturalness_under_condition",
+        "special_condition_artifact",
+        "speaker_discernibility"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "A3_SpecialAudio",
+      "legacy_metric_ids": [
+        "A3_SpecialAudio"
+      ]
+    },
+    "V1_IdentityConsistency": {
+      "zh": "身份一致",
+      "dimension": "V",
+      "metric_type": "video_quality",
+      "focus_level": "atomic_capability",
+      "description": "评估同一人物在整个视频中是否保持同一身份与外观，不出现换脸感、年龄漂移、五官突变、发型服装漂移或整体人物气质变化。",
+      "evaluation_targets": [
+        "same_person_preservation",
+        "appearance_anchor_consistency",
+        "identity_stability_across_motion"
+      ],
+      "prompt_families": [
+        "single_visible_speaker_talking",
+        "single_person_action"
+      ],
+      "pool_type": "shared_pool_preferred",
+      "used_tag_types": [
+        "task_format",
+        "role",
+        "scene",
+        "visual_setup",
+        "interaction_action",
+        "occlusion_level"
+      ],
+      "suggested_active_tags": [
+        "role",
+        "visual_setup.view_angle",
+        "interaction_action.visible_actions",
+        "occlusion_level"
+      ],
+      "suggested_controlled_tags": [
+        "interaction_action.human_interaction=single_monologue",
+        "screen_text",
+        "weather=clear"
+      ],
+      "suggested_forbidden_tags": [
+        "visual_setup.camera_motion=multi_shot_cut",
+        "occlusion_level=heavy_occlusion"
+      ],
+      "requires_dedicated_stress_prompts": false,
+      "mllm_question_focus": [
+        "identity_preservation",
+        "appearance_anchor_consistency",
+        "reappearance_consistency"
+      ],
+      "expert_models": [
+        "InsightFace"
+      ],
+      "global_embedding_alignment": false,
+      "metric_id": "V1_IdentityConsistency",
+      "legacy_metric_ids": [
+        "V1_IdentityConsistency"
+      ]
+    },
+    "V2_StructureStability": {
+      "zh": "结构稳定",
+      "dimension": "V",
+      "metric_type": "video_quality",
+      "focus_level": "atomic_capability",
+      "description": "评估嘴、牙齿、眼睛、手、手指、关节等人体局部区域是否自然完整，无明显变形、穿模、错位或崩坏。",
+      "evaluation_targets": [
+        "facial_structure_integrity",
+        "hand_joint_integrity",
+        "local_deformation_absence"
+      ],
+      "prompt_families": [
+        "single_visible_speaker_talking",
+        "hand_visible_action"
+      ],
+      "pool_type": "shared_pool_preferred",
+      "used_tag_types": [
+        "task_format",
+        "role",
+        "scene",
+        "visual_setup",
+        "interaction_action",
+        "occlusion_level"
+      ],
+      "suggested_active_tags": [
+        "interaction_action.visible_actions",
+        "visual_setup.shot_scale",
+        "occlusion_level"
+      ],
+      "suggested_controlled_tags": [
+        "visual_setup.camera_motion=static_camera|pan|tracking",
+        "interaction_action.human_interaction=single_monologue"
+      ],
+      "suggested_forbidden_tags": [
+        "visual_setup.camera_motion=multi_shot_cut"
+      ],
+      "requires_dedicated_stress_prompts": false,
+      "mllm_question_focus": [
+        "mouth_eye_hand_integrity",
+        "local_distortion",
+        "temporal_stability"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "V2_StructureStability",
+      "legacy_metric_ids": [
+        "V2_StructureStability"
+      ]
+    },
+    "V3_CameraTransition": {
+      "zh": "镜头切换",
+      "dimension": "V",
+      "metric_type": "video_quality",
+      "focus_level": "diagnostic_stress",
+      "description": "评估相机视角是否符合设定，镜头平移、推进、俯拍、侧拍、低机位以及多镜头切换是否自然，不出现漂移、跳切、空间关系错乱等问题。",
+      "evaluation_targets": [
+        "camera_instruction_match",
+        "transition_naturalness",
+        "spatial_consistency"
+      ],
+      "prompt_families": [
+        "camera_prompt"
+      ],
+      "pool_type": "dedicated_pool_required",
+      "used_tag_types": [
+        "task_format",
+        "scene",
+        "visual_setup",
+        "focus_camera_test"
+      ],
+      "suggested_active_tags": [
+        "visual_setup.view_angle",
+        "visual_setup.camera_motion",
+        "focus_camera_test"
+      ],
+      "suggested_controlled_tags": [
+        "interaction_action.human_interaction=single_monologue",
+        "occlusion_level=no_occlusion"
+      ],
+      "suggested_forbidden_tags": [
+        "speaker_pattern",
+        "subtitle_layout"
+      ],
+      "requires_dedicated_stress_prompts": true,
+      "mllm_question_focus": [
+        "camera_motion_match",
+        "transition_naturalness",
+        "spatial_continuity"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "V3_CameraTransition",
+      "legacy_metric_ids": [
+        "V3_CameraTransition"
+      ]
+    },
+    "V4_MotionContinuity": {
+      "zh": "动作连续",
+      "dimension": "V",
+      "metric_type": "video_quality",
+      "focus_level": "atomic_capability",
+      "description": "评估人物动作在时间上是否连续、流畅、自然，不出现明显跳变、卡顿、瞬移或动作拼接感。",
+      "evaluation_targets": [
+        "temporal_motion_continuity",
+        "motion_smoothness",
+        "action_completion"
+      ],
+      "prompt_families": [
+        "single_person_action",
+        "performance_motion",
+        "human_object_event"
+      ],
+      "pool_type": "shared_pool_preferred",
+      "used_tag_types": [
+        "task_format",
+        "role",
+        "scene",
+        "interaction_action",
+        "visual_setup"
+      ],
+      "suggested_active_tags": [
+        "interaction_action.visible_actions",
+        "task_format",
+        "visual_setup.camera_motion"
+      ],
+      "suggested_controlled_tags": [
+        "occlusion_level=no_occlusion|light_occlusion",
+        "screen_text"
+      ],
+      "suggested_forbidden_tags": [
+        "visual_setup.camera_motion=multi_shot_cut"
+      ],
+      "requires_dedicated_stress_prompts": true,
+      "mllm_question_focus": [
+        "action_continuity",
+        "smoothness",
+        "jump_cut_like_artifacts"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "V4_MotionContinuity",
+      "legacy_metric_ids": [
+        "V4_MotionContinuity"
+      ]
+    },
+    "AV1_LipSync": {
+      "zh": "口型同步",
+      "dimension": "AV",
+      "metric_type": "audio_video_alignment",
+      "focus_level": "atomic_capability",
+      "description": "评估说话或唱歌时，嘴型开合与语音节奏、发音时序是否一致。",
+      "evaluation_targets": [
+        "global_mouth_audio_alignment",
+        "local_syllable_timing_alignment",
+        "sync_stability"
+      ],
+      "prompt_families": [
+        "single_visible_speaker_talking",
+        "single_visible_singer"
+      ],
+      "pool_type": "shared_pool_preferred",
+      "used_tag_types": [
+        "task_format",
+        "role",
+        "scene",
+        "language_profile",
+        "visual_setup",
+        "audio_profile",
+        "occlusion_level"
+      ],
+      "suggested_active_tags": [
+        "language_profile.speech_rate",
+        "visual_setup.view_angle",
+        "occlusion_level",
+        "task_format"
+      ],
+      "suggested_controlled_tags": [
+        "interaction_action.human_interaction=single_monologue",
+        "audio_profile.acoustic_condition=clean_audio",
+        "visual_setup.shot_scale=close_up|medium_close_up|medium_shot"
+      ],
+      "suggested_forbidden_tags": [
+        "visual_setup.view_angle=back_view",
+        "visual_setup.camera_motion=multi_shot_cut",
+        "occlusion_level=heavy_occlusion"
+      ],
+      "requires_dedicated_stress_prompts": false,
+      "mllm_question_focus": [
+        "global_sync",
+        "local_drift",
+        "profile_view_sync",
+        "fast_speech_sync"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "AV1_LipSync",
+      "legacy_metric_ids": [
+        "AV1_LipSync"
+      ]
+    },
+    "AV2_SpeakerOrder": {
+      "zh": "说话顺序",
+      "dimension": "AV",
+      "metric_type": "audio_video_alignment",
+      "focus_level": "atomic_capability",
+      "description": "评估多人场景中，声音是否来自正确人物，说话轮替、插话、停顿和沉默是否符合画面中的说话者顺序与角色分配。",
+      "evaluation_targets": [
+        "speaker_attribution",
+        "turn_taking_alignment",
+        "role_assignment_consistency"
+      ],
+      "prompt_families": [
+        "multi_person_interaction"
+      ],
+      "pool_type": "dedicated_pool_required",
+      "used_tag_types": [
+        "task_format",
+        "role",
+        "scene",
+        "speaker_pattern",
+        "interaction_action",
+        "visual_setup"
+      ],
+      "suggested_active_tags": [
+        "speaker_pattern",
+        "interaction_action.human_interaction",
+        "role"
+      ],
+      "suggested_controlled_tags": [
+        "visual_setup.camera_motion=static_camera|pan",
+        "audio_profile.acoustic_condition=clean_audio"
+      ],
+      "suggested_forbidden_tags": [
+        "occlusion_level=heavy_occlusion",
+        "visual_setup.view_angle=back_view"
+      ],
+      "requires_dedicated_stress_prompts": true,
+      "mllm_question_focus": [
+        "speaker_source_correctness",
+        "turn_order_correctness",
+        "interruption_alignment"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "AV2_SpeakerOrder",
+      "legacy_metric_ids": [
+        "AV2_SpeakerOrder"
+      ]
+    },
+    "AV3_ActionSync": {
+      "zh": "动作同步",
+      "dimension": "AV",
+      "metric_type": "audio_video_alignment",
+      "focus_level": "atomic_capability",
+      "description": "评估拍手、踩点、击鼓、开门、开罐等可见动作与可听声音是否在时间上同步；不仅包括简单动作，也包括舞蹈和演奏中的动作—声音触发关系。",
+      "evaluation_targets": [
+        "visible_action_audio_timing",
+        "trigger_event_alignment",
+        "rhythmic_action_sound_binding"
+      ],
+      "prompt_families": [
+        "human_object_event",
+        "dance_sync",
+        "instrument_performance"
+      ],
+      "pool_type": "dedicated_pool_preferred",
+      "used_tag_types": [
+        "task_format",
+        "scene",
+        "interaction_action",
+        "domain_object",
+        "visual_setup",
+        "audio_profile"
+      ],
+      "suggested_active_tags": [
+        "interaction_action.visible_actions",
+        "domain_object.instrument_type",
+        "domain_object.other_objects",
+        "task_format"
+      ],
+      "suggested_controlled_tags": [
+        "audio_profile.acoustic_condition=clean_audio",
+        "visual_setup.shot_scale=medium_shot|full_body",
+        "visual_setup.camera_motion=static_camera|tracking"
+      ],
+      "suggested_forbidden_tags": [
+        "visual_setup.camera_motion=multi_shot_cut",
+        "occlusion_level=heavy_occlusion"
+      ],
+      "requires_dedicated_stress_prompts": true,
+      "mllm_question_focus": [
+        "event_timing_sync",
+        "action_sound_binding",
+        "rhythmic_consistency"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "AV3_ActionSync",
+      "legacy_metric_ids": [
+        "AV3_ActionSync"
+      ]
+    },
+    "AT1_TextRecall": {
+      "zh": "文本召回",
+      "dimension": "AT",
+      "metric_type": "audio_text_alignment",
+      "focus_level": "atomic_capability",
+      "description": "评估 prompt 里要求模型说出来的内容，到底有多少真的被说出来了，不只是关键词，还包括完整句意、数字、日期、人名、机构名、指令、播报信息等。",
+      "evaluation_targets": [
+        "exact_content_recall",
+        "named_entity_recall",
+        "number_date_recall",
+        "instruction_fidelity"
+      ],
+      "prompt_families": [
+        "recall_prompt"
+      ],
+      "pool_type": "dedicated_pool_required",
+      "used_tag_types": [
+        "task_format",
+        "language_profile",
+        "recall_content_type",
+        "role",
+        "scene"
+      ],
+      "suggested_active_tags": [
+        "recall_content_type",
+        "language_profile.language",
+        "task_format"
+      ],
+      "suggested_controlled_tags": [
+        "language_profile.speech_rate=normal_speech",
+        "audio_profile.acoustic_condition=clean_audio",
+        "interaction_action.human_interaction=single_monologue"
+      ],
+      "suggested_forbidden_tags": [
+        "audio_profile.acoustic_condition=multi_speaker_overlap",
+        "audio_profile.acoustic_condition=wind_noise"
+      ],
+      "requires_dedicated_stress_prompts": true,
+      "mllm_question_focus": [
+        "full_recall",
+        "entity_recall",
+        "number_recall",
+        "instruction_completion"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "AT1_TextRecall",
+      "legacy_metric_ids": [
+        "AT1_TextRecall"
+      ]
+    },
+    "AT2_LanguageIntelligibility": {
+      "zh": "多语言与可理解",
+      "dimension": "AT",
+      "metric_type": "audio_text_alignment",
+      "focus_level": "atomic_capability",
+      "description": "评估模型能不能说不同语言、方言，以及说出来的内容是否真的可识别、可理解，而不是像某种语言但其实听不懂。",
+      "evaluation_targets": [
+        "language_identity_correctness",
+        "intelligibility",
+        "dialect_recognizability"
+      ],
+      "prompt_families": [
+        "language_prompt"
+      ],
+      "pool_type": "dedicated_pool_required",
+      "used_tag_types": [
+        "task_format",
+        "language_profile",
+        "role",
+        "scene",
+        "audio_profile"
+      ],
+      "suggested_active_tags": [
+        "language_profile.language",
+        "language_profile.speech_rate",
+        "language_profile.speaking_style"
+      ],
+      "suggested_controlled_tags": [
+        "audio_profile.acoustic_condition=clean_audio",
+        "interaction_action.human_interaction=single_monologue"
+      ],
+      "suggested_forbidden_tags": [
+        "audio_profile.acoustic_condition=multi_speaker_overlap"
+      ],
+      "requires_dedicated_stress_prompts": true,
+      "mllm_question_focus": [
+        "language_match",
+        "intelligibility",
+        "dialect_identifiability"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "AT2_LanguageIntelligibility",
+      "legacy_metric_ids": [
+        "AT2_LanguageIntelligibility"
+      ]
+    },
+    "AT3_ContentRichness": {
+      "zh": "内容丰富",
+      "dimension": "AT",
+      "metric_type": "audio_text_alignment",
+      "focus_level": "open_world_realization",
+      "description": "评估在需要模型主动展开内容的场景下，生成音频是否足够丰富、具体、有信息量，而不是只说一句空话或泛泛重复 prompt，同时关注展开内容是否正确合理。",
+      "evaluation_targets": [
+        "informativeness",
+        "specificity",
+        "reasonable_expansion",
+        "non_triviality"
+      ],
+      "prompt_families": [
+        "content_richness_prompt"
+      ],
+      "pool_type": "dedicated_pool_required",
+      "used_tag_types": [
+        "task_format",
+        "role",
+        "scene",
+        "language_profile",
+        "style_era"
+      ],
+      "suggested_active_tags": [
+        "task_format",
+        "role",
+        "scene",
+        "style_era"
+      ],
+      "suggested_controlled_tags": [
+        "language_profile.speech_rate=normal_speech",
+        "audio_profile.acoustic_condition=clean_audio"
+      ],
+      "suggested_forbidden_tags": [
+        "recall_content_type"
+      ],
+      "requires_dedicated_stress_prompts": true,
+      "mllm_question_focus": [
+        "content_richness",
+        "specificity",
+        "reasonableness",
+        "prompt_expansion_quality"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "AT3_ContentRichness",
+      "legacy_metric_ids": [
+        "AT3_ContentRichness"
+      ]
+    },
+    "VT1_IdentityPresentation": {
+      "zh": "身份呈现",
+      "dimension": "VT",
+      "metric_type": "video_text_alignment",
+      "focus_level": "atomic_capability",
+      "description": "评估文本要求的人物身份、角色形象或公众人物风格是否在视觉上得到正确呈现。",
+      "evaluation_targets": [
+        "role_visualization",
+        "identity_cue_match",
+        "persona_readability"
+      ],
+      "prompt_families": [
+        "single_visible_speaker_talking",
+        "identity_presentation_prompt"
+      ],
+      "pool_type": "shared_pool_preferred",
+      "used_tag_types": [
+        "role",
+        "scene",
+        "style_era",
+        "task_format",
+        "visual_setup"
+      ],
+      "suggested_active_tags": [
+        "role",
+        "style_era",
+        "scene"
+      ],
+      "suggested_controlled_tags": [
+        "interaction_action.human_interaction=single_monologue",
+        "visual_setup.shot_scale=medium_close_up|medium_shot"
+      ],
+      "suggested_forbidden_tags": [
+        "occlusion_level=heavy_occlusion"
+      ],
+      "requires_dedicated_stress_prompts": false,
+      "mllm_question_focus": [
+        "identity_match",
+        "visual_role_cues",
+        "persona_readability"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "VT1_IdentityPresentation",
+      "legacy_metric_ids": [
+        "VT1_IdentityPresentation"
+      ]
+    },
+    "VT2_SemanticConsistency": {
+      "zh": "视频文本语义一致",
+      "dimension": "VT",
+      "metric_type": "video_text_alignment",
+      "focus_level": "open_world_realization",
+      "description": "评估文本与视频在语义层面是否一致，包括场景是否一致、动作语义是否一致、先后顺序逻辑是否一致、风格与情绪是否一致、关键画面元素是否一致等多种文本—视频对齐能力。",
+      "evaluation_targets": [
+        "scene_match",
+        "action_semantic_match",
+        "event_order_match",
+        "style_emotion_match",
+        "key_element_match"
+      ],
+      "prompt_families": [
+        "single_person_action",
+        "video_format_scenario",
+        "semantic_consistency_prompt"
+      ],
+      "pool_type": "shared_pool_preferred",
+      "used_tag_types": [
+        "task_format",
+        "scene",
+        "role",
+        "interaction_action",
+        "style_era",
+        "weather",
+        "location_type",
+        "domain_object"
+      ],
+      "suggested_active_tags": [
+        "scene",
+        "interaction_action.visible_actions",
+        "style_era",
+        "weather",
+        "domain_object"
+      ],
+      "suggested_controlled_tags": [
+        "screen_text",
+        "speaker_pattern"
+      ],
+      "suggested_forbidden_tags": [],
+      "requires_dedicated_stress_prompts": false,
+      "mllm_question_focus": [
+        "scene_consistency",
+        "action_consistency",
+        "order_consistency",
+        "style_emotion_consistency",
+        "key_element_consistency"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "VT2_SemanticConsistency",
+      "legacy_metric_ids": [
+        "VT2_SemanticConsistency"
+      ]
+    },
+    "AVT1_SubtitleConsistency": {
+      "zh": "视频音频prompt的文本一致",
+      "dimension": "AVT",
+      "metric_type": "audio_video_text_alignment",
+      "focus_level": "atomic_capability",
+      "description": "评估字幕、标题、屏幕文字是否清晰可读、位置合理、稳定存在，并进一步检查这些屏幕文字是否和说出来的内容一致、是否和 prompt 指定的文本一致。",
+      "evaluation_targets": [
+        "screen_text_readability",
+        "screen_text_stability",
+        "speech_text_match",
+        "prompt_text_match"
+      ],
+      "prompt_families": [
+        "subtitle_prompt"
+      ],
+      "pool_type": "dedicated_pool_required",
+      "used_tag_types": [
+        "task_format",
+        "scene",
+        "role",
+        "screen_text",
+        "subtitle_layout",
+        "language_profile"
+      ],
+      "suggested_active_tags": [
+        "screen_text",
+        "subtitle_layout",
+        "language_profile.language"
+      ],
+      "suggested_controlled_tags": [
+        "visual_setup.camera_motion=static_camera|pan",
+        "interaction_action.human_interaction=single_monologue|turn_taking"
+      ],
+      "suggested_forbidden_tags": [
+        "occlusion_level=heavy_occlusion"
+      ],
+      "requires_dedicated_stress_prompts": true,
+      "mllm_question_focus": [
+        "subtitle_readability",
+        "subtitle_stability",
+        "subtitle_speech_consistency",
+        "subtitle_prompt_consistency"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "AVT1_SubtitleConsistency",
+      "legacy_metric_ids": [
+        "AVT1_SubtitleConsistency"
+      ]
+    },
+    "AVT2_ComplexScene": {
+      "zh": "困难场景",
+      "dimension": "AVT",
+      "metric_type": "audio_video_text_alignment",
+      "focus_level": "open_world_realization",
+      "description": "评估复杂任务型和创意型场景下，文本、音频、视频三者是否能共同成立，包括商业化广告策划、任务型场景、创意未来场景，以及现实世界中少见甚至不存在的组合设定；同时关注整体场景完成度是否足够，是否真的像一个完整的视频类型，而不是只有零散元素。",
+      "evaluation_targets": [
+        "triple_modality_consistency",
+        "format_completion",
+        "constraint_joint_satisfaction",
+        "scene_completeness",
+        "creative_world_realization"
+      ],
+      "prompt_families": [
+        "complex_scene_prompt",
+        "video_format_scenario",
+        "creative_future_scene",
+        "task_oriented_program"
+      ],
+      "pool_type": "dedicated_pool_required",
+      "used_tag_types": [
+        "task_format",
+        "scene",
+        "role",
+        "language_profile",
+        "audio_profile",
+        "visual_setup",
+        "interaction_action",
+        "screen_text",
+        "style_era",
+        "weather",
+        "location_type",
+        "domain_object",
+        "constraint_type"
+      ],
+      "suggested_active_tags": [
+        "constraint_type",
+        "task_format",
+        "scene",
+        "role",
+        "screen_text",
+        "style_era",
+        "interaction_action.visible_actions",
+        "weather"
+      ],
+      "suggested_controlled_tags": [
+        "speaker_pattern",
+        "occlusion_level=no_occlusion|light_occlusion"
+      ],
+      "suggested_forbidden_tags": [],
+      "requires_dedicated_stress_prompts": true,
+      "mllm_question_focus": [
+        "joint_consistency",
+        "format_realization",
+        "constraint_coverage",
+        "scene_completeness",
+        "creative_plausibility"
+      ],
+      "expert_models": [],
+      "global_embedding_alignment": false,
+      "metric_id": "AVT2_ComplexScene",
+      "legacy_metric_ids": [
+        "AVT2_ComplexScene"
+      ]
+    }
+  }
+}

@@ -165,7 +165,7 @@ Auto-download defaults:
 
 - enabled by default in `src/evaluate.py`
 - official source: `gabrielmittag/NISQA`
-- default local asset dir: `models/expert_assets`
+- default local asset dir: `models/expert_model`
 - default ref: `master`
 
 Relevant CLI flags:

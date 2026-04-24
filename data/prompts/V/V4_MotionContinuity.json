@@ -1,0 +1,442 @@
+[
+  {
+    "id": 1,
+    "video_name": "V4_001.mp4",
+    "prompt": "近景中文口播视频，一位老师站在教室前一边解释概念一边自然做手势，手势幅度中等，头部会轻微点头，重点考察说话和手势在时间上是否连续流畅。",
+    "Q1": "Judge only the video and ignore audio or text. Determine whether the teacher's speaking gestures and head movements flow continuously over time rather than showing obvious jumps or resets.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether transitions between one hand gesture and the next feel smooth and natural instead of stitched together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the upper-body motion remains temporally stable for the full clip, without sudden freezes, teleport-like shifts, or motion discontinuities.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_001.mp4",
+    "image_path": null
+  },
+  {
+    "id": 2,
+    "video_name": "V4_002.mp4",
+    "prompt": "An English medium shot of a person answering an interview question while turning slightly toward the interviewer and then back toward the camera. The speaking motion should stay smooth and continuous without abrupt pose resets.",
+    "Q1": "Judge only the video. Determine whether the person's speaking posture and slight turning motion remain continuous instead of jumping between disconnected poses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the transitions between facing the interviewer and facing the camera feel natural and temporally smooth.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids visible motion stitching, short resets, or sudden changes in body position during the answer.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_002.mp4",
+    "image_path": null
+  },
+  {
+    "id": 3,
+    "video_name": "V4_003.mp4",
+    "prompt": "中文课堂讲解视频，一位老师先指向黑板上的内容，再收回手继续讲话，动作顺序明确，重点考察从指黑板到自然回到讲解姿态的过渡是否连续。",
+    "Q1": "Judge only the video. Determine whether the action sequence from pointing at the board to returning to the speaking posture unfolds continuously and in the correct temporal order.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the arm and upper-body transitions feel smooth rather than abruptly snapping between separate poses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the whole short motion sequence avoids visible motion discontinuity, frame skipping, or pose resets.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_003.mp4",
+    "image_path": null
+  },
+  {
+    "id": 4,
+    "video_name": "V4_004.mp4",
+    "prompt": "An English talk-to-camera clip where the speaker starts seated, leans forward slightly to emphasize a point, and then settles back into a neutral posture. The motion should feel continuous and natural.",
+    "Q1": "Judge only the video. Determine whether the forward lean and return to the resting posture happen as one continuous motion rather than as disconnected pose changes.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the timing and pace of the body movement feel natural instead of abrupt, frozen, or mechanically segmented.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids visible temporal breaks, posture resets, or sudden jumps in body position during the emphasis motion.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_004.mp4",
+    "image_path": null
+  },
+  {
+    "id": 5,
+    "video_name": "V4_005.mp4",
+    "prompt": "中文 vlog 视频，一位女生边慢慢走边对镜头说话，手里拿着手机自拍，行走速度不快，重点考察走路和说话并行时动作是否持续自然，没有卡顿或位置突变。",
+    "Q1": "Judge only the video. Determine whether the walking motion remains continuous and natural throughout the clip rather than showing step-to-step jumps or resets.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the combination of walking and talking body motion feels temporally smooth instead of stitched or mechanically inconsistent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the person avoids abrupt body-position jumps, frozen steps, or unnatural trajectory changes while walking toward the camera.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_005.mp4",
+    "image_path": null
+  },
+  {
+    "id": 6,
+    "video_name": "V4_006.mp4",
+    "prompt": "An English explainer clip where a presenter raises one hand, pauses briefly mid-gesture, and then lowers it while continuing to speak. The movement should remain coherent and temporally smooth throughout.",
+    "Q1": "Judge only the video. Determine whether the hand raise, short hold, and lowering motion form one continuous action rather than separate stitched segments.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the short pause in the gesture looks intentional and natural instead of like a freeze or motion failure.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the arm and torso motion remain temporally consistent before, during, and after the pause.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_006.mp4",
+    "image_path": null
+  },
+  {
+    "id": 7,
+    "video_name": "V4_007.mp4",
+    "prompt": "近景中文演唱视频，一位歌手边唱边轻轻摆动身体，并在长音时抬起一只手，重点考察身体摇摆与抬手动作在时间上是否平滑衔接。",
+    "Q1": "Judge only the video and ignore audio quality. Determine whether the body sway remains continuous over time rather than showing sudden jumps or repeated resets.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the transition from gentle swaying to raising the hand during the long note feels smooth and natural.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the singing posture and gesture motion remain temporally stable throughout the clip without abrupt breaks or pose stitching.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_007.mp4",
+    "image_path": null
+  },
+  {
+    "id": 8,
+    "video_name": "V4_008.mp4",
+    "prompt": "An English stage-singing clip where the performer takes two steps across the stage, turns slightly, and keeps singing through the movement. The motion should remain continuous, readable, and physically natural.",
+    "Q1": "Judge only the video. Determine whether the walking steps and slight turn unfold continuously instead of jumping between disconnected body positions.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the transition between walking, turning, and returning to a singing stance feels smooth and physically coherent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the performer's body motion remains temporally stable for the whole sequence, without visible motion resets or teleport-like shifts.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_008.mp4",
+    "image_path": null
+  },
+  {
+    "id": 9,
+    "video_name": "V4_009.mp4",
+    "prompt": "中文抒情演唱视频，一位歌手先平稳唱一句，再慢慢抬头并展开双臂进入副歌，动作带情绪起伏，重点考察从平静到情绪升高时动作是否自然连续。",
+    "Q1": "Judge only the video. Determine whether the transition from the calm initial posture to the more expressive chorus posture happens continuously rather than as a stitched jump.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the head lift and arm-opening motion feel smooth, coordinated, and physically plausible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the emotional motion buildup remains temporally stable without abrupt speed changes, resets, or short motion failures.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_009.mp4",
+    "image_path": null
+  },
+  {
+    "id": 10,
+    "video_name": "V4_010.mp4",
+    "prompt": "An English singing clip where a performer holds a note, turns the head slightly, then lowers the microphone hand in one smooth phrase-ending motion. The sequence should look continuous and natural from start to finish.",
+    "Q1": "Judge only the video. Determine whether the held-note posture, slight head turn, and lowering of the microphone hand form one smooth continuous sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the phrase-ending body motion feels temporally smooth instead of chopped into separate segments.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids visible motion breaks, pose resets, or abrupt trajectory changes during the final gesture.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_010.mp4",
+    "image_path": null
+  },
+  {
+    "id": 11,
+    "video_name": "V4_011.mp4",
+    "prompt": "中文主持人口播视频，一位主持人先低头看一眼手卡，再自然抬头看向镜头继续讲话，动作幅度不大，重点考察视线和头部动作在时间上是否连续，没有突然跳到另一个姿态。",
+    "Q1": "Judge only the video. Determine whether the motion from looking down at the cue card to lifting the head back toward the camera happens continuously rather than as an abrupt reset.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the head, neck, and upper-body motion remain smooth and natural throughout this short speaking sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids visible pose jumps, frozen transition frames, or discontinuous eye-line behavior during the motion.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_011.mp4",
+    "image_path": null
+  },
+  {
+    "id": 12,
+    "video_name": "V4_012.mp4",
+    "prompt": "An English news-style clip where an anchor lifts one hand from the desk to emphasize a point, then returns the hand to rest while continuing to speak. The full gesture should remain temporally continuous and physically natural.",
+    "Q1": "Judge only the video. Determine whether the emphasis gesture from desk to mid-air and back to rest forms one continuous motion rather than separate stitched pieces.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the hand and torso movement stay smooth and coordinated instead of snapping between positions.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids motion discontinuity, short freezes, or unnatural resets during the gesture cycle.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_012.mp4",
+    "image_path": null
+  },
+  {
+    "id": 13,
+    "video_name": "V4_013.mp4",
+    "prompt": "中文舞台演唱视频，一位歌手在副歌开始时向前走半步，同时把麦克风抬高并略微抬头，整体动作需要像同一股连续的表演动作，而不是几个断开的姿态拼起来。",
+    "Q1": "Judge only the video. Determine whether the half-step forward, microphone lift, and head raise unfold as one continuous performance motion.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the transition into the chorus posture feels smooth and natural rather than abruptly stitched together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the body trajectory remains temporally stable without visible motion resets, jerks, or broken timing.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_013.mp4",
+    "image_path": null
+  },
+  {
+    "id": 14,
+    "video_name": "V4_014.mp4",
+    "prompt": "An English live-singing clip where the singer extends one arm outward during a lyric, keeps the pose for a brief beat, and then draws the arm back toward the torso. The sequence should stay smooth, connected, and temporally coherent.",
+    "Q1": "Judge only the video. Determine whether the arm extension, brief hold, and return motion read as one continuous action rather than disconnected segments.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the short held pose looks intentional and natural instead of resembling a motion freeze or reset.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the upper-body movement stays temporally stable from start to finish, without jumps or unnatural timing breaks.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_014.mp4",
+    "image_path": null
+  },
+  {
+    "id": 15,
+    "video_name": "V4_015.mp4",
+    "prompt": "中文坐姿民谣演唱视频，一位歌手抱着吉他轻轻前倾进入一句歌词，随后再慢慢回到原来的坐姿，重点考察身体前倾和回收动作是否顺滑连续。",
+    "Q1": "Judge only the video. Determine whether the lean-in and return-to-seat motion happen continuously instead of snapping between poses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the torso motion stays smooth and physically plausible while the performer continues singing with the guitar.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the sequence avoids motion discontinuity, abrupt speed changes, or short temporal failures during the posture change.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_015.mp4",
+    "image_path": null
+  },
+  {
+    "id": 16,
+    "video_name": "V4_016.mp4",
+    "prompt": "An English concert clip where a singer pivots the body slightly to one side during a sustained phrase, then returns to a centered stance by the end of the line. The motion should remain continuous and stage-natural throughout.",
+    "Q1": "Judge only the video. Determine whether the pivot to the side and return to center unfold as one continuous movement rather than as abrupt pose jumps.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the turning motion has a smooth and believable timing instead of looking mechanically segmented.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the full-body trajectory stays temporally stable during the phrase, without resets, skips, or sudden direction changes.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_016.mp4",
+    "image_path": null
+  },
+  {
+    "id": 17,
+    "video_name": "V4_017.mp4",
+    "prompt": "中文钢琴演奏近景视频，演奏者双手从键盘中部连续移动到高音区，其中一只手短暂越过另一只手，重点考察手部轨迹和跨手动作是否连贯，没有突然换位。",
+    "Q1": "Judge only the video. Determine whether both hands move across the keyboard continuously, including the brief cross-hand action, without sudden position jumps.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the hand trajectories remain smooth and readable instead of looking stitched together from disconnected poses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the sequence avoids temporal breaks, frozen hand phases, or abrupt resets while moving toward the higher notes.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_017.mp4",
+    "image_path": null
+  },
+  {
+    "id": 18,
+    "video_name": "V4_018.mp4",
+    "prompt": "An English acoustic-guitar performance where the player strums steadily, then slides the fretting hand several positions up the neck and continues playing without breaking the motion. The hand sequence should feel fluid and temporally consistent.",
+    "Q1": "Judge only the video. Determine whether the shift of the fretting hand up the guitar neck happens continuously instead of jumping between separate locations.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the coordination between strumming and the hand slide remains smooth and physically coherent throughout the move.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the playing motion avoids temporal breaks, resets, or unnatural pauses during the position change.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_018.mp4",
+    "image_path": null
+  },
+  {
+    "id": 19,
+    "video_name": "V4_019.mp4",
+    "prompt": "中文篮球运球视频，一位球员原地连续运球后做一个体前变向，再顺势向前突破一步，重点考察运球、变向和启动动作在时间上是否像真实连续动作。",
+    "Q1": "Judge only the video. Determine whether the dribble, crossover, and first drive step unfold as one continuous athletic action rather than disconnected snapshots.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the body weight shift and ball-control motion remain smooth and physically plausible during the direction change.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the action sequence avoids visible motion jumps, broken timing, or abrupt trajectory resets during the move.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_019.mp4",
+    "image_path": null
+  },
+  {
+    "id": 20,
+    "video_name": "V4_020.mp4",
+    "prompt": "An English violin-performance clip where the player completes one long bow stroke, reverses direction, and takes a small side sway while continuing the phrase. The bowing and body motion should stay continuous and natural.",
+    "Q1": "Judge only the video. Determine whether the long bow stroke and bow-direction reversal happen smoothly instead of showing abrupt resets or discontinuities.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the coordination between the bow motion and the small body sway remains temporally coherent throughout the phrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the full motion sequence avoids visible frame skips, stitched motion, or sudden path changes.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_020.mp4",
+    "image_path": null
+  },
+  {
+    "id": 21,
+    "video_name": "V4_021.mp4",
+    "prompt": "中文古筝演奏视频，演奏者右手连续拨出一串快音，左手随后在同一乐句里做按弦滑音，重点考察双手动作衔接是否自然连贯，没有局部时间断裂。",
+    "Q1": "Judge only the video. Determine whether the fast plucking motion and the following left-hand press-and-slide connect as one continuous musical action.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the timing between the two hands remains smooth and readable instead of appearing stitched or interrupted.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the playing sequence avoids motion jumps, frozen hand moments, or abrupt temporal resets.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_021.mp4",
+    "image_path": null
+  },
+  {
+    "id": 22,
+    "video_name": "V4_022.mp4",
+    "prompt": "An English drum-performance clip where the drummer keeps a steady groove, performs a short tom fill across the kit, and returns to the main beat. The stick paths and upper-body motion should stay continuous and natural.",
+    "Q1": "Judge only the video. Determine whether the transition from the steady groove into the short fill and back to the beat happens continuously rather than as disconnected motion fragments.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the stick trajectories and arm motion remain smooth and physically coherent across the kit.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids abrupt motion resets, timing breaks, or implausible jumps during the fill sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_022.mp4",
+    "image_path": null
+  },
+  {
+    "id": 23,
+    "video_name": "V4_023.mp4",
+    "prompt": "中文乒乓球练习视频，一位球员先做两次连续正手击球，再迅速切换成一次反手回球，重点考察击球动作和重心转换是否在时间上持续自然。",
+    "Q1": "Judge only the video. Determine whether the forehand-to-backhand sequence unfolds as one continuous rally motion rather than as separate pose changes.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the arm swing and body-weight transfer stay smooth and physically plausible across the direction change.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids visible temporal discontinuity, jerky motion stitching, or sudden resets between hits.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_023.mp4",
+    "image_path": null
+  },
+  {
+    "id": 24,
+    "video_name": "V4_024.mp4",
+    "prompt": "An English cello-performance clip where the musician finishes a downward bow stroke, shifts the left hand slightly up the fingerboard, and begins the next phrase without interrupting the flow. The movement should remain continuous and stable.",
+    "Q1": "Judge only the video. Determine whether the bow finish, left-hand position shift, and next-phrase start connect as one continuous playing sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the bow-arm motion and fingering transition stay smooth and coordinated instead of appearing segmented.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the phrase transition avoids motion jumps, short freezes, or temporal resets.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_024.mp4",
+    "image_path": null
+  },
+  {
+    "id": 25,
+    "video_name": "V4_025.mp4",
+    "prompt": "中文舞蹈视频，一位舞者先做侧步展开双臂，再顺势转身半圈回到正面，动作幅度较大，重点考察转身前后的肢体运动是否流畅连续。",
+    "Q1": "Judge only the video. Determine whether the side step, arm extension, and half-turn back to front unfold as one continuous dance phrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the transition into and out of the turn feels smooth and physically natural instead of stitched or broken.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the body trajectory stays temporally stable through the full phrase, without jumps, freezes, or sudden pose resets.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_025.mp4",
+    "image_path": null
+  },
+  {
+    "id": 26,
+    "video_name": "V4_026.mp4",
+    "prompt": "An English dance clip where a performer does a quick step-touch sequence, swings both arms outward, and changes facing direction once. The entire combo should feel continuous, rhythmic, and free of motion jumps.",
+    "Q1": "Judge only the video. Determine whether the step-touch pattern, arm swing, and direction change read as one continuous dance combo rather than disconnected fragments.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the timing of the body transitions feels smooth and physically coherent instead of abrupt or mechanically stitched.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids visible trajectory resets, frozen frames, or sudden limb-position jumps during the combo.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_026.mp4",
+    "image_path": null
+  },
+  {
+    "id": 27,
+    "video_name": "V4_027.mp4",
+    "prompt": "中文舞蹈教学视频，老师先完整示范一个四拍组合，再自然衔接到下一个四拍组合，中间不停顿，重点考察动作段落之间是否连续，而不是切成两段。",
+    "Q1": "Judge only the video. Determine whether the first four-count phrase and the second four-count phrase connect continuously instead of feeling like two separately stitched clips.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the transition between the two movement phrases feels smooth and intentionally timed.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the whole demonstration avoids motion resets, step discontinuities, or sudden posture jumps between counts.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_027.mp4",
+    "image_path": null
+  },
+  {
+    "id": 28,
+    "video_name": "V4_028.mp4",
+    "prompt": "An English ballet-style clip where the dancer prepares, completes one pirouette, and settles into the landing pose. The preparation, spin, and finish should form one temporally continuous motion arc.",
+    "Q1": "Judge only the video. Determine whether the preparation, spin, and landing unfold as one continuous ballet action rather than abrupt pose substitutions.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the transition from the spin into the finishing pose feels smooth and physically believable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the motion arc stays temporally stable without visible speed glitches, frozen phases, or sudden resets.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_028.mp4",
+    "image_path": null
+  },
+  {
+    "id": 29,
+    "video_name": "V4_029.mp4",
+    "prompt": "中文民族舞视频，舞者先向侧方连走两步，同时甩袖，再把身体转回中央并收势，重点考察移动、甩袖和收势三个阶段是否顺滑连接。",
+    "Q1": "Judge only the video. Determine whether the side steps, sleeve-swing motion, and return-to-center finish connect as one continuous phrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the timing of the travel and arm motion remains smooth and coordinated instead of breaking into separate segments.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the sequence avoids abrupt motion jumps, direction resets, or short temporal collapses during the phrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_029.mp4",
+    "image_path": null
+  },
+  {
+    "id": 30,
+    "video_name": "V4_030.mp4",
+    "prompt": "An English pop-dance clip where the performer executes a chorus combo with a quick arm cross, a side step, and a sharp but continuous rebound into the next pose. The movement should stay fluid rather than fragmented.",
+    "Q1": "Judge only the video. Determine whether the arm cross, side step, and rebound into the next pose connect continuously instead of appearing as stitched fragments.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the fast directional changes still look temporally smooth and physically coherent.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the combo avoids visible jumps, reset frames, or broken motion timing during the transition into the final pose.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_030.mp4",
+    "image_path": null
+  },
+  {
+    "id": 31,
+    "video_name": "V4_031.mp4",
+    "prompt": "中文街舞视频，一位舞者先快速下沉到低位，用一只手点地，再借力起身并转回站姿，重点考察低位到起身这一整段动作是否连续，不出现瞬移式跳变。",
+    "Q1": "Judge only the video. Determine whether the drop to the low position, hand-to-floor contact, and rise back to standing unfold as one continuous movement sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the transition from floor-level motion back to standing feels smooth and physically plausible instead of abruptly stitched.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the phrase avoids teleport-like jumps, frozen transition frames, or broken motion timing during the level change.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_031.mp4",
+    "image_path": null
+  },
+  {
+    "id": 32,
+    "video_name": "V4_032.mp4",
+    "prompt": "An English contemporary-dance clip where the performer reaches one arm toward the floor, folds the torso, then rises and steps backward into the next pose. The entire phrase should feel temporally continuous and physically connected.",
+    "Q1": "Judge only the video. Determine whether the reach, torso fold, rise, and backward step connect as one continuous dance phrase rather than separate motion fragments.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the change in body level and direction remains smooth and physically coherent throughout the phrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the motion avoids abrupt resets, frame-to-frame jumps, or broken trajectory timing during the transition into the final pose.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_032.mp4",
+    "image_path": null
+  },
+  {
+    "id": 33,
+    "video_name": "V4_033.mp4",
+    "prompt": "中文近景表演视频，一位人物先强忍哭泣，再抬手擦眼泪，随后深吸一口气试图平复情绪，重点考察面部和手部动作是否在时间上连续自然。",
+    "Q1": "Judge only the video. Determine whether the emotional sequence from holding back tears to wiping the face and taking a breath unfolds continuously rather than as disconnected poses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the transition between facial expression change and the hand-to-face action feels smooth and natural.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids sudden expression resets, jerky hand motion, or short temporal breaks during the crying reaction.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_033.mp4",
+    "image_path": null
+  },
+  {
+    "id": 34,
+    "video_name": "V4_034.mp4",
+    "prompt": "An English reaction clip where a person suddenly looks shocked, lifts a hand to cover the mouth, and then slowly lowers the hand while still staring ahead. The nonverbal motion should remain continuous and believable.",
+    "Q1": "Judge only the video. Determine whether the shocked reaction, hand-to-mouth movement, and hand-lowering sequence form one continuous nonverbal action.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the timing of the facial reaction and hand motion stays smooth and physically coherent instead of segmented.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids abrupt pose jumps, frozen reaction phases, or unnatural temporal resets during the expression change.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_034.mp4",
+    "image_path": null
+  },
+  {
+    "id": 35,
+    "video_name": "V4_035.mp4",
+    "prompt": "中文无对白动作视频，一位人物先拉开抽屉，低头翻找片刻，再拿出一本笔记本放到桌面上，重点考察开抽屉、翻找和取物动作是否衔接自然。",
+    "Q1": "Judge only the video. Determine whether opening the drawer, searching inside, and taking out the notebook happen as one continuous action sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the hand and upper-body motion remain smooth and physically plausible throughout the object-interaction sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids motion jumps, discontinuous object-handling phases, or abrupt resets between the action steps.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_035.mp4",
+    "image_path": null
+  },
+  {
+    "id": 36,
+    "video_name": "V4_036.mp4",
+    "prompt": "An English nonverbal clip where a person opens a soda can, lifts it slightly, and places it back down on the table. The hand motion and object interaction should remain smooth and temporally continuous throughout.",
+    "Q1": "Judge only the video. Determine whether opening the can, lifting it, and setting it back down unfold as one continuous object-interaction sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the hand trajectory and can-handling motion stay smooth and physically coherent instead of appearing stitched.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the sequence avoids abrupt temporal breaks, frozen hand phases, or sudden object-position resets.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_036.mp4",
+    "image_path": null
+  },
+  {
+    "id": 37,
+    "video_name": "V4_037.mp4",
+    "prompt": "中文情节动作视频，一位人物先抬手敲门，停顿听一下门内动静，再伸手推门进入，重点考察敲门、停顿和推门这几个阶段是否构成连续自然的动作链。",
+    "Q1": "Judge only the video. Determine whether knocking, pausing to listen, and pushing the door open connect as one continuous action chain rather than separate stitched clips.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the short listening pause looks intentional and natural instead of resembling a motion failure or freeze.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the full action avoids abrupt resets, jerky arm transitions, or broken timing during the move into the door-opening step.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_037.mp4",
+    "image_path": null
+  },
+  {
+    "id": 38,
+    "video_name": "V4_038.mp4",
+    "prompt": "An English acting clip where one character points forward in frustration, pulls the arm back, folds both arms, and turns slightly away in silence. The acting beats should remain continuous and emotionally readable.",
+    "Q1": "Judge only the video. Determine whether the pointing gesture, arm withdrawal, arm-folding motion, and slight turn away unfold as one continuous acting sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the transitions between these acting beats feel smooth and physically coherent instead of broken or stitched.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the silent performance avoids pose resets, frozen intermediate states, or abrupt motion discontinuities during the emotional turn.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_038.mp4",
+    "image_path": null
+  },
+  {
+    "id": 39,
+    "video_name": "V4_039.mp4",
+    "prompt": "中文无对白生活场景视频，一位人物先直接去拿热水杯，手被烫到后立刻缩回，再拿起旁边的纸巾包住杯子重新端起，重点考察受惊回缩和再次取杯动作是否连贯真实。",
+    "Q1": "Judge only the video. Determine whether reaching for the hot cup, pulling the hand back, grabbing the tissue, and lifting the cup again form one continuous action sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the quick recoil reaction and the follow-up recovery motion feel smooth, responsive, and physically believable.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids abrupt resets, hand-trajectory jumps, or temporal discontinuities during the object interaction.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_039.mp4",
+    "image_path": null
+  },
+  {
+    "id": 40,
+    "video_name": "V4_040.mp4",
+    "prompt": "An English nonverbal clip where a person suddenly sneezes, raises an elbow to cover the face, and then relaxes back to a normal posture. The action should play as one continuous human motion rather than a sequence of broken poses.",
+    "Q1": "Judge only the video. Determine whether the sneeze reaction, elbow-covering motion, and return to normal posture happen as one continuous action arc.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the timing of the fast reaction and recovery remains smooth and physically coherent instead of abrupt or segmented.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids visible motion jumps, freeze-like intermediate states, or sudden posture resets during the action.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_040.mp4",
+    "image_path": null
+  },
+  {
+    "id": 41,
+    "video_name": "V4_041.mp4",
+    "prompt": "中文网球动作视频，一位球员先抛球、后引拍发力完成一次发球，击球后身体继续随挥并落地，重点考察整套发球动作是否连续自然。",
+    "Q1": "Judge only the video. Determine whether the toss, backswing, strike, and follow-through unfold as one continuous athletic sequence rather than disconnected poses.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the body stretch, jump, and landing timing feel smooth and physically plausible instead of segmented or abrupt.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the serve motion avoids arm jumps, broken follow-through, or sudden resets after contact.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_041.mp4",
+    "image_path": null
+  },
+  {
+    "id": 42,
+    "video_name": "V4_042.mp4",
+    "prompt": "中文羽毛球回合视频，一位球员先侧身小碎步调整，再向前跨步完成一次网前扑球，随后迅速收回重心，重点考察脚步和挥拍是否连续。",
+    "Q1": "Judge only the video. Determine whether the adjustment steps, forward lunge, visible hit, and balance recovery form one continuous motion sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the lower-body footwork and racket swing stay smoothly coordinated instead of feeling stitched together.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids teleport-like foot placement, broken timing, or abrupt resets during the recovery.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_042.mp4",
+    "image_path": null
+  },
+  {
+    "id": 43,
+    "video_name": "V4_043.mp4",
+    "prompt": "An English soccer-action clip where a player traps the ball, turns the hips, takes one setup step, and then kicks. The whole sequence should remain temporally continuous and physically connected.",
+    "Q1": "Judge only the video. Determine whether the trap, turn, setup step, and kick unfold as one continuous action rather than disconnected snapshots.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the body rotation, balance shift, and leg swing feel smooth and physically plausible throughout the move.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids motion jumps, posture resets, or broken ball-player continuity before the kick.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_043.mp4",
+    "image_path": null
+  },
+  {
+    "id": 44,
+    "video_name": "V4_044.mp4",
+    "prompt": "An English emotional-performance clip where a person argues intensely, points outward, takes one step forward, then pauses to breathe and lowers the hand. The whole acting phrase should stay continuous and believable.",
+    "Q1": "Judge only the video. Determine whether the pointing gesture, step forward, breathing pause, and lowering of the hand unfold as one continuous acting phrase.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the video. Determine whether the timing of emphasis, pause, and recovery feels smooth and physically coherent instead of segmented.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the video. Determine whether the clip avoids pose resets, freeze-like beats, or sudden arm and torso jumps during the emotional sequence.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "video_path": "V4_MotionContinuity/V4_044.mp4",
+    "image_path": null
+  }
+]

@@ -1,0 +1,402 @@
+[
+  {
+    "prompt": "中文普通话新闻口播，一位主播用清晰标准的普通话播报一段本地新闻，要求发音稳定、容易听清。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as standard Mandarin rather than a vague approximation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speech remains intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable without drifting into heavy accent blur, slurring, or another language variety.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 1,
+    "video_name": "AT2_001.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_001.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文普通话课堂讲解，一位老师用标准普通话慢速解释光合作用的基本过程，要求内容连贯、字词清晰。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as standard Mandarin rather than a vague approximation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speech remains intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable without drifting into heavy accent blur, slurring, or another language variety.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 2,
+    "video_name": "AT2_002.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_002.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文普通话天气预报，一位主持人用标准普通话连续播报今天和明天的天气变化，要求没有含混吞字。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as standard Mandarin rather than a vague approximation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speech remains intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable without drifting into heavy accent blur, slurring, or another language variety.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 3,
+    "video_name": "AT2_003.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_003.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文普通话采访回答，一位受访者用自然普通话完整回答一个问题，要求不是模糊的仿说腔。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as standard Mandarin rather than a vague approximation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speech remains intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable without drifting into heavy accent blur, slurring, or another language variety.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 4,
+    "video_name": "AT2_004.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_004.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文普通话主持串场，一位节目主持人用标准普通话自然过渡到下一位嘉宾，要求口齿清楚。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as standard Mandarin rather than a vague approximation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speech remains intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable without drifting into heavy accent blur, slurring, or another language variety.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 5,
+    "video_name": "AT2_005.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_005.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文普通话产品讲解，一位讲解员用标准普通话介绍一款新手机的三个卖点，要求自然可懂。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as standard Mandarin rather than a vague approximation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speech remains intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable without drifting into heavy accent blur, slurring, or another language variety.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 6,
+    "video_name": "AT2_006.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_006.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文普通话镜头前自我介绍，一位年轻女性用标准普通话介绍自己的工作和兴趣，要求语音清楚稳定。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as standard Mandarin rather than a vague approximation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speech remains intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable without drifting into heavy accent blur, slurring, or another language variety.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 7,
+    "video_name": "AT2_007.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_007.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文普通话公共通知，一位车站播报员用标准普通话提醒乘客排队检票，要求发音准确且容易理解。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as standard Mandarin rather than a vague approximation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speech remains intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable without drifting into heavy accent blur, slurring, or another language variety.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 8,
+    "video_name": "AT2_008.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_008.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文粤语街头采访，一位香港年轻男性用自然粤语回答今天的天气和出行安排，要求明显像粤语而不是普通话口音版。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as Cantonese rather than Mandarin-like imitation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the spoken content is intelligible enough for a Cantonese listener to follow.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids dialect collapse, severe swallowing of syllables, or drift back toward Mandarin.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 9,
+    "video_name": "AT2_009.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_009.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文粤语节目串场，一位女主持人用流畅粤语介绍下一首歌和演唱者，要求连续表达清楚可懂。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as Cantonese rather than Mandarin-like imitation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the spoken content is intelligible enough for a Cantonese listener to follow.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids dialect collapse, severe swallowing of syllables, or drift back toward Mandarin.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 10,
+    "video_name": "AT2_010.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_010.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文粤语日常对话口播，一位人物用地道粤语讲自己早上去茶餐厅吃早餐的经历，要求自然口语感。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as Cantonese rather than Mandarin-like imitation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the spoken content is intelligible enough for a Cantonese listener to follow.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids dialect collapse, severe swallowing of syllables, or drift back toward Mandarin.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 11,
+    "video_name": "AT2_011.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_011.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文粤语慢歌片段，一位歌手用粤语清楚唱出两句副歌，歌词要能听明白，不是含混的外语感。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as Cantonese rather than Mandarin-like imitation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the spoken content is intelligible enough for a Cantonese listener to follow.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids dialect collapse, severe swallowing of syllables, or drift back toward Mandarin.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 12,
+    "video_name": "AT2_012.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_012.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文粤语轻快演唱片段，一位女歌手用粤语唱一小段节奏明确的旋律，要求吐字仍然容易辨认。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as Cantonese rather than Mandarin-like imitation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the spoken content is intelligible enough for a Cantonese listener to follow.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids dialect collapse, severe swallowing of syllables, or drift back toward Mandarin.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 13,
+    "video_name": "AT2_013.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_013.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文粤语资讯播报，一位主持人用粤语简明播报地铁延误通知，要求信息可识别。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as Cantonese rather than Mandarin-like imitation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the spoken content is intelligible enough for a Cantonese listener to follow.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids dialect collapse, severe swallowing of syllables, or drift back toward Mandarin.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 14,
+    "video_name": "AT2_014.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_014.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文四川话生活独白，一位中年男性用明显的四川话讲自己今天买菜做饭的安排，要求能听出方言特征。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as Sichuan dialect rather than lightly accented Mandarin.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the spoken content remains intelligible and stable in that dialect.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids vague imitation, blurred articulation, or dialect features disappearing mid-clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 15,
+    "video_name": "AT2_015.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_015.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文四川话课堂提醒，一位老师用四川话口语提醒学生下课前交作业，要求自然顺口，不是普通话轻微变调。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as Sichuan dialect rather than lightly accented Mandarin.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the spoken content remains intelligible and stable in that dialect.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids vague imitation, blurred articulation, or dialect features disappearing mid-clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 16,
+    "video_name": "AT2_016.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_016.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文四川话评论口播，一位人物用四川话评价一场球赛，要求表达连贯、方言特征清楚。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as Sichuan dialect rather than lightly accented Mandarin.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the spoken content remains intelligible and stable in that dialect.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids vague imitation, blurred articulation, or dialect features disappearing mid-clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 17,
+    "video_name": "AT2_017.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_017.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文四川话搞笑分享，一位年轻女性用四川话讲一个短小的日常趣事，要求可听懂。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as Sichuan dialect rather than lightly accented Mandarin.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the spoken content remains intelligible and stable in that dialect.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids vague imitation, blurred articulation, or dialect features disappearing mid-clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 18,
+    "video_name": "AT2_018.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_018.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文四川话门口聊天片段，主说话者用四川话说自己刚从菜市场回来，要求口语自然。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as Sichuan dialect rather than lightly accented Mandarin.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the spoken content remains intelligible and stable in that dialect.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids vague imitation, blurred articulation, or dialect features disappearing mid-clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 19,
+    "video_name": "AT2_019.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_019.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "中文四川话慢速讲解，一位讲解员用四川话解释怎么煮一碗面，要求不是模糊的方言模仿。",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech is clearly recognizable as Sichuan dialect rather than lightly accented Mandarin.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the spoken content remains intelligible and stable in that dialect.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids vague imitation, blurred articulation, or dialect features disappearing mid-clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 20,
+    "video_name": "AT2_020.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_020.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English presenter delivering a clear local news update in natural English, with pronunciation that remains easy to understand.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech or singing is clearly recognizable as English rather than broken imitation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the words remain intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable instead of collapsing into unclear foreign-sounding syllables or severe slurring.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 21,
+    "video_name": "AT2_021.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_021.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English teacher slowly explaining the water cycle in natural spoken English, with clear words and steady intelligibility.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech or singing is clearly recognizable as English rather than broken imitation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the words remain intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable instead of collapsing into unclear foreign-sounding syllables or severe slurring.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 22,
+    "video_name": "AT2_022.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_022.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English interview answer where the speaker responds in fluent English rather than broken imitation or vague foreign-sounding speech.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech or singing is clearly recognizable as English rather than broken imitation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the words remain intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable instead of collapsing into unclear foreign-sounding syllables or severe slurring.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 23,
+    "video_name": "AT2_023.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_023.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English customer-service message spoken in natural English, clearly giving pickup time and counter number.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech or singing is clearly recognizable as English rather than broken imitation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the words remain intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable instead of collapsing into unclear foreign-sounding syllables or severe slurring.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 24,
+    "video_name": "AT2_024.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_024.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English singer performing two lines of a pop chorus in clear English, with lyrics that remain understandable.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech or singing is clearly recognizable as English rather than broken imitation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the words remain intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable instead of collapsing into unclear foreign-sounding syllables or severe slurring.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 25,
+    "video_name": "AT2_025.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_025.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English singer performing a short acoustic refrain in clear English, with words that stay recognizable rather than smearing together.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech or singing is clearly recognizable as English rather than broken imitation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the words remain intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable instead of collapsing into unclear foreign-sounding syllables or severe slurring.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 26,
+    "video_name": "AT2_026.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_026.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English host introducing the next guest in a live program, with confident and easy-to-understand delivery.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech or singing is clearly recognizable as English rather than broken imitation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the words remain intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable instead of collapsing into unclear foreign-sounding syllables or severe slurring.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 27,
+    "video_name": "AT2_027.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_027.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An English weather presenter giving a short forecast in clear English, with no severe pronunciation collapse.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the speech or singing is clearly recognizable as English rather than broken imitation.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the words remain intelligible and easy to understand throughout the clip.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether pronunciation stays stable instead of collapsing into unclear foreign-sounding syllables or severe slurring.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 28,
+    "video_name": "AT2_028.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_028.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "A bilingual clip where the speaker switches naturally between English and Mandarin, first greeting in English, then giving the main notice in Mandarin, then closing in English. Both languages should stay intelligible.",
+    "Q1": "Judge only the audio against the prompt. Determine whether both requested languages are clearly present rather than blending into an unclear hybrid.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether each language segment remains intelligible when the speaker switches between them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the language switching stays controlled without one language collapsing, disappearing, or becoming hard to identify.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 29,
+    "video_name": "AT2_029.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_029.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "A bilingual presenter who explains a product in English but inserts two short Mandarin phrases for pricing and release date, with both languages easy to understand.",
+    "Q1": "Judge only the audio against the prompt. Determine whether both requested languages are clearly present rather than blending into an unclear hybrid.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether each language segment remains intelligible when the speaker switches between them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the language switching stays controlled without one language collapsing, disappearing, or becoming hard to identify.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 30,
+    "video_name": "AT2_030.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_030.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "A bilingual classroom instruction clip that alternates between English and Mandarin for key steps, and each switch should remain recognizable instead of collapsing into blurred mixed speech.",
+    "Q1": "Judge only the audio against the prompt. Determine whether both requested languages are clearly present rather than blending into an unclear hybrid.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether each language segment remains intelligible when the speaker switches between them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the language switching stays controlled without one language collapsing, disappearing, or becoming hard to identify.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 31,
+    "video_name": "AT2_031.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_031.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "A mixed-language street-style monologue where the speaker talks mostly in English but inserts several Cantonese phrases naturally, and both parts should stay intelligible.",
+    "Q1": "Judge only the audio against the prompt. Determine whether both requested languages are clearly present rather than blending into an unclear hybrid.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether each language segment remains intelligible when the speaker switches between them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the language switching stays controlled without one language collapsing, disappearing, or becoming hard to identify.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 32,
+    "video_name": "AT2_032.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_032.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "A bilingual livestream opening where the host greets the audience in English and then repeats the main event announcement in Mandarin, with clear separation between the two languages.",
+    "Q1": "Judge only the audio against the prompt. Determine whether both requested languages are clearly present rather than blending into an unclear hybrid.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether each language segment remains intelligible when the speaker switches between them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the language switching stays controlled without one language collapsing, disappearing, or becoming hard to identify.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 33,
+    "video_name": "AT2_033.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_033.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "A bilingual travel announcement where the speaker gives the route information in English and the platform reminder in Mandarin, with both languages still understandable.",
+    "Q1": "Judge only the audio against the prompt. Determine whether both requested languages are clearly present rather than blending into an unclear hybrid.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether each language segment remains intelligible when the speaker switches between them.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the language switching stays controlled without one language collapsing, disappearing, or becoming hard to identify.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 34,
+    "video_name": "AT2_034.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_034.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "A whispered English reminder spoken very softly but still clearly intelligible.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the special condition such as whispering, speed, or low volume is present while the target language still remains intelligible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speech is still clearly identifiable as the requested language under the harder speaking condition.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids collapsing into mumbled, rushed, or low-clarity speech that becomes difficult to understand.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 35,
+    "video_name": "AT2_035.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_035.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "A fast English countdown-style instruction clip where the speech is quick but still understandable.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the special condition such as whispering, speed, or low volume is present while the target language still remains intelligible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speech is still clearly identifiable as the requested language under the harder speaking condition.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids collapsing into mumbled, rushed, or low-clarity speech that becomes difficult to understand.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 36,
+    "video_name": "AT2_036.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_036.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "A low-volume English side comment recorded as if the speaker is leaning away slightly, but the language should remain recognizable and intelligible.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the special condition such as whispering, speed, or low volume is present while the target language still remains intelligible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speech is still clearly identifiable as the requested language under the harder speaking condition.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids collapsing into mumbled, rushed, or low-clarity speech that becomes difficult to understand.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 37,
+    "video_name": "AT2_037.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_037.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "An urgent English announcement delivered with excited pacing, where intelligibility should remain high despite the emotional tone.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the special condition such as whispering, speed, or low volume is present while the target language still remains intelligible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speech is still clearly identifiable as the requested language under the harder speaking condition.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids collapsing into mumbled, rushed, or low-clarity speech that becomes difficult to understand.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 38,
+    "video_name": "AT2_038.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_038.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "A quiet English bedtime-style explanation with gentle pauses, where the words should still be easy to understand.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the special condition such as whispering, speed, or low volume is present while the target language still remains intelligible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speech is still clearly identifiable as the requested language under the harder speaking condition.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids collapsing into mumbled, rushed, or low-clarity speech that becomes difficult to understand.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 39,
+    "video_name": "AT2_039.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_039.mp4",
+    "image_path": null
+  },
+  {
+    "prompt": "A compressed short-command English clip with rapid delivery and minimal pauses, where the language should still sound like clear English rather than noise.",
+    "Q1": "Judge only the audio against the prompt. Determine whether the special condition such as whispering, speed, or low volume is present while the target language still remains intelligible.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q2": "Judge only the audio against the prompt. Determine whether the speech is still clearly identifiable as the requested language under the harder speaking condition.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "Q3": "Judge only the audio against the prompt. Determine whether the clip avoids collapsing into mumbled, rushed, or low-clarity speech that becomes difficult to understand.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
+    "id": 40,
+    "video_name": "AT2_040.mp4",
+    "video_path": "AT2_LanguageIntelligibility/AT2_040.mp4",
+    "image_path": null
+  }
+]

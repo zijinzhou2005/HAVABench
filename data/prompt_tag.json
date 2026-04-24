@@ -1,0 +1,1753 @@
+{
+  "schema_name": "HAVABench_Prompt_Tag_Taxonomy",
+  "version": "v5_numbered_metric_ids",
+  "language": "zh-CN",
+  "taxonomy_overview": {
+    "_comment": "JSON 标准本身不支持真正的注释；本文件通过 taxonomy_overview 和 tag_statistics 提供前置说明与数量统计。",
+    "structure_note": "本版本将原来的 common_tags 和 metric_specific_tags 合并为统一的 tags 列表。前置部分先给出整体说明、使用方式和数量统计，后续再逐个展开所有 tag 类。",
+    "tag_group_intro": {
+      "task_format": {
+        "zh": "任务/视频体裁",
+        "description": "决定视频整体形式，是prompt生成的第一主轴。",
+        "structure": "values",
+        "leaf_tag_count": 21
+      },
+      "scene": {
+        "zh": "场景",
+        "description": "决定人物所处空间、节目环境或任务环境，是prompt生成的第二主轴。",
+        "structure": "values",
+        "leaf_tag_count": 42
+      },
+      "role": {
+        "zh": "人物身份",
+        "description": "决定视频中的人设、职业属性、外显身份。",
+        "structure": "values",
+        "leaf_tag_count": 27
+      },
+      "language_profile": {
+        "zh": "语言属性",
+        "description": "包括语言种类、语速与发声方式；平时多数metric只激活语言主变量，需要时再开放语速和发声方式。",
+        "structure": "subgroups",
+        "subgroup_count": 3,
+        "leaf_tag_count": 22,
+        "subgroup_leaf_counts": {
+          "language": 14,
+          "speech_rate": 3,
+          "speaking_style": 5
+        }
+      },
+      "audio_profile": {
+        "zh": "音频属性",
+        "description": "包括环境/条件、音色和情绪语气，主要服务于A/AT，也可为AVT复杂场景提供约束。",
+        "structure": "subgroups",
+        "subgroup_count": 3,
+        "leaf_tag_count": 39,
+        "subgroup_leaf_counts": {
+          "acoustic_condition": 12,
+          "voice_timbre": 15,
+          "emotion_tone": 12
+        }
+      },
+      "visual_setup": {
+        "zh": "画面与镜头",
+        "description": "包括景别、视角和镜头运动/转场，用于控制视频可见性与镜头语言。",
+        "structure": "subgroups",
+        "subgroup_count": 3,
+        "leaf_tag_count": 17,
+        "subgroup_leaf_counts": {
+          "shot_scale": 5,
+          "view_angle": 5,
+          "camera_motion": 7
+        }
+      },
+      "interaction_action": {
+        "zh": "交互与动作",
+        "description": "包括人际交互模式与可见动作事件，是动作连续、说话顺序、动作同步等metric的重要来源。",
+        "structure": "subgroups",
+        "subgroup_count": 2,
+        "leaf_tag_count": 33,
+        "subgroup_leaf_counts": {
+          "human_interaction": 8,
+          "visible_actions": 25
+        }
+      },
+      "domain_object": {
+        "zh": "领域对象",
+        "description": "包括乐器、运动类型和其他关键对象，用于乐器音色、运动场景、动作同步和复杂场景构建。",
+        "structure": "subgroups",
+        "subgroup_count": 3,
+        "leaf_tag_count": 26,
+        "subgroup_leaf_counts": {
+          "instrument_type": 11,
+          "sport_type": 10,
+          "other_objects": 5
+        }
+      },
+      "screen_text": {
+        "zh": "屏幕文字",
+        "description": "用于字幕一致性、标题、日期、比分牌等文字相关样本。",
+        "structure": "values",
+        "leaf_tag_count": 13
+      },
+      "style_era": {
+        "zh": "风格/时代",
+        "description": "用于角色风格、古装、未来设定、体裁风格等。",
+        "structure": "values",
+        "leaf_tag_count": 9
+      },
+      "weather": {
+        "zh": "天气",
+        "description": "主要为户外和复杂场景样本提供额外环境约束。",
+        "structure": "values",
+        "leaf_tag_count": 7
+      },
+      "location_type": {
+        "zh": "室内外",
+        "description": "作为场景的补充属性。",
+        "structure": "values",
+        "leaf_tag_count": 3
+      },
+      "recall_content_type": {
+        "zh": "文本召回内容类型",
+        "description": "用于定义 AT1_TextRecall 中需要被准确说出的关键信息类别，例如数字、日期、人名和指令内容。",
+        "structure": "values",
+        "leaf_tag_count": 8
+      },
+      "constraint_type": {
+        "zh": "约束类型",
+        "description": "用于标记复杂场景或高约束样本中的主要约束来源，帮助构建多条件组合 prompt。",
+        "structure": "values",
+        "leaf_tag_count": 7
+      },
+      "occlusion_level": {
+        "zh": "遮挡程度",
+        "description": "用于描述人脸、嘴部或关键结构的可见程度，主要服务于身份稳定和 lip sync 等可见性敏感指标。",
+        "structure": "values",
+        "leaf_tag_count": 3
+      },
+      "speaker_pattern": {
+        "zh": "说话者模式",
+        "description": "用于定义单人、轮流、多人插话和重叠说话等说话者组织方式，服务于多人脚本和说话顺序相关指标。",
+        "structure": "values",
+        "leaf_tag_count": 5
+      },
+      "subtitle_layout": {
+        "zh": "字幕布局",
+        "description": "用于定义字幕或屏幕文字在画面中的布局样式，服务于字幕一致性和屏幕文本相关样本。",
+        "structure": "values",
+        "leaf_tag_count": 5
+      },
+      "focus_camera_test": {
+        "zh": "镜头专项测试开关",
+        "description": "用于显式标记当前样本是否进入镜头与转场专项测试池，便于与共享广覆盖样本区分。",
+        "structure": "values",
+        "leaf_tag_count": 2
+      },
+      "focus_special_audio_test": {
+        "zh": "特殊音频专项测试开关",
+        "description": "用于显式标记当前样本是否进入特殊音频专项测试池，便于与常规语音自然度样本区分。",
+        "structure": "values",
+        "leaf_tag_count": 2
+      }
+    }
+  },
+  "tag_statistics": {
+    "tags": {
+      "task_format": {
+        "zh": "任务/视频体裁",
+        "structure": "values",
+        "leaf_tag_count": 21
+      },
+      "scene": {
+        "zh": "场景",
+        "structure": "values",
+        "leaf_tag_count": 42
+      },
+      "role": {
+        "zh": "人物身份",
+        "structure": "values",
+        "leaf_tag_count": 27
+      },
+      "language_profile": {
+        "zh": "语言属性",
+        "structure": "subgroups",
+        "subgroup_count": 3,
+        "leaf_tag_count": 22,
+        "subgroup_leaf_counts": {
+          "language": 14,
+          "speech_rate": 3,
+          "speaking_style": 5
+        }
+      },
+      "audio_profile": {
+        "zh": "音频属性",
+        "structure": "subgroups",
+        "subgroup_count": 3,
+        "leaf_tag_count": 39,
+        "subgroup_leaf_counts": {
+          "acoustic_condition": 12,
+          "voice_timbre": 15,
+          "emotion_tone": 12
+        }
+      },
+      "visual_setup": {
+        "zh": "画面与镜头",
+        "structure": "subgroups",
+        "subgroup_count": 3,
+        "leaf_tag_count": 17,
+        "subgroup_leaf_counts": {
+          "shot_scale": 5,
+          "view_angle": 5,
+          "camera_motion": 7
+        }
+      },
+      "interaction_action": {
+        "zh": "交互与动作",
+        "structure": "subgroups",
+        "subgroup_count": 2,
+        "leaf_tag_count": 33,
+        "subgroup_leaf_counts": {
+          "human_interaction": 8,
+          "visible_actions": 25
+        }
+      },
+      "domain_object": {
+        "zh": "领域对象",
+        "structure": "subgroups",
+        "subgroup_count": 3,
+        "leaf_tag_count": 26,
+        "subgroup_leaf_counts": {
+          "instrument_type": 11,
+          "sport_type": 10,
+          "other_objects": 5
+        }
+      },
+      "screen_text": {
+        "zh": "屏幕文字",
+        "structure": "values",
+        "leaf_tag_count": 13
+      },
+      "style_era": {
+        "zh": "风格/时代",
+        "structure": "values",
+        "leaf_tag_count": 9
+      },
+      "weather": {
+        "zh": "天气",
+        "structure": "values",
+        "leaf_tag_count": 7
+      },
+      "location_type": {
+        "zh": "室内外",
+        "structure": "values",
+        "leaf_tag_count": 3
+      },
+      "recall_content_type": {
+        "zh": "文本召回内容类型",
+        "structure": "values",
+        "leaf_tag_count": 8
+      },
+      "constraint_type": {
+        "zh": "约束类型",
+        "structure": "values",
+        "leaf_tag_count": 7
+      },
+      "occlusion_level": {
+        "zh": "遮挡程度",
+        "structure": "values",
+        "leaf_tag_count": 3
+      },
+      "speaker_pattern": {
+        "zh": "说话者模式",
+        "structure": "values",
+        "leaf_tag_count": 5
+      },
+      "subtitle_layout": {
+        "zh": "字幕布局",
+        "structure": "values",
+        "leaf_tag_count": 5
+      },
+      "focus_camera_test": {
+        "zh": "镜头专项测试开关",
+        "structure": "values",
+        "leaf_tag_count": 2
+      },
+      "focus_special_audio_test": {
+        "zh": "特殊音频专项测试开关",
+        "structure": "values",
+        "leaf_tag_count": 2
+      }
+    },
+    "summary": {
+      "tag_groups": 19,
+      "flat_tag_groups": 14,
+      "nested_tag_groups": 5,
+      "subgroup_collections": 14,
+      "leaf_tag_count": 291
+    }
+  },
+  "design_principle": {
+    "core_idea": "通用tag负责生成大多数广覆盖prompt；metric-specific tag只在特定metric下启用，用于控制变量、增强诊断性、减少metric-sample mismatch。",
+    "usage_rule": {
+      "active_tags": "当前metric真正要测的主变量",
+      "controlled_tags": "为了减少干扰而固定住的变量",
+      "background_tags": "仅用于增加多样性，但不主导测试"
+    }
+  },
+  "tags": {
+    "task_format": {
+      "zh": "任务/视频体裁",
+      "description": "决定视频整体形式，是prompt生成的第一主轴。",
+      "values": [
+        {
+          "id": "talking",
+          "zh": "说话"
+        },
+        {
+          "id": "singing",
+          "zh": "唱歌"
+        },
+        {
+          "id": "dancing",
+          "zh": "跳舞"
+        },
+        {
+          "id": "playing_instrument",
+          "zh": "演奏乐器"
+        },
+        {
+          "id": "playing_sport",
+          "zh": "运动表现"
+        },
+        {
+          "id": "nonverbal_vocal",
+          "zh": "非语言人声"
+        },
+        {
+          "id": "nonverbal_event",
+          "zh": "非语言事件声"
+        },
+        {
+          "id": "action",
+          "zh": "动作事件"
+        },
+        {
+          "id": "acting",
+          "zh": "表演/演戏"
+        },
+        {
+          "id": "interview",
+          "zh": "采访"
+        },
+        {
+          "id": "broadcast",
+          "zh": "播报"
+        },
+        {
+          "id": "teaching",
+          "zh": "教学讲解"
+        },
+        {
+          "id": "vlog",
+          "zh": "vlog"
+        },
+        {
+          "id": "livestream",
+          "zh": "直播"
+        },
+        {
+          "id": "advertisement",
+          "zh": "广告"
+        },
+        {
+          "id": "weather_report",
+          "zh": "天气预报"
+        },
+        {
+          "id": "news_report",
+          "zh": "新闻播报"
+        },
+        {
+          "id": "sports_commentary",
+          "zh": "体育解说"
+        },
+        {
+          "id": "ceremony_hosting",
+          "zh": "活动主持"
+        },
+        {
+          "id": "street_interview",
+          "zh": "街头采访"
+        },
+        {
+          "id": "customer_service_dialogue",
+          "zh": "客服对话"
+        }
+      ]
+    },
+    "scene": {
+      "zh": "场景",
+      "description": "决定人物所处空间、节目环境或任务环境，是prompt生成的第二主轴。",
+      "values": [
+        {
+          "id": "studio",
+          "zh": "演播室"
+        },
+        {
+          "id": "news_studio",
+          "zh": "新闻演播室"
+        },
+        {
+          "id": "weather_studio",
+          "zh": "天气预报演播室"
+        },
+        {
+          "id": "livestream_room",
+          "zh": "直播间"
+        },
+        {
+          "id": "podcast_room",
+          "zh": "播客房间"
+        },
+        {
+          "id": "interview_set",
+          "zh": "采访布景"
+        },
+        {
+          "id": "classroom",
+          "zh": "教室"
+        },
+        {
+          "id": "classroom_doorway",
+          "zh": "教室门口"
+        },
+        {
+          "id": "school_corridor",
+          "zh": "学校走廊"
+        },
+        {
+          "id": "office",
+          "zh": "办公室"
+        },
+        {
+          "id": "meeting_room",
+          "zh": "会议室"
+        },
+        {
+          "id": "home",
+          "zh": "家中"
+        },
+        {
+          "id": "bedroom",
+          "zh": "卧室"
+        },
+        {
+          "id": "living_room",
+          "zh": "客厅"
+        },
+        {
+          "id": "kitchen",
+          "zh": "厨房"
+        },
+        {
+          "id": "street",
+          "zh": "街道"
+        },
+        {
+          "id": "park",
+          "zh": "公园"
+        },
+        {
+          "id": "restaurant",
+          "zh": "餐厅"
+        },
+        {
+          "id": "shop",
+          "zh": "商店"
+        },
+        {
+          "id": "hospital",
+          "zh": "医院"
+        },
+        {
+          "id": "airport",
+          "zh": "机场"
+        },
+        {
+          "id": "hotel_lobby",
+          "zh": "酒店大堂"
+        },
+        {
+          "id": "stage",
+          "zh": "舞台"
+        },
+        {
+          "id": "concert_stage",
+          "zh": "演唱会舞台"
+        },
+        {
+          "id": "theater_stage",
+          "zh": "剧场舞台"
+        },
+        {
+          "id": "runway",
+          "zh": "T台/秀场"
+        },
+        {
+          "id": "courtyard",
+          "zh": "庭院"
+        },
+        {
+          "id": "ancient_street",
+          "zh": "古风街景"
+        },
+        {
+          "id": "palace_courtyard",
+          "zh": "宫廷庭院"
+        },
+        {
+          "id": "stadium",
+          "zh": "体育场"
+        },
+        {
+          "id": "football_match",
+          "zh": "足球比赛场景"
+        },
+        {
+          "id": "basketball_game",
+          "zh": "篮球比赛场景"
+        },
+        {
+          "id": "baseball_game",
+          "zh": "棒球比赛场景"
+        },
+        {
+          "id": "tennis_court",
+          "zh": "网球场"
+        },
+        {
+          "id": "badminton_court",
+          "zh": "羽毛球场"
+        },
+        {
+          "id": "table_tennis_room",
+          "zh": "乒乓球室"
+        },
+        {
+          "id": "swimming_pool",
+          "zh": "游泳池"
+        },
+        {
+          "id": "gym",
+          "zh": "健身房"
+        },
+        {
+          "id": "track_field",
+          "zh": "田径场"
+        },
+        {
+          "id": "futuristic_city",
+          "zh": "未来城市"
+        },
+        {
+          "id": "fantasy_scene",
+          "zh": "奇幻场景"
+        },
+        {
+          "id": "commercial_set",
+          "zh": "广告片场"
+        }
+      ]
+    },
+    "role": {
+      "zh": "人物身份",
+      "description": "决定视频中的人设、职业属性、外显身份。",
+      "values": [
+        {
+          "id": "anchor",
+          "zh": "主播"
+        },
+        {
+          "id": "reporter",
+          "zh": "记者"
+        },
+        {
+          "id": "teacher",
+          "zh": "老师"
+        },
+        {
+          "id": "doctor",
+          "zh": "医生"
+        },
+        {
+          "id": "student",
+          "zh": "学生"
+        },
+        {
+          "id": "singer",
+          "zh": "歌手"
+        },
+        {
+          "id": "dancer",
+          "zh": "舞者"
+        },
+        {
+          "id": "musician",
+          "zh": "音乐人"
+        },
+        {
+          "id": "athlete",
+          "zh": "运动员"
+        },
+        {
+          "id": "actor",
+          "zh": "演员"
+        },
+        {
+          "id": "model",
+          "zh": "模特"
+        },
+        {
+          "id": "streamer",
+          "zh": "直播博主"
+        },
+        {
+          "id": "interviewer",
+          "zh": "采访者"
+        },
+        {
+          "id": "interviewee",
+          "zh": "被采访者"
+        },
+        {
+          "id": "customer_service",
+          "zh": "客服人员"
+        },
+        {
+          "id": "tourist_vlogger",
+          "zh": "旅行博主"
+        },
+        {
+          "id": "ancient_character",
+          "zh": "古装人物"
+        },
+        {
+          "id": "soldier",
+          "zh": "士兵/将军"
+        },
+        {
+          "id": "comedian",
+          "zh": "喜剧演员"
+        },
+        {
+          "id": "host",
+          "zh": "主持人"
+        },
+        {
+          "id": "weather_presenter",
+          "zh": "天气预报员"
+        },
+        {
+          "id": "sports_commentator",
+          "zh": "体育解说员"
+        },
+        {
+          "id": "customer",
+          "zh": "顾客"
+        },
+        {
+          "id": "elderly",
+          "zh": "老人"
+        },
+        {
+          "id": "child",
+          "zh": "小孩"
+        },
+        {
+          "id": "adult_male",
+          "zh": "成年男性"
+        },
+        {
+          "id": "adult_female",
+          "zh": "成年女性"
+        }
+      ]
+    },
+    "language_profile": {
+      "zh": "语言属性",
+      "description": "包括语言种类、语速与发声方式；平时多数metric只激活语言主变量，需要时再开放语速和发声方式。",
+      "subgroups": {
+        "language": [
+          {
+            "id": "zh",
+            "zh": "中文"
+          },
+          {
+            "id": "en",
+            "zh": "英文"
+          },
+          {
+            "id": "zh_en_mixed",
+            "zh": "中英混合"
+          },
+          {
+            "id": "dialect_sichuan",
+            "zh": "四川话"
+          },
+          {
+            "id": "dialect_cantonese",
+            "zh": "粤语"
+          },
+          {
+            "id": "dialect_shanghainese",
+            "zh": "上海话"
+          },
+          {
+            "id": "dialect_hokkien",
+            "zh": "闽南话"
+          },
+          {
+            "id": "dialect_northeastern",
+            "zh": "东北口音"
+          },
+          {
+            "id": "other_dialect",
+            "zh": "其他方言"
+          },
+          {
+            "id": "american_english",
+            "zh": "美式英语"
+          },
+          {
+            "id": "british_english",
+            "zh": "英式英语"
+          },
+          {
+            "id": "accented_english",
+            "zh": "带口音英语"
+          },
+          {
+            "id": "unknown_language_style",
+            "zh": "类似某种语言但不可辨识"
+          },
+          {
+            "id": "nonsense_speech",
+            "zh": "无意义发音"
+          }
+        ],
+        "speech_rate": [
+          {
+            "id": "slow_speech",
+            "zh": "慢语速"
+          },
+          {
+            "id": "normal_speech",
+            "zh": "正常语速"
+          },
+          {
+            "id": "fast_speech",
+            "zh": "快语速"
+          }
+        ],
+        "speaking_style": [
+          {
+            "id": "whisper",
+            "zh": "耳语"
+          },
+          {
+            "id": "soft_voice",
+            "zh": "轻声"
+          },
+          {
+            "id": "normal_speech_style",
+            "zh": "正常说话风格"
+          },
+          {
+            "id": "loud_voice",
+            "zh": "大声说话"
+          },
+          {
+            "id": "shouting",
+            "zh": "喊叫"
+          }
+        ]
+      }
+    },
+    "audio_profile": {
+      "zh": "音频属性",
+      "description": "包括环境/条件、音色和情绪语气，主要服务于A/AT，也可为AVT复杂场景提供约束。",
+      "subgroups": {
+        "acoustic_condition": [
+          {
+            "id": "clean_audio",
+            "zh": "干净音频"
+          },
+          {
+            "id": "echo",
+            "zh": "回声"
+          },
+          {
+            "id": "wind_noise",
+            "zh": "风噪"
+          },
+          {
+            "id": "rain",
+            "zh": "雨声"
+          },
+          {
+            "id": "thunder",
+            "zh": "雷声"
+          },
+          {
+            "id": "far_field",
+            "zh": "远场说话"
+          },
+          {
+            "id": "behind_door",
+            "zh": "门后说话"
+          },
+          {
+            "id": "multi_speaker_overlap",
+            "zh": "多人重叠发声"
+          },
+          {
+            "id": "background_music",
+            "zh": "背景音乐"
+          },
+          {
+            "id": "crowd_noise",
+            "zh": "人群噪声"
+          },
+          {
+            "id": "breathing_sound",
+            "zh": "呼吸声明显"
+          },
+          {
+            "id": "laughing_sound",
+            "zh": "笑声"
+          }
+        ],
+        "voice_timbre": [
+          {
+            "id": "child_timbre",
+            "zh": "儿童音色"
+          },
+          {
+            "id": "young_female_timbre",
+            "zh": "年轻女性音色"
+          },
+          {
+            "id": "young_male_timbre",
+            "zh": "年轻男性音色"
+          },
+          {
+            "id": "elderly_female_timbre",
+            "zh": "老年女性音色"
+          },
+          {
+            "id": "elderly_male_timbre",
+            "zh": "老年男性音色"
+          },
+          {
+            "id": "soft_timbre",
+            "zh": "柔和音色"
+          },
+          {
+            "id": "bright_timbre",
+            "zh": "明亮音色"
+          },
+          {
+            "id": "warm_timbre",
+            "zh": "温暖音色"
+          },
+          {
+            "id": "thin_timbre",
+            "zh": "偏薄音色"
+          },
+          {
+            "id": "thick_timbre",
+            "zh": "厚重音色"
+          },
+          {
+            "id": "hoarse_timbre",
+            "zh": "沙哑音色"
+          },
+          {
+            "id": "nasal_timbre",
+            "zh": "鼻音重"
+          },
+          {
+            "id": "broadcast_timbre",
+            "zh": "播音腔"
+          },
+          {
+            "id": "cute_timbre",
+            "zh": "可爱音色"
+          },
+          {
+            "id": "serious_timbre",
+            "zh": "严肃音色"
+          }
+        ],
+        "emotion_tone": [
+          {
+            "id": "calm",
+            "zh": "平静"
+          },
+          {
+            "id": "happy",
+            "zh": "开心"
+          },
+          {
+            "id": "sad",
+            "zh": "伤心"
+          },
+          {
+            "id": "angry",
+            "zh": "生气"
+          },
+          {
+            "id": "excited",
+            "zh": "兴奋"
+          },
+          {
+            "id": "nervous",
+            "zh": "紧张"
+          },
+          {
+            "id": "serious",
+            "zh": "严肃"
+          },
+          {
+            "id": "dramatic",
+            "zh": "戏剧化"
+          },
+          {
+            "id": "fearful",
+            "zh": "害怕"
+          },
+          {
+            "id": "surprised",
+            "zh": "惊讶"
+          },
+          {
+            "id": "crying_voice",
+            "zh": "哭腔"
+          },
+          {
+            "id": "choked_voice",
+            "zh": "哽咽声"
+          }
+        ]
+      }
+    },
+    "visual_setup": {
+      "zh": "画面与镜头",
+      "description": "包括景别、视角和镜头运动/转场，用于控制视频可见性与镜头语言。",
+      "subgroups": {
+        "shot_scale": [
+          {
+            "id": "close_up",
+            "zh": "近景"
+          },
+          {
+            "id": "medium_close_up",
+            "zh": "中近景"
+          },
+          {
+            "id": "medium_shot",
+            "zh": "中景"
+          },
+          {
+            "id": "full_body",
+            "zh": "全身"
+          },
+          {
+            "id": "wide_shot",
+            "zh": "远景"
+          }
+        ],
+        "view_angle": [
+          {
+            "id": "frontal",
+            "zh": "正面"
+          },
+          {
+            "id": "side_view",
+            "zh": "侧面"
+          },
+          {
+            "id": "back_view",
+            "zh": "背面"
+          },
+          {
+            "id": "low_angle",
+            "zh": "低机位"
+          },
+          {
+            "id": "high_angle",
+            "zh": "高机位"
+          }
+        ],
+        "camera_motion": [
+          {
+            "id": "static_camera",
+            "zh": "固定镜头"
+          },
+          {
+            "id": "pan",
+            "zh": "平移"
+          },
+          {
+            "id": "tilt",
+            "zh": "俯仰"
+          },
+          {
+            "id": "push_in",
+            "zh": "推近"
+          },
+          {
+            "id": "pull_out",
+            "zh": "拉远"
+          },
+          {
+            "id": "tracking",
+            "zh": "跟拍"
+          },
+          {
+            "id": "multi_shot_cut",
+            "zh": "多镜头切换"
+          }
+        ]
+      }
+    },
+    "interaction_action": {
+      "zh": "交互与动作",
+      "description": "包括人际交互模式与可见动作事件，是动作连续、说话顺序、动作同步等metric的重要来源。",
+      "subgroups": {
+        "human_interaction": [
+          {
+            "id": "single_monologue",
+            "zh": "单人独白"
+          },
+          {
+            "id": "two_person_dialogue",
+            "zh": "双人对话"
+          },
+          {
+            "id": "multi_person_discussion",
+            "zh": "多人讨论"
+          },
+          {
+            "id": "turn_taking",
+            "zh": "轮流说话"
+          },
+          {
+            "id": "interruption",
+            "zh": "插话"
+          },
+          {
+            "id": "overlap_speaking",
+            "zh": "重叠说话"
+          },
+          {
+            "id": "question_answer",
+            "zh": "问答"
+          },
+          {
+            "id": "silent_listener",
+            "zh": "一人说一人听"
+          }
+        ],
+        "visible_actions": [
+          {
+            "id": "speaking_to_camera",
+            "zh": "对镜说话"
+          },
+          {
+            "id": "reading_script",
+            "zh": "照稿朗读"
+          },
+          {
+            "id": "explaining",
+            "zh": "讲解"
+          },
+          {
+            "id": "announcing",
+            "zh": "播报"
+          },
+          {
+            "id": "singing_performance",
+            "zh": "演唱"
+          },
+          {
+            "id": "dancing_performance",
+            "zh": "跳舞表演"
+          },
+          {
+            "id": "acting_dialogue",
+            "zh": "台词表演"
+          },
+          {
+            "id": "crying_act",
+            "zh": "哭戏"
+          },
+          {
+            "id": "laughing_act",
+            "zh": "大笑表演"
+          },
+          {
+            "id": "catwalk",
+            "zh": "走秀"
+          },
+          {
+            "id": "walking",
+            "zh": "走路"
+          },
+          {
+            "id": "running",
+            "zh": "跑步"
+          },
+          {
+            "id": "turning_head",
+            "zh": "转头"
+          },
+          {
+            "id": "waving",
+            "zh": "挥手"
+          },
+          {
+            "id": "jumping",
+            "zh": "跳跃"
+          },
+          {
+            "id": "sitting_down",
+            "zh": "坐下"
+          },
+          {
+            "id": "standing_up",
+            "zh": "起身"
+          },
+          {
+            "id": "clapping",
+            "zh": "拍手"
+          },
+          {
+            "id": "drumming",
+            "zh": "击鼓"
+          },
+          {
+            "id": "opening_door",
+            "zh": "开门"
+          },
+          {
+            "id": "opening_can",
+            "zh": "开罐"
+          },
+          {
+            "id": "footsteps",
+            "zh": "脚步声"
+          },
+          {
+            "id": "knocking",
+            "zh": "敲击/敲门"
+          },
+          {
+            "id": "writing_on_board",
+            "zh": "板书"
+          },
+          {
+            "id": "pointing_to_screen",
+            "zh": "指向屏幕"
+          }
+        ]
+      }
+    },
+    "domain_object": {
+      "zh": "领域对象",
+      "description": "包括乐器、运动类型和其他关键对象，用于乐器音色、运动场景、动作同步和复杂场景构建。",
+      "subgroups": {
+        "instrument_type": [
+          {
+            "id": "piano",
+            "zh": "钢琴"
+          },
+          {
+            "id": "guitar",
+            "zh": "吉他"
+          },
+          {
+            "id": "violin",
+            "zh": "小提琴"
+          },
+          {
+            "id": "drum",
+            "zh": "鼓"
+          },
+          {
+            "id": "flute",
+            "zh": "长笛"
+          },
+          {
+            "id": "trumpet",
+            "zh": "小号"
+          },
+          {
+            "id": "saxophone",
+            "zh": "萨克斯"
+          },
+          {
+            "id": "cello",
+            "zh": "大提琴"
+          },
+          {
+            "id": "erhu",
+            "zh": "二胡"
+          },
+          {
+            "id": "guzheng",
+            "zh": "古筝"
+          },
+          {
+            "id": "microphone_only",
+            "zh": "仅持麦克风表演"
+          }
+        ],
+        "sport_type": [
+          {
+            "id": "football",
+            "zh": "足球"
+          },
+          {
+            "id": "basketball",
+            "zh": "篮球"
+          },
+          {
+            "id": "baseball",
+            "zh": "棒球"
+          },
+          {
+            "id": "tennis",
+            "zh": "网球"
+          },
+          {
+            "id": "badminton",
+            "zh": "羽毛球"
+          },
+          {
+            "id": "table_tennis",
+            "zh": "乒乓球"
+          },
+          {
+            "id": "running",
+            "zh": "跑步"
+          },
+          {
+            "id": "swimming",
+            "zh": "游泳"
+          },
+          {
+            "id": "volleyball",
+            "zh": "排球"
+          },
+          {
+            "id": "boxing",
+            "zh": "拳击"
+          }
+        ],
+        "other_objects": [
+          {
+            "id": "dog",
+            "zh": "狗"
+          },
+          {
+            "id": "cat",
+            "zh": "猫"
+          },
+          {
+            "id": "microphone",
+            "zh": "麦克风"
+          },
+          {
+            "id": "blackboard",
+            "zh": "黑板"
+          },
+          {
+            "id": "scoreboard",
+            "zh": "比分牌"
+          }
+        ]
+      }
+    },
+    "screen_text": {
+      "zh": "屏幕文字",
+      "description": "用于字幕一致性、标题、日期、比分牌等文字相关样本。",
+      "values": [
+        {
+          "id": "no_text",
+          "zh": "无文字"
+        },
+        {
+          "id": "subtitle",
+          "zh": "字幕"
+        },
+        {
+          "id": "title_text",
+          "zh": "标题"
+        },
+        {
+          "id": "corner_caption",
+          "zh": "角标"
+        },
+        {
+          "id": "news_banner",
+          "zh": "新闻条幅"
+        },
+        {
+          "id": "teaching_board_text",
+          "zh": "板书文字"
+        },
+        {
+          "id": "ppt_text",
+          "zh": "PPT文字"
+        },
+        {
+          "id": "scoreboard",
+          "zh": "比分牌文字"
+        },
+        {
+          "id": "on_screen_date",
+          "zh": "屏幕日期"
+        },
+        {
+          "id": "on_screen_name",
+          "zh": "屏幕姓名"
+        },
+        {
+          "id": "weather_temperature_text",
+          "zh": "天气温度文字"
+        },
+        {
+          "id": "sports_team_name",
+          "zh": "体育队名文字"
+        },
+        {
+          "id": "sports_score_text",
+          "zh": "体育比分文字"
+        }
+      ]
+    },
+    "style_era": {
+      "zh": "风格/时代",
+      "description": "用于角色风格、古装、未来设定、体裁风格等。",
+      "values": [
+        {
+          "id": "modern",
+          "zh": "现代"
+        },
+        {
+          "id": "historical",
+          "zh": "历史风格"
+        },
+        {
+          "id": "ancient_costume",
+          "zh": "古装风格"
+        },
+        {
+          "id": "formal_broadcast_style",
+          "zh": "正式播报风格"
+        },
+        {
+          "id": "casual_vlog_style",
+          "zh": "轻松vlog风格"
+        },
+        {
+          "id": "commercial_style",
+          "zh": "广告风格"
+        },
+        {
+          "id": "cinematic_style",
+          "zh": "影视感风格"
+        },
+        {
+          "id": "futuristic_style",
+          "zh": "未来风格"
+        },
+        {
+          "id": "sports_live_style",
+          "zh": "体育直播风格"
+        }
+      ]
+    },
+    "weather": {
+      "zh": "天气",
+      "description": "主要为户外和复杂场景样本提供额外环境约束。",
+      "values": [
+        {
+          "id": "sunny",
+          "zh": "晴天"
+        },
+        {
+          "id": "cloudy",
+          "zh": "阴天"
+        },
+        {
+          "id": "rainy",
+          "zh": "雨天"
+        },
+        {
+          "id": "stormy",
+          "zh": "暴风雨"
+        },
+        {
+          "id": "snowy",
+          "zh": "雪天"
+        },
+        {
+          "id": "windy",
+          "zh": "大风天"
+        },
+        {
+          "id": "foggy",
+          "zh": "雾天"
+        }
+      ]
+    },
+    "location_type": {
+      "zh": "室内外",
+      "description": "作为场景的补充属性。",
+      "values": [
+        {
+          "id": "indoor",
+          "zh": "室内"
+        },
+        {
+          "id": "outdoor",
+          "zh": "室外"
+        },
+        {
+          "id": "semi_outdoor",
+          "zh": "半室外"
+        }
+      ]
+    },
+    "recall_content_type": {
+      "zh": "文本召回内容类型",
+      "description": "用于定义 AT1_TextRecall 中需要被准确说出的关键信息类别，例如数字、日期、人名和指令内容。",
+      "used_for": [
+        "AT1_TextRecall"
+      ],
+      "values": [
+        {
+          "id": "digit_sequence",
+          "zh": "数字序列"
+        },
+        {
+          "id": "date_time",
+          "zh": "日期时间"
+        },
+        {
+          "id": "person_name",
+          "zh": "人名"
+        },
+        {
+          "id": "organization_name",
+          "zh": "机构名"
+        },
+        {
+          "id": "instruction_sentence",
+          "zh": "指令句"
+        },
+        {
+          "id": "news_sentence",
+          "zh": "新闻句子"
+        },
+        {
+          "id": "weather_sentence",
+          "zh": "天气播报句"
+        },
+        {
+          "id": "sports_score_sentence",
+          "zh": "体育比分句"
+        }
+      ]
+    },
+    "constraint_type": {
+      "zh": "约束类型",
+      "description": "用于标记复杂场景或高约束样本中的主要约束来源，帮助构建多条件组合 prompt。",
+      "used_for": [
+        "AVT2_ComplexScene",
+        "AVT4_HighConstraint"
+      ],
+      "values": [
+        {
+          "id": "role_constraint",
+          "zh": "身份约束"
+        },
+        {
+          "id": "language_constraint",
+          "zh": "语言约束"
+        },
+        {
+          "id": "scene_constraint",
+          "zh": "场景约束"
+        },
+        {
+          "id": "audio_constraint",
+          "zh": "音频约束"
+        },
+        {
+          "id": "screen_text_constraint",
+          "zh": "屏幕文字约束"
+        },
+        {
+          "id": "motion_constraint",
+          "zh": "动作约束"
+        },
+        {
+          "id": "multi_constraint_combination",
+          "zh": "多重组合约束"
+        }
+      ]
+    },
+    "occlusion_level": {
+      "zh": "遮挡程度",
+      "description": "用于描述人脸、嘴部或关键结构的可见程度，主要服务于身份稳定和 lip sync 等可见性敏感指标。",
+      "used_for": [
+        "V2_StructureStability",
+        "AV1_LipSync"
+      ],
+      "values": [
+        {
+          "id": "no_occlusion",
+          "zh": "无遮挡"
+        },
+        {
+          "id": "light_occlusion",
+          "zh": "轻微遮挡"
+        },
+        {
+          "id": "heavy_occlusion",
+          "zh": "明显遮挡"
+        }
+      ]
+    },
+    "speaker_pattern": {
+      "zh": "说话者模式",
+      "description": "用于定义单人、轮流、多人插话和重叠说话等说话者组织方式，服务于多人脚本和说话顺序相关指标。",
+      "used_for": [
+        "AV2_SpeakerOrder",
+        "AVT3_MultiSpeakerScript"
+      ],
+      "values": [
+        {
+          "id": "single_speaker",
+          "zh": "单人说话"
+        },
+        {
+          "id": "alternating_turns",
+          "zh": "轮流说话"
+        },
+        {
+          "id": "interruption_pattern",
+          "zh": "插话模式"
+        },
+        {
+          "id": "overlap_speaking",
+          "zh": "重叠说话"
+        },
+        {
+          "id": "silent_listener",
+          "zh": "一人说一人听"
+        }
+      ]
+    },
+    "subtitle_layout": {
+      "zh": "字幕布局",
+      "description": "用于定义字幕或屏幕文字在画面中的布局样式，服务于字幕一致性和屏幕文本相关样本。",
+      "used_for": [
+        "AVT1_SubtitleConsistency"
+      ],
+      "values": [
+        {
+          "id": "bottom_subtitle",
+          "zh": "底部字幕"
+        },
+        {
+          "id": "top_title",
+          "zh": "顶部标题"
+        },
+        {
+          "id": "lower_third_banner",
+          "zh": "下三分之一条幅"
+        },
+        {
+          "id": "corner_label",
+          "zh": "角标"
+        },
+        {
+          "id": "scoreboard_overlay",
+          "zh": "比分叠层"
+        }
+      ]
+    },
+    "focus_camera_test": {
+      "zh": "镜头专项测试开关",
+      "description": "用于显式标记当前样本是否进入镜头与转场专项测试池，便于与共享广覆盖样本区分。",
+      "used_for": [
+        "V3_CameraTransition"
+      ],
+      "values": [
+        {
+          "id": "enabled",
+          "zh": "启用"
+        },
+        {
+          "id": "disabled",
+          "zh": "不启用"
+        }
+      ]
+    },
+    "focus_special_audio_test": {
+      "zh": "特殊音频专项测试开关",
+      "description": "用于显式标记当前样本是否进入特殊音频专项测试池，便于与常规语音自然度样本区分。",
+      "used_for": [
+        "A3_SpecialAudio"
+      ],
+      "values": [
+        {
+          "id": "enabled",
+          "zh": "启用"
+        },
+        {
+          "id": "disabled",
+          "zh": "不启用"
+        }
+      ]
+    }
+  },
+  "example_shared_pool_for_A1_V1_AV1": {
+    "name": "single_visible_speaker_talking_pool",
+    "zh": "单人可见说话共享池",
+    "used_for": [
+      "A1_SpeechNaturalness",
+      "V1_IdentityConsistency",
+      "AV1_LipSync"
+    ],
+    "recommended_tags": {
+      "task_format": [
+        "talking",
+        "broadcast",
+        "teaching",
+        "vlog",
+        "news_report",
+        "weather_report",
+        "livestream"
+      ],
+      "role": [
+        "anchor",
+        "reporter",
+        "teacher",
+        "doctor",
+        "student",
+        "streamer",
+        "tourist_vlogger",
+        "customer_service",
+        "weather_presenter",
+        "interviewee",
+        "adult_male",
+        "adult_female",
+        "elderly",
+        "child"
+      ],
+      "scene": [
+        "studio",
+        "news_studio",
+        "weather_studio",
+        "classroom",
+        "office",
+        "home",
+        "livestream_room",
+        "interview_set",
+        "podcast_room",
+        "street",
+        "park",
+        "meeting_room"
+      ],
+      "language_profile.language": [
+        "zh",
+        "en",
+        "zh_en_mixed"
+      ],
+      "language_profile.speech_rate": [
+        "slow_speech",
+        "normal_speech",
+        "fast_speech"
+      ],
+      "language_profile.speaking_style": [
+        "soft_voice",
+        "normal_speech_style",
+        "loud_voice"
+      ],
+      "audio_profile.acoustic_condition": [
+        "clean_audio"
+      ],
+      "audio_profile.voice_timbre": [
+        "young_female_timbre",
+        "young_male_timbre",
+        "elderly_female_timbre",
+        "elderly_male_timbre",
+        "child_timbre",
+        "broadcast_timbre",
+        "soft_timbre",
+        "bright_timbre",
+        "warm_timbre"
+      ],
+      "audio_profile.emotion_tone": [
+        "calm",
+        "serious",
+        "happy",
+        "excited"
+      ],
+      "visual_setup.shot_scale": [
+        "close_up",
+        "medium_close_up",
+        "medium_shot"
+      ],
+      "visual_setup.view_angle": [
+        "frontal",
+        "side_view"
+      ],
+      "visual_setup.camera_motion": [
+        "static_camera",
+        "push_in",
+        "pan",
+        "tracking"
+      ],
+      "interaction_action.human_interaction": [
+        "single_monologue"
+      ],
+      "interaction_action.visible_actions": [
+        "speaking_to_camera",
+        "explaining",
+        "announcing",
+        "turning_head"
+      ]
+    },
+    "not_recommended_tags": [
+      "back_view",
+      "wide_shot",
+      "multi_shot_cut",
+      "heavy_occlusion",
+      "multi_speaker_overlap",
+      "behind_door",
+      "echo",
+      "thunder",
+      "rain",
+      "overlap_speaking",
+      "clapping",
+      "opening_door",
+      "drumming"
+    ]
+  }
+}

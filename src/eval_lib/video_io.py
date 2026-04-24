@@ -19,6 +19,14 @@ class PreparedMedia:
     audio_path: Path | None = None
     audio_sample_rate: int | None = None
 
+    @property
+    def has_audio(self) -> bool:
+        return self.audio_path is not None
+
+    @property
+    def has_video(self) -> bool:
+        return self.video_path is not None
+
 
 def resolve_video_base_dir(video_dir: Path | None, video_root: Path, video_model_name: str) -> Path:
     if video_dir is not None:
@@ -27,30 +35,40 @@ def resolve_video_base_dir(video_dir: Path | None, video_root: Path, video_model
 
 
 def resolve_video_path(video_base_dir: Path, sample: dict) -> Path:
-    candidate_names: list[str] = []
+    candidate_paths: list[Path] = []
+
+    video_path = sample.get("video_path")
+    if isinstance(video_path, str) and video_path.strip():
+        declared_path = Path(video_path.strip())
+        if declared_path.is_absolute():
+            candidate_paths.append(declared_path)
+        else:
+            candidate_paths.append(video_base_dir / declared_path)
 
     video_name = sample.get("video_name")
     if isinstance(video_name, str) and video_name.strip():
-        candidate_names.append(Path(video_name).name)
+        candidate_paths.append(video_base_dir / Path(video_name).name)
 
     fallback_stem = f"{sample['metric']}_{sample['id']}"
-    candidate_names.extend([f"{fallback_stem}.mp4", f"{fallback_stem}.MP4"])
+    candidate_paths.extend([video_base_dir / f"{fallback_stem}.mp4", video_base_dir / f"{fallback_stem}.MP4"])
 
-    seen: set[str] = set()
-    for name in candidate_names:
-        if name in seen:
+    seen: set[Path] = set()
+    for candidate in candidate_paths:
+        if candidate in seen:
             continue
-        seen.add(name)
-        candidate = video_base_dir / name
+        seen.add(candidate)
         if candidate.exists():
             return candidate
 
-    return video_base_dir / candidate_names[0]
+    return candidate_paths[0]
 
 
 def get_sample_input_modality(sample: dict) -> str:
-    if sample.get("dimension") == "A":
+    dimension = sample.get("dimension")
+    if dimension in {"A", "AT"}:
         return "audio"
+    if dimension in {"AV", "AVT"}:
+        return "audio_video"
     return "video"
 
 
@@ -97,6 +115,17 @@ def prepare_sample_media(
         return PreparedMedia(
             modality="audio",
             video_path=None,
+            audio_path=audio_path,
+            audio_sample_rate=DEFAULT_AUDIO_SR,
+        )
+
+    if modality == "audio_video":
+        if tmp_audio_dir is None:
+            raise RuntimeError("tmp_audio_dir is required for audio-video evaluation.")
+        audio_path = prepare_audio_path(sample, video_path, tmp_audio_dir, sr=DEFAULT_AUDIO_SR)
+        return PreparedMedia(
+            modality="audio_video",
+            video_path=video_path,
             audio_path=audio_path,
             audio_sample_rate=DEFAULT_AUDIO_SR,
         )

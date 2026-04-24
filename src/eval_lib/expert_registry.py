@@ -19,15 +19,15 @@ class ExpertRegistration:
 
 
 DEFAULT_EXPERT_REGISTRY: dict[str, tuple[ExpertRegistration, ...]] = {
-    "A_Special_Audio": (ExpertRegistration(name="dnsmos", runner=evaluate_dnsmos),),
-    "A_Speech_Naturalness_Artifact": (
+    "A3_SpecialAudio": (ExpertRegistration(name="dnsmos", runner=evaluate_dnsmos),),
+    "A1_SpeechNaturalness": (
         ExpertRegistration(
             name="a_speech_naturalness_artifact_pipeline",
             runner=evaluate_a_speech_naturalness_artifact,
         ),
     ),
-    "A_Timbre_Correctness": (ExpertRegistration(name="dnsmos", runner=evaluate_dnsmos),),
-    "V_Identity_Consistency": (
+    "A2_TimbreCorrectness": (ExpertRegistration(name="dnsmos", runner=evaluate_dnsmos),),
+    "V1_IdentityConsistency": (
         ExpertRegistration(
             name="insightface_identity_consistency",
             runner=evaluate_v_identity_consistency,
