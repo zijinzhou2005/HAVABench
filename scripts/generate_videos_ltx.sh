@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+if [ -z "${BASH_VERSION:-}" ]; then
+  exec bash "$0" "$@"
+fi
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -40,11 +43,11 @@ RETRY_SLEEP="${RETRY_SLEEP:-10}"
 # live elsewhere. These are used by the direct Python module runner.
 CHECKPOINT_ROOT="${CHECKPOINT_ROOT:-$LTX_DIR/checkpoints}"
 CHECKPOINT_PATH="${CHECKPOINT_PATH:-${CHECKPOINT_ROOT}/ltx-2.3-22b-dev.safetensors}"
-DISTILLED_LORA_PATH="${DISTILLED_LORA_PATH:-${CHECKPOINT_ROOT}/ltx-2.3-22b-distilled-lora-384-1.1.safetensors}"
-DISTILLED_LORA_STRENGTH="${DISTILLED_LORA_STRENGTH:-1.0}"
+DISTILLED_LORA_PATH="${DISTILLED_LORA_PATH:-${CHECKPOINT_ROOT}/ltx-2.3-22b-distilled-lora-384.safetensors}"
+DISTILLED_LORA_STRENGTH="${DISTILLED_LORA_STRENGTH:-0.8}"
 DISTILLED_CHECKPOINT_PATH="${DISTILLED_CHECKPOINT_PATH:-${CHECKPOINT_ROOT}/ltx-2.3-22b-distilled-1.1.safetensors}"
-SPATIAL_UPSAMPLER_PATH="${SPATIAL_UPSAMPLER_PATH:-${CHECKPOINT_ROOT}/ltx-2.3-spatial-upscaler-x2-1.1.safetensors}"
-GEMMA_ROOT="${GEMMA_ROOT:-${CHECKPOINT_ROOT}/gemma-3-12b-it-qat-q4_0-unquantized}"
+SPATIAL_UPSAMPLER_PATH="${SPATIAL_UPSAMPLER_PATH:-${CHECKPOINT_ROOT}/ltx-2.3-spatial-upscaler-x2-1.0.safetensors}"
+GEMMA_ROOT="${GEMMA_ROOT:-${CHECKPOINT_ROOT}/gemma}"
 ENHANCE_PROMPT="${ENHANCE_PROMPT:-0}"
 USE_FP8_CAST="${USE_FP8_CAST:-0}"
 QUANTIZATION="${QUANTIZATION:-}"
