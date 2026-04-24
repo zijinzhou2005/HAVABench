@@ -16,7 +16,7 @@ IDS="${IDS:-}"
 START_ID="${START_ID:-}"
 END_ID="${END_ID:-}"
 LIMIT="${LIMIT:-}"
-SECONDS="${SECONDS:-8}"
+VIDEO_SECONDS="${VIDEO_SECONDS:-8}"
 GPUS_PER_NODE="${GPUS_PER_NODE:-1}"
 CP_SIZE="${CP_SIZE:-1}"
 MASTER_PORT="${MASTER_PORT:-6013}"
@@ -44,7 +44,7 @@ args=(
   --output-root "$OUTPUT_ROOT"
   --image-root "$IMAGE_ROOT"
   --profile "$PROFILE"
-  --seconds "$SECONDS"
+  --seconds "$VIDEO_SECONDS"
   --missing-image-policy "$MISSING_IMAGE_POLICY"
 )
 

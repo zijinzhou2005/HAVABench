@@ -27,7 +27,7 @@ These are not normal generation commands. They rewrite JSON metadata and should 
 
 ## daVinci-MagiHuman Parallel Modes
 
-Default mode uses simple 8-GPU data parallel generation: 8 independent workers, one model per GPU, one shard of samples per worker. It also defaults to `PROFILE=sr_1080p` and `SECONDS=8`.
+Default mode uses simple 8-GPU data parallel generation: 8 independent workers, one model per GPU, one shard of samples per worker. It also defaults to `PROFILE=sr_1080p` and `VIDEO_SECONDS=8`.
 
 The default is equivalent to:
 

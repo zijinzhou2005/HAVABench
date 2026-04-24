@@ -278,7 +278,8 @@ def run_controller(args: argparse.Namespace, passthrough_args: list[str]) -> int
     tmp_root = resolve_from_repo(args.tmp_root) if args.tmp_root else resolve_from_repo(args.output_root) / "_davinci_tmp"
     job_dir = tmp_root / "jobs"
     job_dir.mkdir(parents=True, exist_ok=True)
-    job_file = job_dir / f"davinci_jobs_{int(time.time())}.json"
+    shard_suffix = f"shard{args.shard_index}-of-{args.num_shards}"
+    job_file = job_dir / f"davinci_jobs_{shard_suffix}_{os.getpid()}_{time.time_ns()}.json"
     job_file.write_text(json.dumps({"jobs": jobs}, ensure_ascii=False, indent=2), encoding="utf-8")
 
     env = build_launch_env(args, davinci_dir)
@@ -326,6 +327,15 @@ def run_worker(args: argparse.Namespace) -> int:
     pipeline = MagiPipeline(model, config.evaluation_config)
     jobs = json.loads(Path(args.job_file).read_text(encoding="utf-8"))["jobs"]
     print_rank_0(f"Loaded {len(jobs)} HAVABench generation job(s).")
+
+    # daVinci writes intermediate wav/mp4 files in the current working directory
+    # using prompt-prefix names. Isolate each data-parallel worker to prevent
+    # concurrent workers from corrupting each other's temporary media files.
+    worker_cwd = Path(args.job_file).resolve().parent.parent / "worker_cwd" / Path(args.job_file).stem
+    if is_writer_rank():
+        worker_cwd.mkdir(parents=True, exist_ok=True)
+    barrier()
+    os.chdir(worker_cwd)
 
     for index, job in enumerate(jobs, start=1):
         target_path = Path(job["target_path"])
