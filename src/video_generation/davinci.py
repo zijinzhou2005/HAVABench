@@ -210,7 +210,12 @@ def build_launch_env(args: argparse.Namespace, davinci_dir: Path) -> dict[str, s
     return env
 
 
-def build_torchrun_command(args: argparse.Namespace, job_file: Path, config_path: Path) -> list[str]:
+def build_torchrun_command(
+    args: argparse.Namespace,
+    job_file: Path,
+    config_path: Path,
+    passthrough_args: list[str],
+) -> list[str]:
     cmd = [
         args.python_bin,
         "-m",
@@ -228,6 +233,7 @@ def build_torchrun_command(args: argparse.Namespace, job_file: Path, config_path
         str(resolve_from_repo(args.davinci_dir)),
         "--config-load-path",
         str(config_path),
+        *passthrough_args,
         "--engine_config.cp_size",
         str(args.cp_size),
     ]
@@ -244,7 +250,7 @@ def build_torchrun_command(args: argparse.Namespace, job_file: Path, config_path
     return shlex.split(args.launch_prefix) + cmd if args.launch_prefix else cmd
 
 
-def run_controller(args: argparse.Namespace) -> int:
+def run_controller(args: argparse.Namespace, passthrough_args: list[str]) -> int:
     profile_defaults = PROFILE_DEFAULTS[args.profile]
     for key, value in profile_defaults.items():
         if getattr(args, key) is None:
@@ -276,7 +282,7 @@ def run_controller(args: argparse.Namespace) -> int:
     job_file.write_text(json.dumps({"jobs": jobs}, ensure_ascii=False, indent=2), encoding="utf-8")
 
     env = build_launch_env(args, davinci_dir)
-    cmd = build_torchrun_command(args, job_file, config_path)
+    cmd = build_torchrun_command(args, job_file, config_path, passthrough_args)
     print("[Run] " + " ".join(shlex.quote(part) for part in cmd))
     return subprocess.run(cmd, cwd=davinci_dir, env=env, check=False).returncode
 
@@ -425,12 +431,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> int:
     parser = build_parser()
-    args, _ = parser.parse_known_args()
+    args, passthrough_args = parser.parse_known_args()
     if args.worker:
         if not args.job_file:
             parser.error("--worker requires --job-file")
         return run_worker(args)
-    return run_controller(args)
+    return run_controller(args, passthrough_args)
 
 
 if __name__ == "__main__":

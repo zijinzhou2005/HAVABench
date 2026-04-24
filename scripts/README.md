@@ -44,3 +44,11 @@ PARALLEL_WORKERS=1 bash scripts/generate_videos_davinci.sh
 ```
 
 If you need daVinci's original multi-GPU distributed mode instead of data parallelism, set `PARALLEL_WORKERS=1` and then configure `GPUS_PER_NODE` and `CP_SIZE`.
+
+The daVinci example configs contain checkpoint placeholders such as `/path/to/checkpoints/base`. Set checkpoint paths before running:
+
+```bash
+CHECKPOINT_ROOT=/path/to/checkpoints bash scripts/generate_videos_davinci.sh
+```
+
+or override individual paths such as `BASE_CHECKPOINT`, `AUDIO_MODEL_PATH`, `TEXT_MODEL_PATH`, `VAE_MODEL_PATH`, `TURBO_VAE_CONFIG`, `TURBO_VAE_CKPT`, and `SR_1080P_CHECKPOINT`.

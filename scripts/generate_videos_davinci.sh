@@ -11,6 +11,7 @@ DAVINCI_DIR="${DAVINCI_MAGIHUMAN_DIR:-/inspire/hdd/project/qproject-fundationmod
 OUTPUT_ROOT="${OUTPUT_ROOT:-data/videos/magi}"
 IMAGE_ROOT="${IMAGE_ROOT:-data/image}"
 PROFILE="${PROFILE:-base}"
+CONFIG_PATH="${CONFIG_PATH:-}"
 IDS="${IDS:-}"
 START_ID="${START_ID:-}"
 END_ID="${END_ID:-}"
@@ -23,6 +24,20 @@ MISSING_IMAGE_POLICY="${MISSING_IMAGE_POLICY:-error}"
 PARALLEL_WORKERS="${PARALLEL_WORKERS:-8}"
 GPU_IDS="${GPU_IDS:-0,1,2,3,4,5,6,7}"
 
+# daVinci example configs contain /path/to/checkpoints placeholders.
+# Set CHECKPOINT_ROOT to the directory that contains base/, distill/,
+# stable-audio-open-1.0/, t5gemma-9b-9b-ul2/, Wan2.2-TI2V-5B/, etc.
+CHECKPOINT_ROOT="${CHECKPOINT_ROOT:-}"
+BASE_CHECKPOINT="${BASE_CHECKPOINT:-${CHECKPOINT_ROOT:+$CHECKPOINT_ROOT/base}}"
+DISTILL_CHECKPOINT="${DISTILL_CHECKPOINT:-${CHECKPOINT_ROOT:+$CHECKPOINT_ROOT/distill}}"
+AUDIO_MODEL_PATH="${AUDIO_MODEL_PATH:-${CHECKPOINT_ROOT:+$CHECKPOINT_ROOT/stable-audio-open-1.0}}"
+TEXT_MODEL_PATH="${TEXT_MODEL_PATH:-${CHECKPOINT_ROOT:+$CHECKPOINT_ROOT/t5gemma-9b-9b-ul2}}"
+VAE_MODEL_PATH="${VAE_MODEL_PATH:-${CHECKPOINT_ROOT:+$CHECKPOINT_ROOT/Wan2.2-TI2V-5B}}"
+TURBO_VAE_CONFIG="${TURBO_VAE_CONFIG:-${CHECKPOINT_ROOT:+$CHECKPOINT_ROOT/turbo_vae/TurboV3-Wan22-TinyShallow_7_7.json}}"
+TURBO_VAE_CKPT="${TURBO_VAE_CKPT:-${CHECKPOINT_ROOT:+$CHECKPOINT_ROOT/turbo_vae/checkpoint-340000.ckpt}}"
+SR_540P_CHECKPOINT="${SR_540P_CHECKPOINT:-${CHECKPOINT_ROOT:+$CHECKPOINT_ROOT/540p_sr}}"
+SR_1080P_CHECKPOINT="${SR_1080P_CHECKPOINT:-${CHECKPOINT_ROOT:+$CHECKPOINT_ROOT/1080p_sr}}"
+
 args=(
   --prompt-json "$PROMPT_JSON"
   --davinci-dir "$DAVINCI_DIR"
@@ -32,6 +47,45 @@ args=(
   --seconds "$SECONDS"
   --missing-image-policy "$MISSING_IMAGE_POLICY"
 )
+
+if [[ -n "$CONFIG_PATH" ]]; then
+  args+=(--config-path "$CONFIG_PATH")
+fi
+
+case "$PROFILE" in
+  distill)
+    if [[ -n "$DISTILL_CHECKPOINT" ]]; then
+      args+=(--engine_config.load "$DISTILL_CHECKPOINT")
+    fi
+    ;;
+  *)
+    if [[ -n "$BASE_CHECKPOINT" ]]; then
+      args+=(--engine_config.load "$BASE_CHECKPOINT")
+    fi
+    ;;
+esac
+
+if [[ -n "$AUDIO_MODEL_PATH" ]]; then
+  args+=(--evaluation_config.audio_model_path "$AUDIO_MODEL_PATH")
+fi
+if [[ -n "$TEXT_MODEL_PATH" ]]; then
+  args+=(--evaluation_config.txt_model_path "$TEXT_MODEL_PATH")
+fi
+if [[ -n "$VAE_MODEL_PATH" ]]; then
+  args+=(--evaluation_config.vae_model_path "$VAE_MODEL_PATH")
+fi
+if [[ -n "$TURBO_VAE_CONFIG" ]]; then
+  args+=(--evaluation_config.student_config_path "$TURBO_VAE_CONFIG")
+fi
+if [[ -n "$TURBO_VAE_CKPT" ]]; then
+  args+=(--evaluation_config.student_ckpt_path "$TURBO_VAE_CKPT")
+fi
+if [[ "$PROFILE" == "sr_540p" && -n "$SR_540P_CHECKPOINT" ]]; then
+  args+=(--evaluation_config.sr_model_path "$SR_540P_CHECKPOINT")
+fi
+if [[ "$PROFILE" == "sr_1080p" && -n "$SR_1080P_CHECKPOINT" ]]; then
+  args+=(--evaluation_config.sr_model_path "$SR_1080P_CHECKPOINT")
+fi
 
 if [[ -n "$IDS" ]]; then
   args+=(--ids "$IDS")
