@@ -12,7 +12,9 @@ from typing import Any
 
 
 DEFAULT_PROMPT_JSON = Path("data/prompts/A/A1_SpeechNaturalness.json")
-DEFAULT_LTX_DIR = Path(os.getenv("LTX_DIR", "/home/chatgpt9/repos/magi/LTX-2"))
+DEFAULT_LTX_DIR = Path(
+    os.getenv("LTX_DIR", "/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/LTX-2")
+)
 DEFAULT_VIDEO_MODEL_NAME = "ltx23"
 DEFAULT_PIPELINE_MODULE = "ltx_pipelines.ti2vid_two_stages"
 
