@@ -4,6 +4,7 @@ VBench/
 models/
 
 # Generated model artifacts and benchmark outputs.
+data/image/
 data/videos/
 outputs/
 
