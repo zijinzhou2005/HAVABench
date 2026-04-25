@@ -150,6 +150,16 @@ def selected_jobs(samples: list[dict[str, Any]], args: argparse.Namespace) -> li
         jobs.append(sample)
     if args.limit is not None:
         jobs = jobs[: args.limit]
+    if args.num_shards < 1:
+        raise ValueError("--num-shards must be >= 1")
+    if args.shard_index < 0 or args.shard_index >= args.num_shards:
+        raise ValueError("--shard-index must satisfy 0 <= shard_index < num_shards")
+    if args.num_shards > 1:
+        jobs = [
+            sample
+            for position, sample in enumerate(jobs)
+            if position % args.num_shards == args.shard_index
+        ]
     return jobs
 
 
@@ -560,6 +570,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--no-convert-png", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument("--num-shards", type=int, default=int(os.getenv("NUM_SHARDS", "1")))
+    parser.add_argument("--shard-index", type=int, default=int(os.getenv("SHARD_INDEX", "0")))
     return parser
 
 
