@@ -76,6 +76,13 @@ outputs/<video_model_name>/<judge_label>/<targets>/<run_name>/
 
 If `--run-name` is not given, `run_name` defaults to a timestamp.
 
+## Prompt And Generation Workflow
+
+For prompt JSON requirements, TI2V reference image generation, media path rules, and handoff notes for continuing prompt creation, see:
+
+- [docs/prompt_and_image_workflow.md](docs/prompt_and_image_workflow.md)
+- [scripts/README.md](scripts/README.md)
+
 ## More Details
 
 See [ENVIRONMENT.md](/home/chatgpt9/repos/Benchmark/HAVABench/ENVIRONMENT.md) for the fuller environment note.

@@ -17,6 +17,8 @@ Rules:
 - `serve_qwen3_omni_vllm.sh`: launch Qwen3-Omni with vLLM for MLLM judging.
 - `check_qwen_omni_vllm.sh`: sanity-check a Qwen-Omni vLLM endpoint.
 
+For the full prompt JSON contract, image prompt requirements, and image generation workflow, see [`docs/prompt_and_image_workflow.md`](../docs/prompt_and_image_workflow.md).
+
 ## Maintenance Entrypoints
 
 These are not normal generation commands. They rewrite JSON metadata and should be used only when the prompt schema or metric naming rules change.
