@@ -42,3 +42,21 @@ def weighted_average_100(values: dict[str, float | None], weights: dict[str, flo
     if total_weight <= 0:
         return None
     return weighted_total / total_weight
+
+
+def weighted_average_available_100(
+    values: dict[str, float | None],
+    weights: dict[str, float],
+) -> float | None:
+    weighted_total = 0.0
+    total_weight = 0.0
+    for key, weight in weights.items():
+        value = values.get(key)
+        if value is None:
+            continue
+        weighted_total += float(value) * float(weight)
+        total_weight += float(weight)
+
+    if total_weight <= 0:
+        return None
+    return weighted_total / total_weight

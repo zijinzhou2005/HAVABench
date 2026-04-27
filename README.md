@@ -8,30 +8,29 @@ Recommended Python:
 
 - `Python 3.10`
 
-Install base packages first:
+For local MLLM judging with vLLM, install vLLM first, then the HAVABench base
+packages. This avoids downgrading the `numpy` / `numba` stack required by vLLM.
 
 ```bash
+python -m pip install vllm
 python -m pip install -r requirements.txt
 ```
 
-Then install the GPU torch stack.
-
-Default recommendation for this repo:
+For a non-vLLM expert-only environment, use the legacy file and install the torch
+stack manually:
 
 ```bash
+python -m pip install -r requirements-legacy-expert.txt
 python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
 python -m pip install torchmetrics==1.7.3
 ```
 
-This uses the official PyTorch CUDA 12.8 wheels for `torch 2.8.0`.
-If your cloud image is tied to another CUDA 12.x variant, switch the wheel
-index accordingly.
-
-`requirements.txt` already includes the non-torch expert stack for:
+`requirements.txt` includes the vLLM-compatible runtime for:
 
 - `NISQA` / `NISQA-TTS`
 - `InsightFace` / `ArcFace`-style face identity scoring
 - `onnxruntime-gpu` for CUDA 12.x inference
+- `torchmetrics` for DNSMOS
 
 ## Expert Assets
 
@@ -75,6 +74,35 @@ outputs/<video_model_name>/<judge_label>/<targets>/<run_name>/
 ```
 
 If `--run-name` is not given, `run_name` defaults to a timestamp.
+
+Run A1 speech-naturalness expert scoring with DNSMOS and NISQA/NISQA-TTS:
+
+```bash
+python src/evaluate.py \
+  --target A1_SpeechNaturalness \
+  --video-model-name <generated_video_model_folder> \
+  --run-expert \
+  --no-run-mllm
+```
+
+A1 expert scoring is fault-tolerant: if NISQA assets are not ready, the run records
+the NISQA error and still tries DNSMOS. `--no-auto-download-experts` disables
+automatic NISQA asset download.
+
+Run MLLM judging with OpenAI-compatible vLLM endpoints. Each sample sends all
+`Q1`-`Q5` questions together in one request:
+
+```bash
+MLLM_BASE_URLS=http://127.0.0.1:8901,http://127.0.0.1:8902 \
+MLLM_MODEL=minicpm-o-4_5 \
+python src/evaluate.py \
+  --target AV1_LipSync \
+  --video-model-name <generated_video_model_folder> \
+  --run-mllm \
+  --mllm-workers 2
+```
+
+For 1-8 GPU data-parallel MiniCPM-o serving, see `scripts/serve_minicpm_o_vllm.sh`.
 
 ## Prompt And Generation Workflow
 

@@ -134,7 +134,7 @@ def load_samples(prompt_specs: list[PromptSpec]) -> list[dict]:
                 "video_path": item.get("video_path"),
                 "video_name": item.get("video_name") or f"{spec.metric}_{sample_id}.mp4",
                 "questions": extract_questions(item),
-                "judge_input_modality": "audio" if spec.dimension == "A" else "video",
+                "judge_input_modality": get_judge_input_modality(spec.dimension),
                 "generation_mode": item.get("generation_mode"),
                 "image_path": item.get("image_path"),
                 "image_prompt": item.get("image_prompt"),
@@ -145,3 +145,19 @@ def load_samples(prompt_specs: list[PromptSpec]) -> list[dict]:
             samples.append(sample)
 
     return samples
+
+
+def get_judge_input_modality(dimension: str) -> str:
+    if dimension == "A":
+        return "audio"
+    if dimension == "V":
+        return "video"
+    if dimension == "AV":
+        return "audio_video"
+    if dimension == "AT":
+        return "audio_prompt_text"
+    if dimension == "VT":
+        return "video_prompt_text"
+    if dimension == "AVT":
+        return "audio_video_prompt_text"
+    return "unknown"

@@ -13,11 +13,33 @@ Rules:
 
 - `generate_videos_davinci.sh`: generate videos from prompt JSON with daVinci-MagiHuman.
 - `generate_videos_ltx.sh`: generate videos from prompt JSON with LTX-2 two-stage.
+- `generate_videos_mova.sh`: generate videos from prompt JSON with MOVA.
 - `generate_images_gemini.sh`: generate TI2V reference images from prompt JSON through a Gemini/OpenAI-compatible API.
 - `serve_qwen3_omni_vllm.sh`: launch Qwen3-Omni with vLLM for MLLM judging.
+- `serve_minicpm_o_vllm.sh`: launch MiniCPM-o style vLLM workers in simple 1-8 GPU data parallel mode.
 - `check_qwen_omni_vllm.sh`: sanity-check a Qwen-Omni vLLM endpoint.
 
 For the full prompt JSON contract, image prompt requirements, and image generation workflow, see [`docs/prompt_and_image_workflow.md`](../docs/prompt_and_image_workflow.md).
+
+## Prompt Fields And Overwrite Defaults
+
+Current prompt JSON files keep one neutral `prompt` plus model-specific prompt fields. Video generation scripts use the model-specific field by default:
+
+- daVinci-MagiHuman: `PROMPT_FIELD=prompt_magi`
+- MOVA: `PROMPT_FIELD=prompt_mova`
+- LTX-2: `PROMPT_FIELD=prompt_ltx`
+
+All video generation scripts default to `OVERWRITE=1`, so rerunning on the server replaces existing videos at the same `video_path`. To skip existing outputs instead:
+
+```bash
+OVERWRITE=0 bash scripts/generate_videos_ltx.sh
+```
+
+Prompt JSON defaults to `data/prompts/A/A1_SpeechNaturalness.json`. Override it per metric:
+
+```bash
+PROMPT_JSON=data/prompts/A/A2_TimbreCorrectness.json bash scripts/generate_videos_ltx.sh
+```
 
 ## Maintenance Entrypoints
 
@@ -108,3 +130,70 @@ If your LTX checkout is not at `/inspire/hdd/project/qproject-fundationmodel/pub
 ```bash
 LTX_DIR=/path/to/LTX-2 bash scripts/generate_videos_ltx.sh
 ```
+
+## MOVA Generation
+
+MOVA requires a reference image even for T2V-style samples. The wrapper handles this automatically:
+
+- `generation_mode=t2v`: uses a white reference image.
+- `generation_mode=ti2v`: uses `sample.image_path` under `IMAGE_ROOT`.
+- Missing TI2V image with the default `MISSING_IMAGE_POLICY=default`: falls back to the white reference image.
+
+The default white image path is:
+
+```text
+data/image/_mova_white_ref.png
+```
+
+If it does not exist, the wrapper creates it automatically. Since `data/image/` is ignored by git, this generated helper image is not uploaded.
+
+Default MOVA command:
+
+```bash
+PROMPT_JSON=data/prompts/A/A2_TimbreCorrectness.json bash scripts/generate_videos_mova.sh
+```
+
+## MLLM vLLM Data Parallel Serving
+
+`src/evaluate.py` sends all `Q1`-`Q5` questions for one sample in a single request. For throughput, run multiple independent vLLM servers and pass their base URLs to evaluation.
+
+MiniCPM-o 4.5 style 8-GPU data parallel serving:
+
+```bash
+PARALLEL_WORKERS=8 GPU_IDS=0,1,2,3,4,5,6,7 bash scripts/serve_minicpm_o_vllm.sh
+```
+
+Single-GPU serving needs no exports:
+
+```bash
+bash scripts/serve_minicpm_o_vllm.sh
+```
+
+By default, MiniCPM and vLLM caches are stored inside the repository:
+
+```text
+models/MLLM/huggingface/
+models/MLLM/huggingface/hub/
+models/MLLM/vllm/
+```
+
+The script starts one vLLM process per GPU and prints:
+
+```bash
+export MLLM_BASE_URLS=http://127.0.0.1:8901,http://127.0.0.1:8902,...
+export MLLM_MODEL=minicpm-o-4_5
+```
+
+Then run evaluation with concurrent MLLM requests:
+
+```bash
+MLLM_BASE_URLS=http://127.0.0.1:8901,http://127.0.0.1:8902 \
+MLLM_MODEL=minicpm-o-4_5 \
+python3 src/evaluate.py \
+  --target AV1_LipSync \
+  --video-model-name ltx23 \
+  --run-mllm \
+  --mllm-workers 2
+```
+
+If `--mllm-workers` is `0`, evaluation uses one worker per configured endpoint.

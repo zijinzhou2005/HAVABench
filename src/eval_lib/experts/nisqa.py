@@ -135,7 +135,11 @@ def get_nisqa_config(
     need_quality: bool = False,
     need_tts: bool = False,
 ) -> NISQARuntimeConfig:
-    config_map = prepare_nisqa_runtime_config(runtime.get("nisqa"))
+    raw_config = runtime.get("nisqa")
+    if isinstance(raw_config, dict) and raw_config.get("prepare_status") == "error":
+        raise RuntimeError(str(raw_config.get("prepare_error") or "NISQA asset preparation failed."))
+
+    config_map = prepare_nisqa_runtime_config(raw_config)
     if not isinstance(config_map, dict):
         raise RuntimeError("NISQA runtime config is missing.")
 

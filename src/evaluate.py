@@ -4,6 +4,8 @@ import argparse
 import os
 import platform
 import sys
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -89,34 +91,45 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         "--run-mllm",
         action=argparse.BooleanOptionalAction,
         default=False,
-        help="Whether to run the Qwen3-Omni MLLM evaluator. Default: disabled",
+        help="Whether to run the OpenAI-compatible MLLM evaluator. Default: disabled",
     )
     parser.add_argument(
         "--mllm-base-url",
-        default=os.getenv("QWEN_BASE_URL"),
-        help="Base URL for the user-hosted Qwen3-Omni endpoint. Default: $QWEN_BASE_URL",
+        default=os.getenv("MLLM_BASE_URL", os.getenv("QWEN_BASE_URL")),
+        help=(
+            "Base URL for one OpenAI-compatible MLLM endpoint. Can also be comma-separated. "
+            "Default: $MLLM_BASE_URL or $QWEN_BASE_URL"
+        ),
+    )
+    parser.add_argument(
+        "--mllm-base-urls",
+        action="append",
+        help=(
+            "Comma-separated MLLM endpoint base URLs. Repeatable. "
+            "Default: $MLLM_BASE_URLS or $QWEN_BASE_URLS"
+        ),
     )
     parser.add_argument(
         "--mllm-model",
-        default=os.getenv("QWEN_MODEL", DEFAULT_MLLM_MODEL),
+        default=os.getenv("MLLM_MODEL", os.getenv("QWEN_MODEL", DEFAULT_MLLM_MODEL)),
         help=(
-            "Judge model name sent to the endpoint. Default: $QWEN_MODEL or "
+            "Judge model name sent to the endpoint. Default: $MLLM_MODEL, $QWEN_MODEL, or "
             "Qwen/Qwen3-Omni-30B-A3B-Thinking"
         ),
     )
     parser.add_argument(
         "--mllm-api-format",
         choices=("openai_chat", "judge_http"),
-        default=os.getenv("QWEN_API_FORMAT", "openai_chat"),
+        default=os.getenv("MLLM_API_FORMAT", os.getenv("QWEN_API_FORMAT", "openai_chat")),
         help=(
             "MLLM API format. Use openai_chat for vLLM/OpenAI-compatible "
             "/v1/chat/completions, or judge_http for the legacy HAVABench /judge wrapper. "
-            "Default: $QWEN_API_FORMAT or openai_chat"
+            "Default: $MLLM_API_FORMAT, $QWEN_API_FORMAT, or openai_chat"
         ),
     )
     parser.add_argument(
         "--mllm-endpoint-path",
-        default=os.getenv("QWEN_ENDPOINT_PATH"),
+        default=os.getenv("MLLM_ENDPOINT_PATH", os.getenv("QWEN_ENDPOINT_PATH")),
         help=(
             "Endpoint path under --mllm-base-url. Default: /v1/chat/completions "
             "for openai_chat, /judge for judge_http."
@@ -125,26 +138,35 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
     parser.add_argument(
         "--mllm-timeout-sec",
         type=int,
-        default=int(os.getenv("QWEN_TIMEOUT_SEC", "300")),
-        help="Timeout for one Qwen3-Omni HTTP request. Default: 300",
+        default=int(os.getenv("MLLM_TIMEOUT_SEC", os.getenv("QWEN_TIMEOUT_SEC", "300"))),
+        help="Timeout for one MLLM HTTP request. Default: 300",
     )
     parser.add_argument(
         "--mllm-max-tokens",
         type=int,
-        default=int(os.getenv("QWEN_MAX_TOKENS", "2048")),
+        default=int(os.getenv("MLLM_MAX_TOKENS", os.getenv("QWEN_MAX_TOKENS", "2048"))),
         help="Maximum text tokens for one MLLM judge response. Default: 2048",
     )
     parser.add_argument(
         "--mllm-temperature",
         type=float,
-        default=float(os.getenv("QWEN_TEMPERATURE", "0")),
+        default=float(os.getenv("MLLM_TEMPERATURE", os.getenv("QWEN_TEMPERATURE", "0"))),
         help="Sampling temperature for the MLLM judge. Default: 0",
     )
     parser.add_argument(
         "--mllm-video-num-frames",
         type=int,
-        default=int(os.getenv("QWEN_VIDEO_NUM_FRAMES", "32")),
+        default=int(os.getenv("MLLM_VIDEO_NUM_FRAMES", os.getenv("QWEN_VIDEO_NUM_FRAMES", "32"))),
         help="Number of video frames requested from vLLM for video_url inputs. Default: 32",
+    )
+    parser.add_argument(
+        "--mllm-workers",
+        type=int,
+        default=int(os.getenv("MLLM_WORKERS", os.getenv("QWEN_WORKERS", "0"))),
+        help=(
+            "Concurrent MLLM requests. 0 means one worker per configured endpoint. "
+            "Default: $MLLM_WORKERS, $QWEN_WORKERS, or 0"
+        ),
     )
     parser.add_argument(
         "--auto-download-experts",
@@ -308,32 +330,74 @@ def build_run_name(args: argparse.Namespace) -> str:
     return datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
 
 
-def build_mllm_client(args: argparse.Namespace) -> QwenOmniClient | None:
+def split_csv_values(values: list[str | None]) -> list[str]:
+    result: list[str] = []
+    for value in values:
+        if not value:
+            continue
+        for part in str(value).split(","):
+            stripped = part.strip()
+            if stripped:
+                result.append(stripped)
+    return result
+
+
+def get_mllm_base_urls(args: argparse.Namespace) -> list[str]:
+    explicit_values = args.mllm_base_urls or []
+    env_values = [os.getenv("MLLM_BASE_URLS"), os.getenv("QWEN_BASE_URLS")]
+    if explicit_values:
+        urls = split_csv_values(explicit_values)
+    else:
+        urls = split_csv_values(env_values)
+    if urls:
+        return urls
+    return split_csv_values([args.mllm_base_url])
+
+
+def get_mllm_api_key() -> str | None:
+    return os.getenv("MLLM_API_KEY") or os.getenv("QWEN_API_KEY")
+
+
+def build_mllm_clients(args: argparse.Namespace) -> list[QwenOmniClient]:
     if not args.run_mllm:
-        return None
-    if not args.mllm_base_url:
+        return []
+    base_urls = get_mllm_base_urls(args)
+    if not base_urls:
         raise ValueError(
-            "--run-mllm is enabled, but no Qwen base URL was provided. "
-            "Set --mllm-base-url or $QWEN_BASE_URL."
+            "--run-mllm is enabled, but no MLLM base URL was provided. "
+            "Set --mllm-base-url, --mllm-base-urls, $MLLM_BASE_URLS, or $QWEN_BASE_URLS."
         )
-    config = QwenOmniConfig(
-        base_url=args.mllm_base_url,
-        model=args.mllm_model,
-        endpoint_path=args.mllm_endpoint_path,
-        timeout_sec=args.mllm_timeout_sec,
-        api_key=os.getenv("QWEN_API_KEY"),
-        api_format=args.mllm_api_format,
-        max_tokens=args.mllm_max_tokens,
-        temperature=args.mllm_temperature,
-        video_num_frames=args.mllm_video_num_frames,
-    )
-    return QwenOmniClient(config)
+    api_key = get_mllm_api_key()
+    return [
+        QwenOmniClient(
+            QwenOmniConfig(
+                base_url=base_url,
+                model=args.mllm_model,
+                endpoint_path=args.mllm_endpoint_path,
+                timeout_sec=args.mllm_timeout_sec,
+                api_key=api_key,
+                api_format=args.mllm_api_format,
+                max_tokens=args.mllm_max_tokens,
+                temperature=args.mllm_temperature,
+                video_num_frames=args.mllm_video_num_frames,
+            )
+        )
+        for base_url in base_urls
+    ]
+
+
+def resolve_mllm_workers(args: argparse.Namespace, client_count: int) -> int:
+    if client_count <= 0:
+        return 0
+    if args.mllm_workers > 0:
+        return args.mllm_workers
+    return client_count
 
 
 def selected_dimensions_need_audio(selected_specs: list[PromptSpec], run_expert: bool, run_mllm: bool) -> bool:
-    if run_mllm and any(spec.dimension in {"A", "AV", "AT", "AVT"} for spec in selected_specs):
-        return True
-    return run_expert and any(spec.dimension == "A" for spec in selected_specs)
+    if not (run_expert or run_mllm):
+        return False
+    return any(spec.dimension in {"A", "AV", "AT", "AVT"} for spec in selected_specs)
 
 
 def build_expert_runtime(args: argparse.Namespace, result_dir: Path, tmp_audio_dir: Path | None) -> dict:
@@ -365,13 +429,141 @@ def build_expert_runtime(args: argparse.Namespace, result_dir: Path, tmp_audio_d
     }
 
 
+def build_initial_result(sample: dict, sample_key: str, video_path: Path) -> dict:
+    return {
+        "id": sample["id"],
+        "sample_key": sample_key,
+        "metric": sample["metric"],
+        "dimension": sample["dimension"],
+        "prompt": sample.get("prompt"),
+        "declared_video_path": sample.get("video_path"),
+        "video_name": sample.get("video_name"),
+        "declared_image_path": sample.get("image_path"),
+        "judge_input_modality": sample.get("judge_input_modality"),
+        "questions": sample["questions"],
+        "prompt_file": sample["prompt_file"],
+        "expected_video_path": str(video_path),
+    }
+
+
+def prepare_metric_records(
+    *,
+    metric_samples: list[dict],
+    video_base_dir: Path,
+    tmp_audio_dir: Path | None,
+    needs_audio_dir: bool,
+    prepare_media: bool,
+    strict_missing_video: bool,
+) -> list[dict]:
+    records: list[dict] = []
+    for sample in metric_samples:
+        sample_key = build_sample_key(sample["metric"], sample["id"])
+        video_path = resolve_video_path(video_base_dir, sample)
+        one_result = build_initial_result(sample, sample_key, video_path)
+        record = {
+            "sample": sample,
+            "sample_key": sample_key,
+            "result": one_result,
+            "media": None,
+        }
+
+        if not video_path.exists():
+            one_result["status"] = "missing_video"
+            records.append(record)
+            print(f"[Skip] video not found: {video_path}")
+            if strict_missing_video:
+                raise FileNotFoundError(f"Missing required video: {video_path}")
+            continue
+
+        one_result["status"] = "ok"
+        one_result["video_path"] = str(video_path)
+        if not prepare_media:
+            records.append(record)
+            continue
+        prepared_media = prepare_sample_media(
+            sample=sample,
+            video_path=video_path,
+            tmp_audio_dir=tmp_audio_dir if needs_audio_dir else None,
+        )
+        record["media"] = prepared_media
+        if prepared_media.audio_path is not None:
+            one_result["audio_path"] = str(prepared_media.audio_path)
+        records.append(record)
+
+    return records
+
+
+def ready_records(records: list[dict]) -> list[dict]:
+    return [
+        record
+        for record in records
+        if record["result"].get("status") == "ok" and record.get("media") is not None
+    ]
+
+
+def run_expert_stage(
+    *,
+    records: list[dict],
+    expert_runtime: dict,
+    expert_registry: dict,
+) -> None:
+    for record in ready_records(records):
+        sample = record["sample"]
+        record["result"]["expert"] = run_registered_experts(
+            sample=sample,
+            media=record["media"],
+            runtime=expert_runtime,
+            registry=expert_registry,
+        )
+        print(f"[Expert] {record['sample_key']}")
+
+
+def run_mllm_stage(
+    *,
+    records: list[dict],
+    clients: list[QwenOmniClient],
+    workers: int,
+) -> None:
+    mllm_records = ready_records(records)
+    if not clients or not mllm_records:
+        return
+
+    max_workers = max(1, min(workers, len(mllm_records)))
+
+    def evaluate_one(index: int, record: dict) -> tuple[dict, dict]:
+        client = clients[index % len(clients)]
+        return record, run_qwen3_omni(client, record["sample"], record["media"])
+
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
+        futures = {
+            executor.submit(evaluate_one, index, record): record
+            for index, record in enumerate(mllm_records)
+        }
+        for future in as_completed(futures):
+            record, mllm_result = future.result()
+            record["result"]["mllm"] = mllm_result
+            print(f"[MLLM] {record['sample_key']} status={mllm_result.get('status')}")
+
+
+def save_records(records: list[dict], result_dir: Path, save_per_sample: bool) -> list[dict]:
+    results: list[dict] = []
+    for record in records:
+        result = record["result"]
+        results.append(result)
+        if save_per_sample:
+            save_json(result, result_dir / "per_sample" / f"{record['sample_key']}.json")
+        print(f"[Done] {record['sample_key']}")
+    return results
+
+
 def main() -> None:
     args = parse_args()
     selected_specs = resolve_selected_specs(args.prompt_specs, args.target_tokens)
     samples = load_samples(selected_specs)
 
     expert_registry = build_expert_registry()
-    mllm_client = build_mllm_client(args)
+    mllm_clients = build_mllm_clients(args)
+    mllm_workers = resolve_mllm_workers(args, len(mllm_clients))
 
     video_base_dir = resolve_video_base_dir(args.video_dir, args.video_root, args.video_model_name)
     judge_label = build_judge_label(args)
@@ -387,7 +579,7 @@ def main() -> None:
     needs_audio_dir = selected_dimensions_need_audio(
         selected_specs=selected_specs,
         run_expert=args.run_expert,
-        run_mllm=mllm_client is not None,
+        run_mllm=bool(mllm_clients),
     )
     run_started_local = datetime.now().astimezone()
     run_started_utc = run_started_local.astimezone(timezone.utc)
@@ -397,7 +589,20 @@ def main() -> None:
         ensure_dir(tmp_audio_dir)
     expert_runtime = build_expert_runtime(args, result_dir, tmp_audio_dir if needs_audio_dir else None)
     if args.run_expert and any(spec.metric in NISQA_REQUIRED_METRICS for spec in selected_specs):
-        expert_runtime["nisqa"] = prepare_nisqa_runtime_config(expert_runtime.get("nisqa"))
+        try:
+            expert_runtime["nisqa"] = prepare_nisqa_runtime_config(expert_runtime.get("nisqa"))
+        except Exception as exc:
+            nisqa_runtime = expert_runtime.get("nisqa")
+            if not isinstance(nisqa_runtime, dict):
+                nisqa_runtime = {}
+            nisqa_runtime = dict(nisqa_runtime)
+            nisqa_runtime["prepare_status"] = "error"
+            nisqa_runtime["prepare_error"] = f"{type(exc).__name__}: {exc}"
+            expert_runtime["nisqa"] = nisqa_runtime
+            print(
+                "[Warn] NISQA assets were not prepared; A1 expert evaluation "
+                f"will still try other available experts. {nisqa_runtime['prepare_error']}"
+            )
 
     save_json(
         {
@@ -424,14 +629,21 @@ def main() -> None:
                 {
                     "enabled": True,
                     "model": args.mllm_model,
-                    "base_url": args.mllm_base_url,
+                    "base_urls": [client.config.base_url for client in mllm_clients],
+                    "endpoints": [client.config.endpoint_url for client in mllm_clients],
+                    "workers": mllm_workers,
                     "api_format": args.mllm_api_format,
-                    "endpoint_path": mllm_client.config.resolved_endpoint_path if mllm_client is not None else args.mllm_endpoint_path,
+                    "endpoint_path": (
+                        mllm_clients[0].config.resolved_endpoint_path
+                        if mllm_clients
+                        else args.mllm_endpoint_path
+                    ),
                     "timeout_sec": args.mllm_timeout_sec,
                     "max_tokens": args.mllm_max_tokens,
                     "temperature": args.mllm_temperature,
                     "video_num_frames": args.mllm_video_num_frames,
-                    "api_key_env": "QWEN_API_KEY",
+                    "api_key_env": "MLLM_API_KEY or QWEN_API_KEY",
+                    "question_batching": "All Q1-Q5 questions for one sample are sent in one request.",
                 }
                 if args.run_mllm
                 else {"enabled": False}
@@ -448,62 +660,45 @@ def main() -> None:
     print(f"[Config] targets={', '.join(normalize_target(token) for token in args.target_tokens)}")
     print(f"[Config] video_base_dir={video_base_dir}")
     print("[Config] video lookup: use sample.video_path first, relative to video_base_dir; fallback to video_name.")
-
-    for sample in samples:
-        sample_key = build_sample_key(sample["metric"], sample["id"])
-        video_path = resolve_video_path(video_base_dir, sample)
-        one_result = {
-            "id": sample["id"],
-            "sample_key": sample_key,
-            "metric": sample["metric"],
-            "dimension": sample["dimension"],
-            "prompt": sample.get("prompt"),
-            "declared_video_path": sample.get("video_path"),
-            "video_name": sample.get("video_name"),
-            "declared_image_path": sample.get("image_path"),
-            "judge_input_modality": sample.get("judge_input_modality"),
-            "questions": sample["questions"],
-            "prompt_file": sample["prompt_file"],
-            "expected_video_path": str(video_path),
-        }
-
-        if not video_path.exists():
-            one_result["status"] = "missing_video"
-            all_results.append(one_result)
-            if args.save_per_sample:
-                save_json(one_result, result_dir / "per_sample" / f"{sample_key}.json")
-            print(f"[Skip] video not found: {video_path}")
-            if args.strict_missing_video:
-                raise FileNotFoundError(f"Missing required video: {video_path}")
-            continue
-
-        one_result["status"] = "ok"
-        one_result["video_path"] = str(video_path)
-        prepared_media = prepare_sample_media(
-            sample=sample,
-            video_path=video_path,
-            tmp_audio_dir=tmp_audio_dir if needs_audio_dir else None,
+    if mllm_clients:
+        print(
+            f"[Config] mllm_endpoints={len(mllm_clients)} workers={mllm_workers} "
+            "(one sample request contains all Q1-Q5 questions)"
         )
-        if prepared_media.audio_path is not None:
-            one_result["audio_path"] = str(prepared_media.audio_path)
+
+    samples_by_metric: dict[str, list[dict]] = defaultdict(list)
+    for sample in samples:
+        samples_by_metric[sample["metric"]].append(sample)
+
+    for spec in selected_specs:
+        metric_samples = samples_by_metric.get(spec.metric, [])
+        print(f"[Metric] {spec.metric}: preparing {len(metric_samples)} sample(s)")
+        records = prepare_metric_records(
+            metric_samples=metric_samples,
+            video_base_dir=video_base_dir,
+            tmp_audio_dir=tmp_audio_dir if needs_audio_dir else None,
+            needs_audio_dir=needs_audio_dir,
+            prepare_media=args.run_expert or bool(mllm_clients),
+            strict_missing_video=args.strict_missing_video,
+        )
 
         if args.run_expert:
-            one_result["expert"] = run_registered_experts(
-                sample=sample,
-                media=prepared_media,
-                runtime=expert_runtime,
-                registry=expert_registry,
+            print(f"[Metric] {spec.metric}: expert stage")
+            run_expert_stage(
+                records=records,
+                expert_runtime=expert_runtime,
+                expert_registry=expert_registry,
             )
 
-        if mllm_client is not None:
-            one_result["mllm"] = run_qwen3_omni(mllm_client, sample, prepared_media)
+        if mllm_clients:
+            print(f"[Metric] {spec.metric}: MLLM stage")
+            run_mllm_stage(
+                records=records,
+                clients=mllm_clients,
+                workers=mllm_workers,
+            )
 
-        all_results.append(one_result)
-
-        if args.save_per_sample:
-            save_json(one_result, result_dir / "per_sample" / f"{sample_key}.json")
-
-        print(f"[Done] {sample_key}")
+        all_results.extend(save_records(records, result_dir, args.save_per_sample))
 
     save_json(all_results, result_dir / "all_results.json")
     save_json(summarize_results(all_results, selected_specs), result_dir / "summary.json")
