@@ -1,38 +1,48 @@
 # Environment Setup
 
-Use `pip` directly for all Python packages.
+Use a conda environment plus `pip` for Python packages.
 
 Recommended Python:
 
 - `Python 3.10`
 
-## 1. Install Base Packages
+## 1. vLLM / MLLM Server Environment
 
 ```bash
+conda create -n havabench python=3.10 -y
+conda activate havabench
+python -m pip install -U pip
+python -m pip install vllm
 python -m pip install -r requirements.txt
 ```
 
-This file already includes the non-torch runtime for:
+Install order matters: `vllm` should be installed before `requirements.txt`.
+`requirements.txt` is pinned for the vLLM 0.19.x stack and keeps
+`numpy>=2.2,<2.3` plus `numba==0.61.2`.
+
+This file includes the runtime for:
 
 - `NISQA` / `NISQA-TTS`
 - `InsightFace`
 - `onnxruntime-gpu`
 - `opencv-python-headless`
+- `torchmetrics` for DNSMOS
 
-## 2. Install Torch For GPU
+## 2. Legacy Expert-Only Environment
 
-Default recommendation:
+Use this only if you are not installing vLLM in the same environment:
 
 ```bash
+conda create -n havabench_legacy python=3.10 -y
+conda activate havabench_legacy
+python -m pip install -U pip
+python -m pip install -r requirements-legacy-expert.txt
 python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
 python -m pip install torchmetrics==1.7.3
 ```
 
-Practical recommendation for a GPU machine:
-
-- default to CUDA `12.8` wheels with `torch 2.8.0`
-- if your cloud image is tied to another CUDA `12.x` variant, replace `cu128`
-  with the matching official PyTorch wheel index
+Do not install `requirements-legacy-expert.txt` after `vllm`; it will downgrade
+`numpy` and `numba`.
 
 ## 3. Expert Assets
 
@@ -83,11 +93,10 @@ python src/evaluate.py \
 ## 6. Suggested Cloud Install Order
 
 ```bash
+conda create -n havabench python=3.10 -y
+conda activate havabench
 python -m pip install --upgrade pip
+python -m pip install vllm
 python -m pip install -r requirements.txt
-python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
-python -m pip install torchmetrics==1.7.3
+python -m pip check
 ```
-
-If `cu128` does not match the runtime on your image, replace the wheel index
-with another official CUDA `12.x` index for the same `torch 2.8.0` release.

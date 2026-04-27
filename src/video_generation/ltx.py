@@ -482,7 +482,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Root directory for TI2V reference images. sample.image_path is appended under this root.",
     )
     parser.add_argument("--tmp-root", type=Path, help="Temporary raw output root. Defaults to <output-root>/_ltx_tmp.")
-    parser.add_argument("--prompt-field", default="prompt")
+    parser.add_argument("--prompt-field", default="prompt_ltx")
     parser.add_argument("--ids", help="Comma-separated ids or ranges, e.g. 1,3,10-12.")
     parser.add_argument("--start-id", type=int)
     parser.add_argument("--end-id", type=int)

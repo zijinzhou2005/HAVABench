@@ -22,7 +22,7 @@ DEFAULT_EXPERT_REGISTRY: dict[str, tuple[ExpertRegistration, ...]] = {
     "A3_SpecialAudio": (ExpertRegistration(name="dnsmos", runner=evaluate_dnsmos),),
     "A1_SpeechNaturalness": (
         ExpertRegistration(
-            name="a_speech_naturalness_artifact_pipeline",
+            name="a1_speech_naturalness_dnsmos_nisqa",
             runner=evaluate_a_speech_naturalness_artifact,
         ),
     ),
@@ -50,6 +50,7 @@ def run_registered_experts(
     result = {
         "status": "ok",
         "registered": [registration.name for registration in registrations],
+        "runner_status": {},
         "results": {},
         "errors": {},
     }
@@ -60,13 +61,22 @@ def run_registered_experts(
 
     for registration in registrations:
         try:
-            result["results"][registration.name] = registration.runner(sample, media, runtime)
+            runner_result = registration.runner(sample, media, runtime)
+            result["results"][registration.name] = runner_result
+            if isinstance(runner_result, dict):
+                result["runner_status"][registration.name] = runner_result.get("status", "ok")
+            else:
+                result["runner_status"][registration.name] = "ok"
         except Exception as exc:
+            result["runner_status"][registration.name] = "error"
             result["errors"][registration.name] = f"{type(exc).__name__}: {exc}"
 
     if result["errors"] and not result["results"]:
         result["status"] = "error"
-    elif result["errors"]:
+    elif result["errors"] or any(
+        status not in (None, "ok")
+        for status in result["runner_status"].values()
+    ):
         result["status"] = "partial_error"
 
     return result
