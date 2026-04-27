@@ -11,6 +11,7 @@ outputs/
 # Local editor / agent state.
 .vscode/settings.json
 .codex
+agents/
 agents/local/
 
 # Secrets and local API credentials.
