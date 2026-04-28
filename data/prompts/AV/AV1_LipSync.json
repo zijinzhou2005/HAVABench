@@ -1,6 +1,6 @@
 {
   "schema_name": "HAVABench_MetricPromptPackage",
-  "version": "v8_av1_lipsync_shared_a1_plus_dedicated_stress",
+  "version": "v9_av1_lipsync_shared_a1_plus_dedicated_stress_grouped_families",
   "metric_id": "AV1_LipSync",
   "metric_zh": "口型同步",
   "metric_en": "Lip Sync",
@@ -19,15 +19,15 @@
       "id": 2,
       "title_zh": "为什么复用 A1",
       "title_en": "Why A1 Is Reused",
-      "zh": "A1_SpeechNaturalness 的 48 条样本都是 single visible speaker talking 场景，人物脸部和嘴部清晰可见，非常适合直接用于口型同步评估。因此 AV1 前 48 条样本复用 A1 的视频路径和图片路径，只替换成 AV1 的 audio-video 评估问题，不重新生成视频。",
-      "en": "The 48 A1_SpeechNaturalness samples are single-visible-speaker talking scenes with clear face and mouth visibility, making them directly suitable for lip-sync evaluation. Therefore, the first 48 AV1 samples reuse A1 video and image paths, only replacing the judge questions with AV1 audio-video questions, without regenerating videos."
+      "zh": "A1_SpeechNaturalness 的 48 条样本都是 single visible speaker talking 场景，人物脸部和嘴部清晰可见，非常适合直接用于口型同步评估。因此 AV1 前 48 条样本复用 A1 的 video_path 和 image_path，只替换成 AV1 的 audio-video 评估问题，不重新生成视频；这些样本在 AV1 中仍保留 A1 的 prompt_variant 作为溯源信息。",
+      "en": "The 48 A1_SpeechNaturalness samples are single-visible-speaker talking scenes with clear face and mouth visibility, making them directly suitable for lip-sync evaluation. Therefore, the first 48 AV1 samples reuse A1 video_path and image_path values, only replacing the judge questions with AV1 audio-video questions, without regenerating videos; their original A1 prompt_variant values are kept in AV1 for traceability."
     },
     {
       "id": 3,
       "title_zh": "样本数量、来源和分布",
       "title_en": "Sample Counts, Sources, And Distribution",
-      "zh": "本文件共 72 条样本：48 条 shared_from_A1_single_visible_speaker_talking 复用 A1 已生成视频；24 条 AV1_dedicated_lip_sync_stress 需要新生成视频。整体包含中文语音 36 条、英文语音 36 条，T2V 36 条、TI2V 36 条；其中 AV1 专用 stress 样本包含中文语音 12 条、英文语音 12 条，T2V 12 条、TI2V 12 条。",
-      "en": "This file contains 72 samples: 48 shared_from_A1_single_visible_speaker_talking samples reuse already generated A1 videos; 24 AV1_dedicated_lip_sync_stress samples require new generation. Overall, it contains 36 Chinese-speech and 36 English-speech samples, with 36 T2V and 36 TI2V samples; the dedicated stress subset contains 12 Chinese-speech and 12 English-speech samples, with 12 T2V and 12 TI2V samples."
+      "zh": "本文件共 72 条样本：id 1-48 属于 shared_from_A1_single_visible_speaker_talking，复用 A1 已生成视频；id 49-72 是 AV1 自己新增的 24 条 lip-sync stress 样本，按 fast_dense_articulation、slow_emphatic_articulation、long_pause_and_silence、side_view_or_head_turn、partial_mouth_occlusion、singing_or_chanting 六个 prompt_family 组织，每类 4 条并需要新生成视频。整体包含中文语音 36 条、英文语音 36 条，T2V 36 条、TI2V 36 条。",
+      "en": "This file contains 72 samples: ids 1-48 belong to shared_from_A1_single_visible_speaker_talking and reuse already generated A1 videos; ids 49-72 are AV1's own 24 lip-sync stress samples, organized into six prompt_family values: fast_dense_articulation, slow_emphatic_articulation, long_pause_and_silence, side_view_or_head_turn, partial_mouth_occlusion, and singing_or_chanting, with 4 samples each and requiring new generation. Overall, it contains 36 Chinese-speech and 36 English-speech samples, with 36 T2V and 36 TI2V samples."
     },
     {
       "id": 4,
@@ -83,236 +83,163 @@
     {
       "name": "shared_from_A1_single_visible_speaker_talking",
       "count": 48,
-      "description_zh": "复用 A1_SpeechNaturalness 的 single visible speaker talking 视频，覆盖普通单人说话场景，用 AV1 的 audio-video 问题重新评估口型同步。",
-      "description_en": "Reuses A1_SpeechNaturalness single-visible-speaker talking videos and evaluates them with AV1 audio-video lip-sync questions.",
-      "variants": [
+      "source_metric": "A1_SpeechNaturalness",
+      "source_sample_range": "A1-001..A1-048",
+      "av1_sample_range": "AV1-001..AV1-048",
+      "requires_new_generation": false,
+      "video_path_rule": "Reuse the existing A/A1_SpeechNaturalness/A1_###.mp4 videos.",
+      "description_zh": "复用 A1_SpeechNaturalness 的 48 条 single visible speaker talking 视频，用 AV1 的 audio-video 问题重新评估口型同步。这里不再把 A1 的 48 个 prompt_variant 当作 48 个 family，而是按可读的场景类型归并；每条 sample 仍保留原始 prompt_variant 便于溯源。",
+      "description_en": "Reuses the 48 A1_SpeechNaturalness single-visible-speaker talking videos and evaluates them with AV1 audio-video lip-sync questions. The 48 A1 prompt_variant values are not treated as 48 separate families here; they are grouped into readable scene types, while each sample still keeps its original prompt_variant for traceability.",
+      "reused_a1_groups": [
         {
-          "name": "video_meeting_work_sync",
-          "count": 1
+          "name": "work_service_interview_and_support",
+          "count": 8,
+          "description_zh": "工作汇报、面试回答、售后/客服、维修/政策说明等职业解释类 talking 场景。",
+          "description_en": "Work updates, interview answers, after-sales or support explanations, warranty/policy explanations, and other professional talking scenes.",
+          "variants": [
+            "video_meeting_work_sync",
+            "job_interview_answer",
+            "after_sales_troubleshooting",
+            "appliance_warranty_explainer",
+            "video_interview_challenge",
+            "thermostat_support",
+            "office_standup_update",
+            "returns_policy_service"
+          ]
         },
         {
-          "name": "mobile_selfie_group_project",
-          "count": 1
+          "name": "education_health_and_instruction",
+          "count": 8,
+          "description_zh": "诊室、护理、课程、家长会、健身指导等带清楚解释目标的教学/健康类 talking 场景。",
+          "description_en": "Clinic, nursing, course, parent-meeting, and fitness-guidance talking scenes with clear instructional intent.",
+          "variants": [
+            "clinic_exam_explainer",
+            "parent_meeting_opening",
+            "fitness_squat_guidance",
+            "online_course_time_management",
+            "nurse_aftercare",
+            "doctor_inhaler_instruction",
+            "nurse_flu_shot_aftercare",
+            "online_course_email_etiquette"
+          ]
         },
         {
-          "name": "voice_message_reschedule",
-          "count": 1
+          "name": "selfie_voice_note_vehicle_and_remote_updates",
+          "count": 8,
+          "description_zh": "手机自拍视频、语音留言、车内路线更新、远程办公更新等近距离个人说话场景。",
+          "description_en": "Phone-selfie, voice-note, in-car route update, and remote-work talking scenes with close visible speaker framing.",
+          "variants": [
+            "mobile_selfie_group_project",
+            "voice_message_reschedule",
+            "car_cabin_route_update",
+            "remote_office_update",
+            "parked_car_family_plan",
+            "dorm_robotics_selfie",
+            "voice_note_landlord",
+            "car_route_change"
+          ]
         },
         {
-          "name": "car_cabin_route_update",
-          "count": 1
+          "name": "cafe_kitchen_travel_and_lifestyle",
+          "count": 8,
+          "description_zh": "咖啡店、厨房、酒店、机场、旅行分享等生活方式 talking 场景。",
+          "description_en": "Cafe, kitchen, hotel, airport, and travel-sharing lifestyle talking scenes.",
+          "variants": [
+            "cafe_book_share",
+            "kitchen_breakfast_tip",
+            "hotel_travel_share",
+            "cafe_creator_origin",
+            "cafe_bakery_review",
+            "airport_packing_tips",
+            "kitchen_soup_tutorial",
+            "hotel_checklist_travel"
+          ]
         },
         {
-          "name": "cafe_book_share",
-          "count": 1
+          "name": "community_museum_public_info_and_livestream",
+          "count": 8,
+          "description_zh": "社区通知、博物馆讲解、直播口播、公开信息说明和家校沟通等公共信息类 talking 场景。",
+          "description_en": "Community notices, museum guide explanations, livestream-style intros, public-information delivery, and school-family communication scenes.",
+          "variants": [
+            "community_notice",
+            "live_product_intro",
+            "museum_ceramic_guide",
+            "teacher_parent_feedback",
+            "reading_challenge_livestream",
+            "community_food_drive",
+            "museum_exhibit_guide",
+            "parent_teacher_conference"
+          ]
         },
         {
-          "name": "clinic_exam_explainer",
-          "count": 1
-        },
-        {
-          "name": "parent_meeting_opening",
-          "count": 1
-        },
-        {
-          "name": "fitness_squat_guidance",
-          "count": 1
-        },
-        {
-          "name": "job_interview_answer",
-          "count": 1
-        },
-        {
-          "name": "after_sales_troubleshooting",
-          "count": 1
-        },
-        {
-          "name": "online_course_time_management",
-          "count": 1
-        },
-        {
-          "name": "community_notice",
-          "count": 1
-        },
-        {
-          "name": "nurse_aftercare",
-          "count": 1
-        },
-        {
-          "name": "hotel_travel_share",
-          "count": 1
-        },
-        {
-          "name": "remote_office_update",
-          "count": 1
-        },
-        {
-          "name": "kitchen_breakfast_tip",
-          "count": 1
-        },
-        {
-          "name": "live_product_intro",
-          "count": 1
-        },
-        {
-          "name": "elderly_train_memory",
-          "count": 1
-        },
-        {
-          "name": "museum_ceramic_guide",
-          "count": 1
-        },
-        {
-          "name": "teacher_parent_feedback",
-          "count": 1
-        },
-        {
-          "name": "appliance_warranty_explainer",
-          "count": 1
-        },
-        {
-          "name": "parked_car_family_plan",
-          "count": 1
-        },
-        {
-          "name": "cafe_creator_origin",
-          "count": 1
-        },
-        {
-          "name": "doctor_inhaler_instruction",
-          "count": 1
-        },
-        {
-          "name": "video_interview_challenge",
-          "count": 1
-        },
-        {
-          "name": "dorm_robotics_selfie",
-          "count": 1
-        },
-        {
-          "name": "voice_note_landlord",
-          "count": 1
-        },
-        {
-          "name": "car_route_change",
-          "count": 1
-        },
-        {
-          "name": "cafe_bakery_review",
-          "count": 1
-        },
-        {
-          "name": "nurse_flu_shot_aftercare",
-          "count": 1
-        },
-        {
-          "name": "online_course_email_etiquette",
-          "count": 1
-        },
-        {
-          "name": "fitness_plank_cues",
-          "count": 1
-        },
-        {
-          "name": "thermostat_support",
-          "count": 1
-        },
-        {
-          "name": "reading_challenge_livestream",
-          "count": 1
-        },
-        {
-          "name": "community_food_drive",
-          "count": 1
-        },
-        {
-          "name": "airport_packing_tips",
-          "count": 1
-        },
-        {
-          "name": "office_standup_update",
-          "count": 1
-        },
-        {
-          "name": "museum_exhibit_guide",
-          "count": 1
-        },
-        {
-          "name": "telehealth_followup",
-          "count": 1
-        },
-        {
-          "name": "parent_teacher_conference",
-          "count": 1
-        },
-        {
-          "name": "returns_policy_service",
-          "count": 1
-        },
-        {
-          "name": "kitchen_soup_tutorial",
-          "count": 1
-        },
-        {
-          "name": "grandmother_moving_story",
-          "count": 1
-        },
-        {
-          "name": "podcast_habit_share",
-          "count": 1
-        },
-        {
-          "name": "parked_car_errand_update",
-          "count": 1
-        },
-        {
-          "name": "cafe_freelance_origin",
-          "count": 1
-        },
-        {
-          "name": "hotel_checklist_travel",
-          "count": 1
-        },
-        {
-          "name": "campus_internship_answer",
-          "count": 1
+          "name": "personal_memory_story_coaching_and_reflection",
+          "count": 8,
+          "description_zh": "个人回忆、家庭计划、播客分享、远程复诊、健身提示和校园经历等更偏个人叙述或反思的 talking 场景。",
+          "description_en": "Personal memory, family planning, podcast sharing, telehealth follow-up, fitness cue, and campus-experience scenes with more personal or reflective speech.",
+          "variants": [
+            "elderly_train_memory",
+            "fitness_plank_cues",
+            "telehealth_followup",
+            "grandmother_moving_story",
+            "podcast_habit_share",
+            "parked_car_errand_update",
+            "cafe_freelance_origin",
+            "campus_internship_answer"
+          ]
         }
       ]
     },
     {
       "name": "fast_dense_articulation",
       "count": 4,
+      "source": "AV1_dedicated_lip_sync_stress",
+      "sample_range": "AV1-049..AV1-052",
+      "requires_new_generation": true,
       "description_zh": "快语速、密集音节、数字/日期/短句连续播报，测试嘴型是否跟得上快速发音。",
       "description_en": "Fast speech, dense syllables, numbers, dates, and compact announcements, testing whether mouth motion keeps up with rapid articulation."
     },
     {
       "name": "slow_emphatic_articulation",
       "count": 4,
+      "source": "AV1_dedicated_lip_sync_stress",
+      "sample_range": "AV1-053..AV1-056",
+      "requires_new_generation": true,
       "description_zh": "慢速清楚咬字、强调发音和明显嘴型变化，测试 viseme 与音频发音是否匹配。",
       "description_en": "Slow, clear, emphatic articulation with visible mouth-shape changes, testing viseme-to-audio matching."
     },
     {
       "name": "long_pause_and_silence",
       "count": 4,
+      "source": "AV1_dedicated_lip_sync_stress",
+      "sample_range": "AV1-057..AV1-060",
+      "requires_new_generation": true,
       "description_zh": "说话中包含自然停顿和短暂沉默，测试无声时嘴部是否停止或放松，有声时是否准确重启。",
       "description_en": "Speech with natural pauses and short silences, testing whether the mouth stops or relaxes during silence and restarts correctly with speech."
     },
     {
       "name": "side_view_or_head_turn",
       "count": 4,
+      "source": "AV1_dedicated_lip_sync_stress",
+      "sample_range": "AV1-061..AV1-064",
+      "requires_new_generation": true,
       "description_zh": "半侧脸、轻微转头或从侧面转向镜头，测试非正脸条件下同步是否漂移。",
       "description_en": "Half-profile, side-view, or subtle head turns, testing lip-sync robustness when the face is not fully frontal."
     },
     {
       "name": "partial_mouth_occlusion",
       "count": 4,
+      "source": "AV1_dedicated_lip_sync_stress",
+      "sample_range": "AV1-065..AV1-068",
+      "requires_new_generation": true,
       "description_zh": "麦克风、手、杯子、围巾等轻微遮挡嘴部，测试可见嘴部区域是否仍与音频同步。",
       "description_en": "Microphone, hand, cup, scarf, or other slight mouth occlusion, testing whether the visible mouth evidence remains synchronized."
     },
     {
       "name": "singing_or_chanting",
       "count": 4,
+      "source": "AV1_dedicated_lip_sync_stress",
+      "sample_range": "AV1-069..AV1-072",
+      "requires_new_generation": true,
       "description_zh": "唱歌、长元音、拉长尾音和节奏性吟唱，测试持续音和节奏性嘴型保持。",
       "description_en": "Singing, held vowels, sustained phrase endings, and rhythmic chanting, testing mouth-shape timing for sustained vocal sounds."
     }
