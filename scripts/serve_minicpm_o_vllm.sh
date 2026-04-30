@@ -15,6 +15,7 @@ Usage:
 
 Important environment variables:
   MODEL                  Hugging Face/local model path. Default: openbmb/MiniCPM-o-4_5
+  VLLM_BIN               vLLM executable path. Default: vllm
   SERVED_MODEL_NAME      Model name exposed by vLLM. Default: minicpm-o-4_5
   BASE_PORT              First vLLM port. Default: 8901
   HOST                   Bind host. Default: 127.0.0.1
@@ -29,6 +30,7 @@ EOF
 fi
 
 MODEL="${MODEL:-openbmb/MiniCPM-o-4_5}"
+VLLM_BIN="${VLLM_BIN:-vllm}"
 SERVED_MODEL_NAME="${SERVED_MODEL_NAME:-minicpm-o-4_5}"
 HOST="${HOST:-127.0.0.1}"
 CLIENT_HOST="${CLIENT_HOST:-127.0.0.1}"
@@ -101,7 +103,7 @@ for worker_index in $(seq 0 $((PARALLEL_WORKERS - 1))); do
     if [[ "$USE_FLAGOS" == "1" || "$USE_FLAGOS" == "true" ]]; then
       export USE_FLAGOS=1
     fi
-    exec vllm serve "${common_args[@]}" --port "$port" "$@"
+    exec "$VLLM_BIN" serve "${common_args[@]}" --port "$port" "$@"
   ) >"$log_path" 2>&1 &
   pids+=("$!")
 done

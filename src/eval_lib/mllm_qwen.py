@@ -259,6 +259,7 @@ class QwenOmniClient:
                         "question": question["text"],
                         "status": "missing",
                         "choice": None,
+                        "score": None,
                         "reason": None,
                         "raw_text": None,
                     }
@@ -297,6 +298,7 @@ class QwenOmniClient:
                     "question": question["text"],
                     "status": "ok",
                     "choice": choice,
+                    "score": score_choice(choice),
                     "reason": reason,
                     "raw_text": raw_text,
                 }
@@ -422,6 +424,7 @@ def normalize_freeform_answers(text: str, sample_questions: list[dict]) -> list[
                 "question": question["text"],
                 "status": "ok" if choice is not None else "unparsed",
                 "choice": choice,
+                "score": score_choice(choice),
                 "reason": None,
                 "raw_text": text,
             }
@@ -435,6 +438,17 @@ def normalize_choice(value: object) -> str | None:
     stripped = value.strip().upper()
     if stripped in {"A", "B", "C"}:
         return stripped
+    return None
+
+
+def score_choice(choice: str | None) -> int | None:
+    normalized = normalize_choice(choice)
+    if normalized == "A":
+        return 2
+    if normalized == "B":
+        return 1
+    if normalized == "C":
+        return 0
     return None
 
 
