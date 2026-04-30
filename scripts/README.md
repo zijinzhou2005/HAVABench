@@ -14,9 +14,11 @@ Rules:
 - `generate_videos_davinci.sh`: generate videos from prompt JSON with daVinci-MagiHuman.
 - `generate_videos_ltx.sh`: generate videos from prompt JSON with LTX-2 two-stage.
 - `generate_videos_mova.sh`: generate videos from prompt JSON with MOVA.
+- `generate_videos_ovi.sh`: generate videos from prompt JSON with Ovi.
 - `generate_images_gemini.sh`: generate TI2V reference images from prompt JSON through a Gemini/OpenAI-compatible API.
 - `serve_qwen3_omni_vllm.sh`: launch Qwen3-Omni with vLLM for MLLM judging.
 - `serve_minicpm_o_vllm.sh`: launch MiniCPM-o style vLLM workers in simple 1-8 GPU data parallel mode.
+- `run_minicpm_mllm_eval.sh`: one-command MiniCPM-o vLLM launch plus MLLM evaluation for any number of video models and targets.
 - `check_qwen_omni_vllm.sh`: sanity-check a Qwen-Omni vLLM endpoint.
 
 For the full prompt JSON contract, image prompt requirements, and image generation workflow, see [`docs/prompt_and_image_workflow.md`](../docs/prompt_and_image_workflow.md).
@@ -27,6 +29,7 @@ Current prompt JSON files keep one neutral `prompt` plus model-specific prompt f
 
 - daVinci-MagiHuman: `PROMPT_FIELD=prompt_magi`
 - MOVA: `PROMPT_FIELD=prompt_mova`
+- Ovi: `PROMPT_FIELD=prompt_ovi`
 - LTX-2: `PROMPT_FIELD=prompt_ltx`
 
 All video generation scripts default to `OVERWRITE=1`, so rerunning on the server replaces existing videos at the same `video_path`. To skip existing outputs instead:
@@ -153,9 +156,83 @@ Default MOVA command:
 PROMPT_JSON=data/prompts/A/A2_TimbreCorrectness.json bash scripts/generate_videos_mova.sh
 ```
 
+## Ovi Generation
+
+Default mode uses simple 8-GPU data parallel generation: 8 independent workers, one Ovi model per GPU, one shard of prompt samples per worker.
+
+The default is equivalent to:
+
+```bash
+PARALLEL_WORKERS=8 GPU_IDS=0,1,2,3,4,5,6,7 bash scripts/generate_videos_ovi.sh
+```
+
+The wrapper reads `prompt_ovi`, saves videos under `data/videos/ovi/<sample.video_path>`, and calls the Ovi checkout at:
+
+```text
+/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/Ovi
+```
+
+Override it with `OVI_DIR` if needed. It uses the `ovi` conda Python by default:
+
+```text
+/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/ovi/bin/python
+```
+
+For a dry plan:
+
+```bash
+DRY_RUN=1 IDS=1-16 bash scripts/generate_videos_ovi.sh
+```
+
 ## MLLM vLLM Data Parallel Serving
 
 `src/evaluate.py` sends all `Q1`-`Q5` questions for one sample in a single request. For throughput, run multiple independent vLLM servers and pass their base URLs to evaluation.
+
+Fast MiniCPM-o evaluation can be run with one command. The normal workflow is to edit the default config block at the top of `scripts/run_minicpm_mllm_eval.sh`, especially:
+
+```bash
+PYTHON_BIN=/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/havabench/bin/python
+VLLM_BIN=/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/havabench/bin/vllm
+DEFAULT_VIDEO_MODELS=ltx23,mova720,ovi
+DEFAULT_TARGETS=A1_SpeechNaturalness,AV1_LipSync
+DEFAULT_WORKERS=8
+DEFAULT_GPU_IDS=0,1,2,3,4,5,6,7
+```
+
+Then run:
+
+```bash
+bash scripts/run_minicpm_mllm_eval.sh
+```
+
+The script starts one vLLM worker per selected GPU, waits for all endpoints, then evaluates every requested generated-video model against every requested metric or dimension selector. You can still override the script defaults from the command line for one-off tests:
+
+```bash
+bash scripts/run_minicpm_mllm_eval.sh \
+  --video-model-name ltx23 \
+  --video-model-name mova720 \
+  --target AV1_LipSync \
+  --target A1_SpeechNaturalness \
+  --workers 8 \
+  --gpus 0,1,2,3,4,5,6,7
+```
+
+You can also pass comma-separated lists:
+
+```bash
+bash scripts/run_minicpm_mllm_eval.sh \
+  --video-model-names ltx23,mova720,ovi \
+  --targets A1_SpeechNaturalness,AV1_LipSync \
+  --workers 8
+```
+
+Each video model gets its own timestamped run folder, so rerunning the same command writes a new dated result instead of replacing the old result:
+
+```text
+outputs/<video_model>/mllm_minicpm-o-4_5/<targets>/minicpm_mllm_<video_model>_<YYYYMMDD_HHMMSS>/
+```
+
+The saved files include `summary.json`, `all_results.json`, and one `per_sample/*.json` file per sample by default. `summary.json` includes `mllm_score_summary`, which counts how many parsed answers scored `0`, `1`, and `2`, the total score, max score, and percentage of full score. Per-sample files preserve every question answer, parsed choice, numeric score, reason, and raw model text.
 
 MiniCPM-o 4.5 style 8-GPU data parallel serving:
 

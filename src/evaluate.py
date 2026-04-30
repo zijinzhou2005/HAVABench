@@ -330,6 +330,17 @@ def build_run_name(args: argparse.Namespace) -> str:
     return datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
 
 
+def reserve_result_dir(base_dir: Path, run_name: str) -> tuple[str, Path]:
+    candidate_name = run_name
+    candidate_dir = base_dir / candidate_name
+    suffix = 2
+    while candidate_dir.exists():
+        candidate_name = f"{run_name}_{suffix:02d}"
+        candidate_dir = base_dir / candidate_name
+        suffix += 1
+    return candidate_name, candidate_dir
+
+
 def split_csv_values(values: list[str | None]) -> list[str]:
     result: list[str] = []
     for value in values:
@@ -568,13 +579,13 @@ def main() -> None:
     video_base_dir = resolve_video_base_dir(args.video_dir, args.video_root, args.video_model_name)
     judge_label = build_judge_label(args)
     run_name = build_run_name(args)
-    result_dir = (
+    result_base_dir = (
         args.output_root
         / args.video_model_name
         / judge_label
         / build_run_label(args.target_tokens)
-        / run_name
     )
+    run_name, result_dir = reserve_result_dir(result_base_dir, run_name)
     tmp_audio_dir = result_dir / "_tmp_audio"
     needs_audio_dir = selected_dimensions_need_audio(
         selected_specs=selected_specs,

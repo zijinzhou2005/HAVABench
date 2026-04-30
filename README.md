@@ -104,6 +104,19 @@ python src/evaluate.py \
 
 For 1-8 GPU data-parallel MiniCPM-o serving, see `scripts/serve_minicpm_o_vllm.sh`.
 
+For the fastest MiniCPM-o path, use the combined launcher/evaluator. Edit the
+default config block at the top of `scripts/run_minicpm_mllm_eval.sh` for the
+Python environment, GPU count, generated-video model folders, and metric or
+dimension selectors, then run:
+
+```bash
+bash scripts/run_minicpm_mllm_eval.sh
+```
+
+MLLM results save every question answer in `all_results.json` and
+`per_sample/*.json`. `summary.json` includes parsed `0`/`1`/`2` score counts,
+total score, max score, and percentage of full score.
+
 ## Prompt And Generation Workflow
 
 For prompt JSON requirements, TI2V reference image generation, media path rules, and handoff notes for continuing prompt creation, see:
