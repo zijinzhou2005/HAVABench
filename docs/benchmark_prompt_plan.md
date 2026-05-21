@@ -2,7 +2,7 @@
 
 This document records the current full-benchmark prompt design used by `data/prompts/**.json`.
 
-The reproducible generator for most prompt packages is `agents/code/generate_full_benchmark_prompts.mjs`. A1 and A2 are currently maintained separately because they are hand-tuned template metrics: A1 for speech-quality/intelligibility questions, and A2 for natural audio-only timbre/source prompts.
+The runtime prompt packages are stored directly under `data/prompts/**.json`, which is the source of truth used by server-side generation and evaluation agents. A1 and A2 are hand-tuned template metrics: A1 for speech-quality/intelligibility questions, and A2 for natural audio-only timbre/source prompts.
 
 ## Runtime Shape
 
@@ -88,7 +88,7 @@ Each metric is organized to avoid a flat prompt pool. Some metrics use a true di
 
 | Metric group | Ladder logic |
 | --- | --- |
-| A1/A3 | clean or mild speech first, then whisper, far-field, reverberation, weather, overlap, emotion, and extreme speaking rate |
+| A1 | clean or mild speech first, then whisper, far-field, reverberation, weather, overlap, emotion, and extreme speaking rate |
 | A2 | common human voice timbre first, then singing, instruments, material events, and non-speech source timbre |
 | V1 | ordinary person/scene consistency first, then expression, viewpoint, occlusion, prop anchors, and long-range consistency |
 | V2 | face/mouth and hand structure first, then full-body joints, contact boundaries, and fine-detail artifacts |
