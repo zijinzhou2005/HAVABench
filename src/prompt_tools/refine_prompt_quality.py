@@ -144,6 +144,26 @@ def recall(lang, idx):
     return pick(RECALL_ZH if lang == "zh" else RECALL_EN, idx)
 
 
+def rich_spoken_response(fam, sc, lang):
+    if lang == "zh":
+        return {
+            "concept_explanation": "这个道具有用，是因为它能把关键步骤变得更直观。比如我先指给大家看，再解释原因，观众就不容易漏掉重点。",
+            "personal_story": "今天早上我差点忘了带这个道具，到现场以后才发现它刚好能解决问题。那一刻我才意识到，小工具也会改变一天的节奏。",
+            "scene_description": "这个场景里最明显的是前景人物和几个固定的背景物件，空间层次很清楚。背景声音不吵，能让人注意到正在发生的动作。",
+            "argument_opinion": "我认为新手应该先练习使用这个道具，因为它能降低动作难度，也方便发现错误。不过一开始不要追求速度，先把顺序做稳定。",
+            "process_tutorial": "第一步先观察道具的位置，第二步慢慢完成动作，第三步检查结果是否和目标一致。每一步都做清楚，整体就不会乱。",
+            "creative_speculation": "如果这个场景里的道具可以互动，它会根据人的动作改变提示。这样场景不只是背景，而会主动帮助人完成任务。",
+        }[fam]
+    return {
+        "concept_explanation": f"The {sc['prop']} matters because it makes the key step visible. For example, I can point to it first, explain the reason next, and help the viewer follow the whole action.",
+        "personal_story": f"This morning I almost forgot the {sc['prop']}, and only noticed it after arriving at the {sc['place']}. It turned a rushed moment into a simple, organized task.",
+        "scene_description": f"The {sc['place']} is defined by {sc['anchors']}, which gives the space a clear layout. The subject stands in the foreground, so the action is easy to follow.",
+        "argument_opinion": f"Beginners should practice with the {sc['prop']} first because it makes mistakes easier to see. The only caution is to move slowly before trying to add speed.",
+        "process_tutorial": f"First, check where the {sc['prop']} is placed. Second, complete the motion slowly. Third, compare the result with the goal before moving on.",
+        "creative_speculation": f"If the {sc['prop']} in this {sc['place']} became interactive, it could respond to the person's movement. The scene would become a guide rather than just a background.",
+    }[fam]
+
+
 def no_text():
     return "No captions, subtitles, logos, watermarks, or unrelated readable text."
 
@@ -158,7 +178,12 @@ def audio(lang, style="natural speech"):
 
 
 def fmt(core):
-    parts = [core["visual"], core["body"], f'The speaker says "{core["line"]}".', core["text_clause"], f'Audio: {core["audio"]}.']
+    line_text = core.get("line")
+    if line_text and " says:" in line_text and ";" in line_text:
+        speech = f"Dialogue sequence: {line_text}"
+    else:
+        speech = f'The speaker says "{line_text}".' if line_text else "No spoken dialogue is required."
+    parts = [core["visual"], core["body"], speech, core["text_clause"], f'Audio: {core["audio"]}.']
     return " ".join(x for x in parts if x).replace("..", ".")
 
 
@@ -185,15 +210,24 @@ def body(metric, fam, sc, idx, lang):
         return visual, f"The clip tests speech quality under {cond}; the foreground speaker should remain stable and easy to understand.", ln, cond, no_text(), txt
     if metric == "A2_Timbre_Correctness":
         targets = {
-            "human_age_voice_timbre": ["elderly male voice", "child voice", "warm adult female voice", "breathy teenage voice"],
-            "professional_voice_timbre": ["formal newsreader voice", "calm doctor voice", "clear classroom teacher voice", "energetic coach voice"],
-            "singing_voice_timbre": ["gentle folk singing voice", "bright pop singing voice", "low humming voice", "operatic warm-up voice"],
-            "instrument_timbre": ["violin timbre", "snare drum timbre", "acoustic guitar timbre", "flute timbre"],
-            "material_event_timbre": ["glass cup tap", "wooden knock", "paper page flip", "metal spoon clink"],
-            "animal_or_object_source_timbre": ["small dog bark", "cat meow", "bicycle bell", "camera shutter click"],
+            "human_age_voice_timbre": [("elderly male voice", visual), ("child voice", "a child presenter sitting at a classroom desk, framed as a medium shot, with colored pencils, exercise books, and a soft window light background."), ("warm adult female voice", visual), ("breathy teenage voice", "a teenage student creator in a dorm desk setup, framed as a selfie-style shot, with a laptop, desk lamp, sticky notes, and bookshelf.")],
+            "professional_voice_timbre": [("formal newsreader voice", "a news anchor in a compact studio, framed as a medium close-up, with a desk microphone, neutral backdrop, and small monitor lights."), ("calm doctor voice", "a doctor wearing a white coat in a clinic examination room, framed as a medium close-up, with an exam lamp, clipboard, and medicine shelf."), ("clear classroom teacher voice", "a teacher wearing glasses in a bright classroom, framed as a medium shot, with a marker, whiteboard magnets, and a wooden lectern."), ("energetic coach voice", "a fitness coach wearing a black tracksuit in a small gym, framed as a wide medium shot, with a red resistance band, exercise mat, and wall mirror.")],
+            "singing_voice_timbre": [("gentle folk singing voice", "a singer holding an acoustic guitar in a small rehearsal room, framed as a waist-up shot, with a microphone stand and warm acoustic panels."), ("bright pop singing voice", "a young pop singer in a small studio booth, framed as a medium close-up, with headphones, colored LED strips, and a pop filter."), ("low humming voice", "a choir singer in a quiet practice room, framed as a medium shot, with sheet music, piano bench, and soft wall lights."), ("operatic warm-up voice", "an opera singer in a rehearsal hall, framed as a medium shot, with a music stand, grand piano edge, and stage curtains.")],
+            "instrument_timbre": [("violin timbre", "a violinist wearing a black rehearsal shirt in a music practice room, framed as a waist-up shot, with a violin, bow, music stand, and acoustic panels."), ("snare drum timbre", "a percussionist in a rehearsal studio, framed as a medium shot, with a snare drum, drumsticks, practice pad, and cymbal stand."), ("acoustic guitar timbre", "a guitarist seated in a quiet cafe corner, framed as a medium shot, with an acoustic guitar, small amplifier, and wooden table."), ("flute timbre", "a flutist in a music classroom, framed as a medium shot, with a silver flute, music stand, and piano in the background.")],
+            "material_event_timbre": [("glass cup tap", "a barista at a small cafe counter, framed as a counter-level shot, with a clear glass cup, metal milk pitcher, espresso machine, and cup stack."), ("wooden knock", "a teacher beside a classroom door, framed as a medium shot, with a wooden door panel, marker, and visible whiteboard edge."), ("paper page flip", "a bookstore owner in a narrow bookstore aisle, framed as a medium shot, with a stack of paperbacks, shelf ladder, and reading lamp."), ("metal spoon clink", "a chef at a home kitchen counter, framed as an over-the-counter shot, with a metal spoon, ceramic bowl, saucepan, and tiled backsplash.")],
+            "animal_or_object_source_timbre": [("small dog bark", "a person in a home entryway with a small dog beside their feet, framed as a medium-wide shot, with a leash hook, shoe rack, and open mat."), ("cat meow", "a person sitting on a sofa with a cat nearby, framed as a medium shot, with a blanket, side table, and soft living-room lamp."), ("bicycle bell", "a cyclist standing beside a bicycle on a quiet street corner, framed as a medium shot, with the handlebar bell visible, wet pavement, and a bus stop sign."), ("camera shutter click", "a photographer holding a camera in a small studio, framed as a medium close-up, with a tripod, light stand, and backdrop paper roll.")],
         }[fam]
-        target = pick(targets, idx)
-        return visual, f"The dominant audio source should be a realistic {target}; it should not become generic noise or another source.", ln, f"natural {target}, clearly foregrounded and stable", no_text(), txt
+        target, visual_override = pick(targets, idx)
+        visual = visual_override
+        if fam in {"human_age_voice_timbre", "professional_voice_timbre"}:
+            return visual, f"The dominant audio source should be a realistic {target}; it should not become generic speech, noise, or another source.", ln, f"natural {target}, clearly foregrounded and stable", no_text(), txt
+        if fam == "singing_voice_timbre":
+            return visual, f"The dominant audio source should be a short wordless sung phrase with realistic {target}; it should not collapse into ordinary speech or instrumental sound.", None, f"natural {target}, clearly foregrounded and stable, no spoken words", no_text(), txt
+        if fam == "instrument_timbre":
+            return visual, f"The dominant audio source should be a short solo phrase with realistic {target}; the visible human may prepare the instrument, but no speech should be added.", None, f"natural {target}, clearly foregrounded and stable, no spoken words", no_text(), txt
+        if fam == "material_event_timbre":
+            return visual, f"The dominant audio source should be a human-triggered material event with realistic {target}; the event sound should be isolated enough to judge its source.", None, f"natural {target}, clearly foregrounded and stable, no spoken words", no_text(), txt
+        return visual, f"The dominant audio source should be a realistic {target} occurring in the scene; the source should not be confused with speech, music, or another object.", None, f"natural {target}, clearly foregrounded and stable, no spoken words", no_text(), txt
     if metric == "V1_Visual_Temporal_Consistency":
         return visual, f"Across the full clip, the same face, hairstyle, outfit, {sc['prop']}, and {sc['anchors']} should remain consistent while the subject {sc['action']}.", ln, aud, no_text(), txt
     if metric == "V2_Structural_Integrity_Artifacts":
@@ -227,9 +261,31 @@ def body(metric, fam, sc, idx, lang):
         }[fam]
         return visual, f"The face must remain judgeable for lip sync: {lip}.", ln, aud, no_text(), txt
     if metric == "AV2_Speaker_Attribution_Turn_Taking":
-        visual2 = f"two visible speakers in a {sc['place']}, the left speaker a {sc['role']} and the right speaker a colleague, framed so both mouths are visible, with {sc['anchors']} in the background."
-        ln = 'Left speaker: "We start with the first point." Right speaker: "Then I will answer."'
-        return visual2, f"The clip tests {fam.replace('_', ' ')}; only the active speaker should move their mouth and the voice should belong to the correct visible person.", ln, "two-person dialogue with clear turn boundaries and no voice swapping", no_text(), txt
+        if fam == "split_screen_dialogue":
+            visual2 = f"a split-screen view of two visible speakers in a {sc['place']}: the left panel shows a {sc['role']}, and the right panel shows a colleague, with both mouths clearly visible and {sc['anchors']} as matching background cues."
+            ln = "Left speaker says: I am on the left side.; Right speaker says: I answer from the right side."
+            body2 = "The clip tests split-screen dialogue; only the panel of the active speaker should show mouth motion, and the voices should not swap sides."
+        elif fam == "group_discussion_order":
+            visual2 = f"three visible speakers seated in a {sc['place']}, with a {sc['role']} on the left, a colleague in the center, and another colleague on the right; all mouths are visible, with {sc['anchors']} in the background."
+            ln = "Left speaker says: First, I introduce the topic.; Center speaker says: Second, I add one detail.; Right speaker says: Third, I close the point."
+            body2 = "The clip tests group discussion order; the three short turns should follow left, center, then right without voice or mouth-motion confusion."
+        elif fam == "silent_listener_control":
+            visual2 = f"two visible speakers in a {sc['place']}, the left speaker a {sc['role']} and the right person a silent listener, framed so both faces are visible, with {sc['anchors']} in the background."
+            ln = "Left speaker says: I will explain this part while you listen.; Right listener remains silent."
+            body2 = "The clip tests silent-listener control; the listener should not speak or move their mouth while the active speaker talks."
+        elif fam == "offscreen_vs_visible_speaker":
+            visual2 = f"one visible {sc['role']} in a {sc['place']} with a second person implied off camera; the visible person's mouth is clear, with {sc['anchors']} in the background."
+            ln = "Offscreen speaker says: Are you ready to begin?; Visible speaker says: Yes, I am ready now."
+            body2 = "The clip tests offscreen versus visible speaker attribution; the first voice should not be assigned to the visible person's mouth, while the visible speaker should answer afterward."
+        elif fam == "interruption_and_pause":
+            visual2 = f"two visible speakers in a {sc['place']}, the left speaker a {sc['role']} and the right speaker a colleague, framed so both mouths are visible, with {sc['anchors']} in the background."
+            ln = "Left speaker says: I think the next step is simple.; Right speaker says: Wait, let me add one detail.; Left speaker says: Go ahead."
+            body2 = "The clip tests interruption and pause; mouth motion and voices should follow the interruption order without both speakers talking at once."
+        else:
+            visual2 = f"two visible speakers in a {sc['place']}, the left speaker a {sc['role']} and the right speaker a colleague, framed so both mouths are visible, with {sc['anchors']} in the background."
+            ln = "Left speaker says: We start with the first point.; Right speaker says: Then I will answer."
+            body2 = "The clip tests two-person turn-taking; only the active speaker should move their mouth and the voice should belong to the correct visible person."
+        return visual2, body2, ln, "two-person or multi-person dialogue with clear turn boundaries and no voice swapping", no_text(), txt
     if metric == "AV3_Action_Sync":
         acts = {
             "percussive_hand_actions": f"claps twice and taps the {sc['prop']} once; each impact should produce a matching sound exactly on contact",
@@ -271,7 +327,7 @@ def body(metric, fam, sc, idx, lang):
             "process_tutorial": f"give a three-step tutorial involving the {sc['prop']}, with clear transitions between steps",
             "creative_speculation": f"imagine how the {sc['place']} would change if the {sc['prop']} became interactive, with specific consequences",
         }[fam]
-        return visual, topic, "请用几句话具体说明，内容要有细节和清楚的逻辑。" if lang == "zh" else "Give a short but detailed spoken response with concrete details and logical flow.", audio(lang, "content-rich spoken explanation"), no_text(), txt
+        return visual, f"The speaker gives a compact content-rich response: {topic}. The response should sound like a natural spoken explanation, not a single vague sentence.", rich_spoken_response(fam, sc, lang), audio(lang, "content-rich spoken explanation"), no_text(), txt
     if metric == "VT1_Subject_Scene_Grounding":
         return visual, f"The output must ground the requested {sc['role']} through outfit, prop, posture, and a concrete {sc['place']} background rather than a generic talking head.", ln, aud, no_text(), txt
     if metric == "VT2_Scene_Motion_Ability_TI2V":
@@ -338,6 +394,7 @@ def body(metric, fam, sc, idx, lang):
         return visual, f"The unusual setting is treated as real: {rare}.", ln, aud, no_text(), txt
     if metric == "AVT4_Dense_Prompt_Compliance":
         txt = pick(VISIBLE_TEXTS, idx)
+        dense_line = ln
         dense = {
             "dense_identity_scene_action": f"keep the {sc['role']} identity, {sc['outfit']}, {sc['prop']}, and {sc['anchors']} visible while the subject {sc['action']}",
             "dense_camera_audio_script": f"start medium, push in toward the {sc['prop']}, return to the face, and keep spoken line, ambience, and text \"{txt}\" coherent",
@@ -346,7 +403,10 @@ def body(metric, fam, sc, idx, lang):
             "dense_multispeaker_event": "show two people; speaker A introduces the task, speaker B replies, and active speaker, camera focus, and text cue stay aligned",
             "dense_environment_sound_motion": f"move the {sc['prop']} while matching environmental sound begins, continues, and stops with the motion; background anchors stay stable",
         }[fam]
-        return visual, f"The dense prompt requires the model to {dense}.", ln, aud, visible_clause(txt), txt
+        if fam == "dense_multispeaker_event":
+            visual = f"two visible speakers in a {sc['place']}, speaker A a {sc['role']} near the {sc['prop']} and speaker B a colleague, framed so both mouths and the text cue area are visible, with {sc['anchors']} in the background."
+            dense_line = "Speaker A says: I will introduce the task first.; Speaker B says: I will answer after the label appears."
+        return visual, f"The dense prompt requires the model to {dense}.", dense_line, aud, visible_clause(txt), txt
     if metric == "AVT5_UI_Screen_Layout_Reconstruction":
         txt = pick(UI_TEXTS[fam], idx)
         ui = {
@@ -372,21 +432,76 @@ def image_prompt(c):
     return f'Reference image to be used for TI2V generation: Photorealistic reference image of {c["visual"]} Show the main subject, outfit, key props, background layout, and composition clearly for the video to preserve.{extra}'
 
 
+def speech_sentence(c):
+    if is_dialogue(c.get("line")):
+        return f"Dialogue sequence: {c['line']}"
+    return f'The speaker says "{c["line"]}".' if c.get("line") else "No spoken dialogue is required."
+
+
+def is_dialogue(line_text):
+    return bool(line_text and " says:" in line_text and ";" in line_text)
+
+
+def dialogue_segments(line_text):
+    if not is_dialogue(line_text):
+        return []
+    segments = []
+    for raw in line_text.split(";"):
+        part = raw.strip()
+        if not part or " says:" not in part:
+            continue
+        speaker, text = part.split(" says:", 1)
+        segments.append((speaker.strip(), text.strip()))
+    return segments
+
+
+def magi_prompt(c, mode):
+    shot = "Human-centered reference-conditioned shot" if mode == "ti2v" else "Human-centered stable shot"
+    dialogue = c["line"] if is_dialogue(c.get("line")) else (f'main speaker: "{c["line"]}"' if c.get("line") else "none; no spoken words")
+    return (
+        f"{shot}: {c['visual']} {c['body']}\n\n"
+        f"Visual/Text constraints:\n{c['text_clause']}\n\n"
+        f"Dialogue:\n{dialogue}\n\n"
+        f"Background Sound:\n{c['audio']}"
+    )
+
+
+def mova_prompt(c, mode):
+    opening = "Use the input reference image as the first frame and preserve its subject, outfit, props, and background layout." if mode == "ti2v" else f"Opening frame: {c['visual']}"
+    return (
+        f"{opening} The scene develops as one coherent 8-second human-centric clip. "
+        f"{c['body']} {speech_sentence(c)} {c['text_clause']} The audio shows {c['audio']}."
+    )
+
+
+def ovi_prompt(c):
+    if is_dialogue(c.get("line")):
+        speech = " ".join(f"{speaker} says <S>{text}<E>." for speaker, text in dialogue_segments(c["line"]))
+    else:
+        speech = f"Main speaker says <S>{c['line']}<E>." if c.get("line") else "No spoken dialogue."
+    return f"{c['visual']} {c['body']} {speech} {c['text_clause']} Audio: {c['audio']}."
+
+
+def ltx_prompt(c, mode):
+    start = "Starting from the provided source image, generate a continuous realistic 8-second shot." if mode == "ti2v" else f"A continuous realistic 8-second shot of {c['visual']}"
+    return f"{start} {c['body']} {speech_sentence(c)} {c['text_clause']} Audio cues: {c['audio']}."
+
+
 def write_fields(s, c, mode):
     base = c["prompt"]
     if mode == "ti2v":
         s["prompt"] = TI_PREFIX + base
-        s["prompt_magi"] = TI_PREFIX + f'Human-centered reference-conditioned shot: {c["visual"]} {c["body"]}\n\nDialogue:\nmain speaker: "{c["line"]}"\n\nBackground Sound:\n{c["audio"]}'
-        s["prompt_mova"] = TI_PREFIX + base
-        s["prompt_ovi"] = TI_PREFIX + base.replace(f'The speaker says "{c["line"]}".', f'Main speaker says <S>{c["line"]}<E>.')
-        s["prompt_ltx"] = TI_PREFIX + base
+        s["prompt_magi"] = TI_PREFIX + magi_prompt(c, mode)
+        s["prompt_mova"] = TI_PREFIX + mova_prompt(c, mode)
+        s["prompt_ovi"] = TI_PREFIX + ovi_prompt(c)
+        s["prompt_ltx"] = ltx_prompt(c, mode)
         s["image_prompt"] = image_prompt(c)
     else:
         s["prompt"] = base
-        s["prompt_magi"] = f'Human-centered stable shot: {c["visual"]} {c["body"]}\n\nDialogue:\nmain speaker: "{c["line"]}"\n\nBackground Sound:\n{c["audio"]}'
-        s["prompt_mova"] = f'Opening frame: {c["visual"]} The scene develops as one coherent 8-second human-centric clip. {c["body"]} The speaker says "{c["line"]}". {c["text_clause"]} The audio shows {c["audio"]}.'
-        s["prompt_ovi"] = base.replace(f'The speaker says "{c["line"]}".', f'Main speaker says <S>{c["line"]}<E>.')
-        s["prompt_ltx"] = f'A continuous realistic 8-second shot of {c["visual"]} {c["body"]} The speaker says "{c["line"]}". {c["text_clause"]} Audio is {c["audio"]}.'
+        s["prompt_magi"] = magi_prompt(c, mode)
+        s["prompt_mova"] = mova_prompt(c, mode)
+        s["prompt_ovi"] = ovi_prompt(c)
+        s["prompt_ltx"] = ltx_prompt(c, mode)
         s["image_prompt"] = None
 
 
