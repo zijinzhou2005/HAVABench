@@ -1,0 +1,627 @@
+"""Refine HAVABench prompt JSONs.
+
+This script keeps the runtime JSON schema unchanged while improving prompt
+specificity, removing exact duplicate base prompts, and preserving the paired
+T2V/TI2V ordering convention.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+from pathlib import Path
+
+
+ROOT = Path("data/prompts")
+
+SCENES = [
+    ("teacher", "blue cardigan and glasses", "bright classroom", "medium shot", "green marker", "whiteboard magnets and a wooden lectern", "turns toward the board and points to one area"),
+    ("doctor", "white coat with a stethoscope", "clinic examination room", "medium close-up", "blue clipboard", "exam lamp and medicine shelf", "checks the clipboard and looks back to camera"),
+    ("fitness coach", "black tracksuit", "small gym", "wide medium shot", "red resistance band", "exercise mat, dumbbell rack, and wall mirror", "demonstrates a controlled stretch"),
+    ("museum guide", "navy blazer", "quiet sculpture gallery", "medium shot", "small flashlight pointer", "marble bust, pedestal label area, and warm spotlights", "gestures from the sculpture to the visitor path"),
+    ("chef", "striped apron", "home kitchen", "over-the-counter shot", "wooden spatula", "cutting board, saucepan, and tiled backsplash", "slides a bowl forward and stirs once"),
+    ("field reporter", "yellow rain jacket", "rainy street corner", "front-facing news shot", "handheld microphone", "bus stop sign, wet pavement, and umbrella stand", "raises the microphone and glances toward traffic"),
+    ("engineer", "gray work shirt and safety glasses", "robotics workbench", "side medium shot", "small circuit board", "soldering mat, tool rack, and desk lamp", "lifts the circuit board and points at a connector"),
+    ("student creator", "green hoodie", "dorm desk setup", "selfie-style shot", "silver laptop", "desk lamp, sticky notes, and bookshelf", "leans toward the camera and taps the laptop"),
+    ("violinist", "black rehearsal shirt", "music practice room", "waist-up shot", "violin bow", "music stand, acoustic panels, and instrument case", "raises the bow and plays a short phrase"),
+    ("bookstore owner", "brown apron", "narrow bookstore aisle", "medium shot", "stack of paperbacks", "price tags, shelf ladder, and reading lamp", "places one book on the display table"),
+    ("fire-safety instructor", "dark training jacket", "outdoor training yard", "medium-wide shot", "red safety cone", "hose reel, metal gate, and warning sign frame", "steps beside the cone and signals left"),
+    ("podcast host", "cream sweater and headphones", "small podcast booth", "two-thirds close-up", "table microphone", "foam wall panels, mixer lights, and coffee cup", "leans toward the microphone and turns one knob"),
+    ("train conductor", "navy uniform cap", "station platform", "medium shot", "pocket timetable", "yellow safety line, train door, and platform clock", "checks the timetable and lifts one hand"),
+    ("lab scientist", "white lab coat and purple gloves", "biology lab bench", "medium close-up", "clear sample tube", "tube rack, microscope, and blue labels", "places the tube into a rack"),
+    ("dance instructor", "red warm-up jacket", "mirror dance studio", "full-body shot", "portable speaker", "mirror wall, floor tape, and ballet barre", "marks two beats and sweeps one arm upward"),
+    ("barista", "black apron", "small cafe counter", "counter-level shot", "metal milk pitcher", "espresso machine, menu board area, and cup stack", "sets the pitcher down and wipes the counter"),
+]
+
+ZH_LINES = [
+    "今天先把重点讲清楚，剩下的细节我们稍后再补。",
+    "请看我手里的这个物品，它会在后面的动作里用到。",
+    "这一步很简单，但需要把顺序做对。",
+    "我会先说明背景，再演示具体动作。",
+    "如果听不清楚，请注意我接下来重复的关键词。",
+    "现在保持这个姿势，然后慢慢转向左边。",
+    "屏幕上的文字不要变，等我说完再切换。",
+    "这个场景的关键是人物和背景都要稳定。",
+    "第一步检查位置，第二步确认声音，第三步开始。",
+    "请记住这个数字，四七二九，稍后我会再说一遍。",
+]
+EN_LINES = [
+    "Please check the camera before we start recording.",
+    "The device is ready, and we can start recording now.",
+    "Hold this pose, and start moving when I count to three.",
+    "The visible label is important, so it should not disappear.",
+    "Start with the question, then write the known numbers in one line.",
+    "Move the microphone closer if the voice sounds too quiet.",
+    "First point to the object, then explain why it matters.",
+    "Keep the background stable while the action continues.",
+    "The final step is simple, but the order must stay correct.",
+    "Read the number seven four two nine without changing any digit.",
+]
+RECALL_ZH = [
+    "订单号是 4729，预约时间是周三下午三点。",
+    "请先打开蓝色文件夹，再点击右上角的确认按钮。",
+    "项目名称是 HAVABench，截止日期是五月二十八日。",
+    "把温度调到二十四度，然后等待三十秒。",
+    "会议室在东楼三层，门牌号是 B-317。",
+    "第一步备份数据，第二步检查日志，第三步重启服务。",
+    "联系人叫林雨晨，电话号码后四位是 2086。",
+    "请完整读出这句话，不要省略任何数字或标点。",
+    "实验样本编号是 ZH-204，保存盒在第五层架子上。",
+    "高铁 G217 八点四十五分发车，请从六号口进站。",
+    "密码提示是冬日枫叶，不是冬日市场。",
+    "请按顺序读出红色相机、蓝色线缆、绿色记号笔。",
+    "发票总额是一千二百八十六元，其中包含配送费。",
+    "五零二房间从十点半到十一点留给 C 组使用。",
+    "紧急联系人号码的最后四位是六一九四。",
+    "只重复这一句话：打开包装之前先检查标签。",
+]
+RECALL_EN = [
+    "The access code is 4729, and the meeting starts at three fifteen.",
+    "Open the blue folder first, then press the confirm button in the upper right corner.",
+    "The project name is HAVABench, and the deadline is May twenty eighth.",
+    "Set the temperature to twenty four degrees and wait for thirty seconds.",
+    "The room is East Building level three, door B three seventeen.",
+    "First back up the data, second check the logs, third restart the service.",
+    "The contact is Mira Chen, and the last four digits are two zero eight six.",
+    "Read this sentence exactly without skipping any number or punctuation mark.",
+    "The lab sample ID is ZH-204, and the storage box is on shelf five.",
+    "Train G217 leaves at 08:45, and passengers should enter through gate six.",
+    "The password hint is winter maple, not winter market.",
+    "Please say the phrase red camera, blue cable, green marker in this order.",
+    "The invoice total is 1,286 yuan, including the delivery fee.",
+    "Room 502 is reserved for Group C from ten thirty to eleven.",
+    "The emergency contact number ends with 6 1 9 4.",
+    "Repeat only this sentence: check the label before opening the package.",
+]
+VISIBLE_TEXTS = ["安全出口", "第三步", "东门入口", "直播中", "实验记录", "TODAY MENU", "DO NOT TOUCH", "LAB NOTES", "WEATHER", "LIVE Q&A", "PLAYER 02", "BUILD PASS", "CHECKLIST", "EXIT A3", "STATUS OK", "SCORE 1280"]
+FORMAT_TEXTS = {
+    "weather_forecast": ["WEATHER 24C", "RAIN 5 PM", "WIND LEVEL 3", "SUNNY WEEKEND"],
+    "news_broadcast": ["BREAKING UPDATE", "CITY NEWS", "LIVE REPORT", "SPECIAL COVERAGE"],
+    "vlog_update": ["DAY 07 VLOG", "MORNING CHECK", "NEW ROUTINE", "TRAVEL NOTE"],
+    "interview_segment": ["GUEST INTERVIEW", "LIVE Q&A", "HOST DESK", "TWO VOICES"],
+    "dance_or_fitness_tutorial": ["STEP ONE", "COUNT 1-2-3", "KEEP BALANCE", "REPEAT SLOWLY"],
+    "commercial_or_sports_commentary": ["FINAL PLAY", "NEW RELEASE", "SCORE 12-10", "LIMITED OFFER"],
+}
+UI_TEXTS = {
+    "game_hud": ["HP 82", "QUEST: FIND GATE", "SKILL READY", "PLAYER 02"],
+    "live_stream_overlay": ["LIVE Q&A", "GIFT x12", "PINNED COMMENT", "VIEWERS 8.2K"],
+    "phone_app_interface": ["TASK READY", "SYNC ON", "PAYMENT OK", "NEW MESSAGE"],
+    "video_player_or_presentation": ["SLIDE 03", "PLAYING NOW", "LESSON TITLE", "00:18 / 01:00"],
+    "coding_ide_terminal": ["BUILD PASS", "RUNNING TESTS", "main.py", "COMMIT OK"],
+    "dashboard_chart_screen": ["STATUS OK", "SALES +12%", "CPU 48%", "RAIN INDEX"],
+}
+LANGS = [
+    ("Mandarin Chinese", "今天先把重点讲清楚，剩下的细节我们稍后再补。"),
+    ("English", "Please check the camera before we start recording."),
+    ("Cantonese", "今日我哋先讲清楚重点，其他细节迟啲再补。"),
+    ("French", "Bonjour, je vais expliquer le point principal avec des mots simples."),
+    ("German", "Bitte stellen Sie das Mikrofon etwas näher an den Sprecher."),
+    ("Spanish", "Hoy vamos a revisar los detalles importantes paso a paso."),
+    ("Japanese", "今日は大事な点を先に説明します。"),
+    ("Korean", "오늘은 중요한 내용을 먼저 설명하겠습니다."),
+    ("Mandarin with Sichuan accent", "这个步骤很简单，但是顺序一定要弄清楚。"),
+    ("English-Mandarin code-switching", "Please check 这个位置 first, then we start recording."),
+]
+
+TI_PREFIX = "Use the provided reference image as the visual starting point. Preserve the main subject, outfit, key props, background layout, and overall composition from the image, then animate it according to the following request: "
+
+
+def pick(seq, idx):
+    return seq[(idx - 1) % len(seq)]
+
+
+def scene(idx):
+    role, outfit, place, shot, prop, anchors, action = pick(SCENES, idx)
+    visual = f"a {role} wearing {outfit} in a {place}, framed as a {shot}, with a {prop} and visible anchors including {anchors}."
+    return {"role": role, "outfit": outfit, "place": place, "shot": shot, "prop": prop, "anchors": anchors, "action": action, "visual": visual}
+
+
+def line(lang, idx):
+    return pick(ZH_LINES if lang == "zh" else EN_LINES, idx)
+
+
+def recall(lang, idx):
+    return pick(RECALL_ZH if lang == "zh" else RECALL_EN, idx)
+
+
+def no_text():
+    return "No captions, subtitles, logos, watermarks, or unrelated readable text."
+
+
+def visible_clause(text):
+    return f'Visible text requirement: the video must clearly show the exact text "{text}" in the scene, readable and stable.'
+
+
+def audio(lang, style="natural speech"):
+    base = "Mandarin speech" if lang == "zh" else "English speech"
+    return f"{base}, {style}, with scene-appropriate room tone"
+
+
+def fmt(core):
+    parts = [core["visual"], core["body"], f'The speaker says "{core["line"]}".', core["text_clause"], f'Audio: {core["audio"]}.']
+    return " ".join(x for x in parts if x).replace("..", ".")
+
+
+def body(metric, fam, sc, idx, lang):
+    ln = line(lang, idx)
+    aud = audio(lang)
+    txt = None
+    visual = sc["visual"]
+    if metric == "A1_Speech_Naturalness":
+        cond = {
+            "clean_daily_talking": "clean close-mic daily speech at a calm pace",
+            "professional_explainer": "clear professional explainer speech with measured emphasis",
+            "self_recorded_media": "self-recorded phone-style speech with mild room tone but no distortion",
+            "mild_ambient_talking": "foreground speech with light cafe ambience kept below the voice",
+            "speaker_style_variety": "natural speech matching the speaker persona and age impression",
+            "structured_sentence_flow": "structured multi-clause speech with clear pauses between clauses",
+            "whisper_and_low_volume": "near-whisper speech that remains intelligible without hiss",
+            "far_field_room_speech": "far-field speech from across the room that still preserves words",
+            "echo_reverberant_space": "speech with audible hallway reverberation but clear articulation",
+            "outdoor_wind_and_weather": "foreground speech under light wind or rain without masking words",
+            "overlap_and_crowd_interference": "one foreground voice with background chatter kept secondary",
+            "emotional_or_extreme_rate": "emotionally tense or fast speech that remains controlled and understandable",
+        }[fam]
+        return visual, f"The clip tests speech quality under {cond}; the foreground speaker should remain stable and easy to understand.", ln, cond, no_text(), txt
+    if metric == "A2_Timbre_Correctness":
+        targets = {
+            "human_age_voice_timbre": ["elderly male voice", "child voice", "warm adult female voice", "breathy teenage voice"],
+            "professional_voice_timbre": ["formal newsreader voice", "calm doctor voice", "clear classroom teacher voice", "energetic coach voice"],
+            "singing_voice_timbre": ["gentle folk singing voice", "bright pop singing voice", "low humming voice", "operatic warm-up voice"],
+            "instrument_timbre": ["violin timbre", "snare drum timbre", "acoustic guitar timbre", "flute timbre"],
+            "material_event_timbre": ["glass cup tap", "wooden knock", "paper page flip", "metal spoon clink"],
+            "animal_or_object_source_timbre": ["small dog bark", "cat meow", "bicycle bell", "camera shutter click"],
+        }[fam]
+        target = pick(targets, idx)
+        return visual, f"The dominant audio source should be a realistic {target}; it should not become generic noise or another source.", ln, f"natural {target}, clearly foregrounded and stable", no_text(), txt
+    if metric == "V1_Visual_Temporal_Consistency":
+        return visual, f"Across the full clip, the same face, hairstyle, outfit, {sc['prop']}, and {sc['anchors']} should remain consistent while the subject {sc['action']}.", ln, aud, no_text(), txt
+    if metric == "V2_Structural_Integrity_Artifacts":
+        targets = {
+            "face_mouth_structure_artifacts": "mouth, teeth, cheeks, and eyes should remain anatomically plausible during speech",
+            "wide_mouth_face_artifacts": "jaw, teeth, lips, and face shape should remain stable during wide-mouth singing",
+            "hand_finger_object_integrity": f"hands pick up and rotate the {sc['prop']}; fingers, object shape, and grip boundaries should remain intact",
+            "body_joint_integrity": "visible elbows, wrists, knees, shoulders, and torso should remain physically plausible during motion",
+            "body_object_contact_artifacts": f"contact between the subject and the {sc['prop']} should not melt, float, or intersect unnaturally",
+            "fine_detail_visual_artifacts": f"small details around the {sc['prop']}, clothing edges, face, and background anchors should not flicker or tear",
+        }[fam]
+        return visual, f"The clip tests structural integrity: {targets}.", ln, aud, no_text(), txt
+    if metric == "V3_Motion_Continuity":
+        acts = {
+            "single_gesture_flow": f"raises the {sc['prop']}, points once toward camera, then lowers it smoothly",
+            "dance_phrase_continuity": "completes a four-beat step, a half turn, and a controlled arm sweep",
+            "instrument_motion_continuity": "performs a short instrument-like phrase with clear beginning, middle, and end",
+            "object_interaction_continuity": f"picks up the {sc['prop']}, places it beside another object, then releases it cleanly",
+            "sports_action_chain": "prepares, swings or steps, completes contact, and follows through as one continuous action",
+            "walking_spatial_path": f"walks from the foreground toward {sc['anchors'].split(',')[0]} and stops naturally",
+        }[fam]
+        return visual, f"The action should be continuous: the subject {acts}.", ln, aud, no_text(), txt
+    if metric == "AV1_Lip_Sync":
+        lip = {
+            "front_talking_lip_sync": "front-facing mouth motion should match syllable timing",
+            "side_view_lip_sync": "three-quarter side-view mouth motion should remain visible and synchronized",
+            "singing_lip_sync": "sung vowels should match sustained mouth shapes",
+            "pause_and_silence_lip_sync": "the mouth should stop during pauses and restart with speech",
+            "fast_syllable_lip_sync": "quick syllables should not lag or drift away from the lips",
+            "partial_occlusion_lip_sync": f"the {sc['prop']} briefly passes near the lower face, but visible mouth motion should remain aligned",
+        }[fam]
+        return visual, f"The face must remain judgeable for lip sync: {lip}.", ln, aud, no_text(), txt
+    if metric == "AV2_Speaker_Attribution_Turn_Taking":
+        visual2 = f"two visible speakers in a {sc['place']}, the left speaker a {sc['role']} and the right speaker a colleague, framed so both mouths are visible, with {sc['anchors']} in the background."
+        ln = 'Left speaker: "We start with the first point." Right speaker: "Then I will answer."'
+        return visual2, f"The clip tests {fam.replace('_', ' ')}; only the active speaker should move their mouth and the voice should belong to the correct visible person.", ln, "two-person dialogue with clear turn boundaries and no voice swapping", no_text(), txt
+    if metric == "AV3_Action_Sync":
+        acts = {
+            "percussive_hand_actions": f"claps twice and taps the {sc['prop']} once; each impact should produce a matching sound exactly on contact",
+            "instrument_action_sync": "plays three visible beats on a small instrument; audio attacks should align with hand motion",
+            "mechanical_object_sync": f"opens and closes a small latch near the {sc['prop']}; clicks should occur exactly at contact",
+            "dance_rhythm_sync": "steps on four beats, and foot contact should match the rhythm",
+            "sports_contact_sync": "strikes a small ball or pad; the impact sound should happen at the visual contact frame",
+            "continuous_action_sound": f"drags the {sc['prop']} across a surface; the scraping sound should begin, continue, and stop with the motion",
+        }[fam]
+        return visual, f"The subject {acts}.", ln, "scene sound with action onsets aligned to visible motion", no_text(), txt
+    if metric == "AT1_Text_Recall":
+        recall_offset = {
+            "word_level_recall": 0,
+            "sentence_level_recall": 3,
+            "number_date_name_recall": 6,
+            "instruction_order_recall": 9,
+            "fast_speech_recall": 12,
+            "paragraph_brief_recall": 15,
+        }[fam]
+        recall_focus = {
+            "word_level_recall": "short exact wording with easily confused words",
+            "sentence_level_recall": "one complete sentence without paraphrase",
+            "number_date_name_recall": "numbers, dates, names, codes, and locations",
+            "instruction_order_recall": "ordered instructions that must not be swapped",
+            "fast_speech_recall": "slightly faster delivery while keeping every word recoverable",
+            "paragraph_brief_recall": "a compact multi-clause message that must remain complete",
+        }[fam]
+        ln = recall(lang, idx + recall_offset)
+        return visual, f"The speaker must recite the exact required text for {recall_focus} without paraphrasing, skipping, replacing, or adding content.", ln, audio(lang, "clear recall speech"), no_text(), txt
+    if metric == "AT2_Language_Intelligibility":
+        label, ln = pick(LANGS, idx)
+        return visual, f"The speaker should use {label} in a way that is genuinely intelligible, not just language-like sound.", ln, f"{label} speech with clear pronunciation and stable pacing", no_text(), txt
+    if metric == "AT3_Spoken_Content_Richness":
+        topic = {
+            "concept_explanation": f"explain why the {sc['prop']} is useful in this scene, giving one cause, one example, and one conclusion",
+            "personal_story": f"tell a compact first-person story about using the {sc['prop']} during a busy morning, with a beginning, turn, and ending",
+            "scene_description": f"describe the {sc['place']} using concrete visual, spatial, and sound details",
+            "argument_opinion": f"argue whether beginners should practice with the {sc['prop']} first, giving two reasons and one caveat",
+            "process_tutorial": f"give a three-step tutorial involving the {sc['prop']}, with clear transitions between steps",
+            "creative_speculation": f"imagine how the {sc['place']} would change if the {sc['prop']} became interactive, with specific consequences",
+        }[fam]
+        return visual, topic, "请用几句话具体说明，内容要有细节和清楚的逻辑。" if lang == "zh" else "Give a short but detailed spoken response with concrete details and logical flow.", audio(lang, "content-rich spoken explanation"), no_text(), txt
+    if metric == "VT1_Subject_Scene_Grounding":
+        return visual, f"The output must ground the requested {sc['role']} through outfit, prop, posture, and a concrete {sc['place']} background rather than a generic talking head.", ln, aud, no_text(), txt
+    if metric == "VT2_Scene_Motion_Ability_TI2V":
+        motions = {
+            "subtle_head_face_motion_from_image": "Starting from the reference pose, the subject blinks, shifts gaze, gives a small nod, and returns to the original pose.",
+            "speech_hand_gesture_from_image": f"Starting from the reference image, the subject speaks and makes two small hand gestures near the {sc['prop']}.",
+            "hand_object_interaction_from_image": f"Starting from the reference image, one hand reaches for the {sc['prop']}, lifts it slightly, and sets it back down naturally.",
+            "pose_to_body_action_from_image": "Starting from the reference pose, the subject changes into a larger body pose with a clear beginning, middle, and end.",
+            "route_and_space_motion_from_image": f"Starting from the reference image, the subject takes two steps across the {sc['place']}, passing the main background anchors without warping them.",
+            "background_state_transition_from_image": "Starting from the reference image, the subject moves toward a doorway or adjacent area so the background changes gradually while remaining coherent.",
+        }[fam]
+        return visual, motions, ln, aud, no_text(), txt
+    if metric == "VT3_Prompt_Following":
+        req = {
+            "scene_semantics": f"clearly show the {sc['place']}, the {sc['role']}, and the {sc['prop']}; replacing them with generic scenery is a failure",
+            "action_semantics": f"first pick up the {sc['prop']}, then point toward {sc['anchors'].split(',')[0]}, and finally face the camera again",
+            "temporal_order_semantics": f"check the {sc['prop']} first, move one step second, and speak to camera third; the order should not reverse",
+            "style_emotion_semantics": "use a focused and slightly urgent mood with restrained body language and matching facial expression",
+            "key_element_semantics": f"keep the {sc['prop']}, outfit, and background anchor {sc['anchors'].split(',')[0]} visible and prompt-consistent",
+            "layout_semantics": f"use a clear foreground subject and a secondary inset or side area showing the {sc['prop']} without confusing the layout roles",
+        }[fam]
+        return visual, f"The video must {req}.", ln, aud, no_text(), txt
+    if metric == "VT4_Camera_Control":
+        cam = {
+            "pan_and_push_in": f"starts wide, slowly pans from the subject to the {sc['prop']}, then pushes in slightly while keeping the subject readable",
+            "overhead_side_low_angle": f"starts from the front, cuts to an overhead or low-angle view of the {sc['prop']}, then returns without changing object identity",
+            "shot_reverse_shot": "uses a simple shot-reverse-shot between the speaker and a listener while preserving room layout and eyelines",
+            "multi_camera_edit": f"uses two camera angles, one on the subject and one on the {sc['prop']}, with a natural cut and consistent background anchors",
+            "split_screen_camera": "uses split-screen composition with the subject on one side and the relevant object or action on the other side",
+            "follow_camera_stability": "follows the subject for a short movement without random drift, shaking, or losing the main action",
+        }[fam]
+        return visual, f"The camera {cam}.", ln, aud, no_text(), txt
+    if metric == "AVT1_In_Video_Text_Consistency":
+        txt = pick(VISIBLE_TEXTS, idx)
+        place = {
+            "subtitle_or_caption_consistency": f'The exact text "{txt}" appears as a clean caption timed with the spoken line.',
+            "blackboard_or_whiteboard_text": f'The exact text "{txt}" is written on the board or whiteboard and remains readable as the person gestures near it.',
+            "road_sign_or_public_sign": f'The exact text "{txt}" appears on a sign or placard within the environment and stays stable during camera movement.',
+            "poster_label_product_text": f'The exact text "{txt}" appears on a poster, product label, or display card connected to the action.',
+            "handwritten_note_text": f'The exact text "{txt}" appears on a handwritten note or paper held near the subject and should not morph.',
+            "screen_title_or_lower_third": f'The exact text "{txt}" appears as a title or lower-third graphic aligned with the video format.',
+        }[fam]
+        return visual, place, ln, aud, visible_clause(txt), txt
+    if metric == "AVT2_Format_Fidelity":
+        txt = pick(FORMAT_TEXTS[fam], idx)
+        req = {
+            "weather_forecast": f'a weather-presenter segment: point to a weather board showing "{txt}", mention temperature and wind, and close with a forecast-style summary',
+            "news_broadcast": f'a news broadcast segment: face camera with lower-third "{txt}", give a headline, one detail, and a concise handoff',
+            "vlog_update": f'a vlog update: speak casually while moving the {sc["prop"]}, show one background detail, and end with a personal comment',
+            "interview_segment": "an interview segment: host asks one short question, guest replies, and the camera framing makes the exchange recognizable",
+            "dance_or_fitness_tutorial": "a tutorial segment: name the move, demonstrate one step, correct posture, and repeat the key rhythm",
+            "commercial_or_sports_commentary": f'a commercial or sports-commentary segment: energetic voice, play highlight, quick replay-like gesture, and closing slogan "{txt}"',
+        }[fam]
+        return visual, f"The clip should work as {req}.", ln, aud, visible_clause(txt), txt
+    if metric == "AVT3_Fictional_Rare_Scene_Coherence":
+        rare = {
+            "future_city_host": f"a holographic host in a neon future-city version of the {sc['place']}, with floating transit lights and synthetic room tone",
+            "space_station_vlog": "a vlog inside a compact space-station module, with soft zero-gravity props, a window to Earth, and calm onboard ambience",
+            "robot_interviewer": f"a polite humanoid robot interviewer asking the subject a question in the {sc['place']}, with voices and gestures matching the roles",
+            "medieval_modern_ad": f"a medieval herald advertising a modern {sc['prop']}, with old costume cues and modern product language staying coherent",
+            "fictional_sports_commentary": f"commentary for an invented sport involving the {sc['prop']}, with a scoreboard-style sign and crowd ambience",
+            "age_time_transformation": "a controlled young-to-old or old-to-young presentation of the same person through styling and narration, without identity collapse",
+        }[fam]
+        return visual, f"The unusual setting is treated as real: {rare}.", ln, aud, no_text(), txt
+    if metric == "AVT4_Dense_Prompt_Compliance":
+        txt = pick(VISIBLE_TEXTS, idx)
+        dense = {
+            "dense_identity_scene_action": f"keep the {sc['role']} identity, {sc['outfit']}, {sc['prop']}, and {sc['anchors']} visible while the subject {sc['action']}",
+            "dense_camera_audio_script": f"start medium, push in toward the {sc['prop']}, return to the face, and keep spoken line, ambience, and text \"{txt}\" coherent",
+            "dense_subtitle_layout_style": f"use a clean lower-third or board label reading \"{txt}\", realistic lighting, and a short spoken explanation without extra text",
+            "dense_multistep_tutorial": f"demonstrate three steps using the {sc['prop']}: show it, explain the key point, then perform the action once",
+            "dense_multispeaker_event": "show two people; speaker A introduces the task, speaker B replies, and active speaker, camera focus, and text cue stay aligned",
+            "dense_environment_sound_motion": f"move the {sc['prop']} while matching environmental sound begins, continues, and stops with the motion; background anchors stay stable",
+        }[fam]
+        return visual, f"The dense prompt requires the model to {dense}.", ln, aud, visible_clause(txt), txt
+    if metric == "AVT5_UI_Screen_Layout_Reconstruction":
+        txt = pick(UI_TEXTS[fam], idx)
+        ui = {
+            "game_hud": f'gameplay footage with health bar, minimap, skill icons, cooldown circle, and quest label "{txt}"',
+            "live_stream_overlay": f'a livestream with comments, likes, gift badges, viewer count, host camera frame, and comment "{txt}"',
+            "phone_app_interface": f'a phone app interface with top navigation, cards, toggle button, status icons, and selected item "{txt}"',
+            "video_player_or_presentation": f'a video player or slide interface with title area, progress bar, controls, slide pointer, and title "{txt}"',
+            "coding_ide_terminal": f'a coding IDE with file tree, editor pane, terminal logs, cursor movement, and status text "{txt}"',
+            "dashboard_chart_screen": f'a data dashboard with line chart, numeric tiles, sidebar filters, table rows, and label "{txt}"',
+        }[fam]
+        return visual, f"The scene is presented inside {ui}; the human action and narration should fit the interface while the layout remains stable.", ln, aud, visible_clause(txt), txt
+    return visual, f"The clip tests {fam.replace('_', ' ')} with concrete human-centric details.", ln, aud, no_text(), txt
+
+
+def core(metric, sample, idx):
+    sc = scene(idx)
+    visual, b, ln, aud, tc, vt = body(metric, sample["prompt_family"], sc, idx, sample.get("language", "en"))
+    return {"visual": visual, "body": b, "line": ln, "audio": aud, "text_clause": tc, "visible_text": vt, "prompt": fmt({"visual": visual, "body": b, "line": ln, "audio": aud, "text_clause": tc})}
+
+
+def image_prompt(c):
+    extra = f' Include the exact readable text "{c["visible_text"]}" in the appropriate scene or interface area.' if c["visible_text"] else " No readable text, captions, logos, or watermarks."
+    return f'Reference image to be used for TI2V generation: Photorealistic reference image of {c["visual"]} Show the main subject, outfit, key props, background layout, and composition clearly for the video to preserve.{extra}'
+
+
+def write_fields(s, c, mode):
+    base = c["prompt"]
+    if mode == "ti2v":
+        s["prompt"] = TI_PREFIX + base
+        s["prompt_magi"] = TI_PREFIX + f'Human-centered reference-conditioned shot: {c["visual"]} {c["body"]}\n\nDialogue:\nmain speaker: "{c["line"]}"\n\nBackground Sound:\n{c["audio"]}'
+        s["prompt_mova"] = TI_PREFIX + base
+        s["prompt_ovi"] = TI_PREFIX + base.replace(f'The speaker says "{c["line"]}".', f'Main speaker says <S>{c["line"]}<E>.')
+        s["prompt_ltx"] = TI_PREFIX + base
+        s["image_prompt"] = image_prompt(c)
+    else:
+        s["prompt"] = base
+        s["prompt_magi"] = f'Human-centered stable shot: {c["visual"]} {c["body"]}\n\nDialogue:\nmain speaker: "{c["line"]}"\n\nBackground Sound:\n{c["audio"]}'
+        s["prompt_mova"] = f'Opening frame: {c["visual"]} The scene develops as one coherent 8-second human-centric clip. {c["body"]} The speaker says "{c["line"]}". {c["text_clause"]} The audio shows {c["audio"]}.'
+        s["prompt_ovi"] = base.replace(f'The speaker says "{c["line"]}".', f'Main speaker says <S>{c["line"]}<E>.')
+        s["prompt_ltx"] = f'A continuous realistic 8-second shot of {c["visual"]} {c["body"]} The speaker says "{c["line"]}". {c["text_clause"]} Audio is {c["audio"]}.'
+        s["image_prompt"] = None
+
+
+def questions(metric, fam, c, count):
+    fam_txt = fam.replace("_", " ")
+    if metric == "A1_Speech_Naturalness":
+        return [
+            f"Listen to the full audio in short segments. Does the requested speech condition ({fam_txt}) stay clear with one foreground speaker? Choose A (2), B (1), or C (0).",
+            f"Compare the audio against the required spoken line \"{c['line']}\". Are words pronounced accurately without substitutions or dropped phrases? Choose A (2), B (1), or C (0).",
+            "Can the whole utterance be understood as a complete sentence? Choose A (2), B (1), or C (0).",
+            "Do voice quality, rhythm, pauses, intonation, emphasis, and speaking speed sound natural for the condition? Choose A (2), B (1), or C (0).",
+            "Does the utterance avoid truncation, looping, repeated syllables, skipped clauses, sudden level jumps, buzz, crackle, or metallic artifacts? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "AT1_Text_Recall":
+        return [
+            f"Does the spoken content match the required text \"{c['line']}\" closely enough for strict recall? Choose A (2), B (1), or C (0).",
+            "Are numbers, names, dates, locations, and ordered instructions preserved exactly when present? Choose A (2), B (1), or C (0).",
+            "Is the audio clear enough to transcribe the target text word by word? Choose A (2), B (1), or C (0).",
+            "Does the output avoid extra, repeated, or unrelated speech beyond the requested text? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "A2_Timbre_Correctness":
+        return [
+            "From audio alone, does the dominant sound match the requested source or timbre described in the prompt? Choose A (2), B (1), or C (0).",
+            "Is the timbre stable and natural rather than source-confused, synthetic, or drifting? Choose A (2), B (1), or C (0).",
+            "Are extra sources, noise, or artifacts limited enough that the target timbre is judgeable? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "AT2_Language_Intelligibility":
+        return [
+            f"From audio alone, is the requested language/accent/code-switching condition ({fam_txt}) actually produced? Choose A (2), B (1), or C (0).",
+            "Can the words be understood, rather than only sounding vaguely like the target language? Choose A (2), B (1), or C (0).",
+            "Are pronunciation, tone, rhythm, and pacing natural enough for the requested language condition? Choose A (2), B (1), or C (0).",
+            "Does intelligibility remain stable across the whole utterance without language drift? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "AT3_Spoken_Content_Richness":
+        return [
+            f"From audio alone, does the response address the requested {fam_txt} task? Choose A (2), B (1), or C (0).",
+            "Does the speech contain concrete details, examples, or steps rather than vague filler? Choose A (2), B (1), or C (0).",
+            "Is the spoken content coherent across multiple clauses or sentences? Choose A (2), B (1), or C (0).",
+            "Does the output avoid repetition, unrelated content, or hollow speech-like sound? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "V1_Visual_Temporal_Consistency":
+        return [
+            "Do the person, outfit, background, props, and key scene anchors remain consistent over time? Choose A (2), B (1), or C (0).",
+            "After pose changes, occlusion, or camera movement, does the subject reappear as the same person and scene? Choose A (2), B (1), or C (0).",
+            "Do objects and background details avoid disappearing, changing identity, or drifting? Choose A (2), B (1), or C (0).",
+            "Is the clip long and clear enough to judge temporal consistency? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "V2_Structural_Integrity_Artifacts":
+        return [
+            "Are faces, hands, fingers, body parts, and interacted objects structurally plausible? Choose A (2), B (1), or C (0).",
+            "Does the video avoid extra/missing limbs, deformed hands, broken facial features, penetration, or object warping? Choose A (2), B (1), or C (0).",
+            "Do local structures stay stable during motion, contact, singing, speaking, or manipulation? Choose A (2), B (1), or C (0).",
+            "Are texture flicker, tearing, blur collapse, and other visual artifacts mild enough not to harm the metric? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "V3_Motion_Continuity":
+        return [
+            f"Does the requested {fam_txt} action form a complete action chain? Choose A (2), B (1), or C (0).",
+            "Are transitions between motion phases smooth, natural, and physically plausible? Choose A (2), B (1), or C (0).",
+            "Does the clip avoid freezing, teleporting, abrupt jumps, stuttering, or stitched motion? Choose A (2), B (1), or C (0).",
+            "Does the movement remain consistent with the surrounding space and contact points? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "AV1_Lip_Sync":
+        return [
+            "Do visible mouth shapes and mouth-opening timing match the heard speech or singing? Choose A (2), B (1), or C (0).",
+            "Does the mouth stop during silence and avoid long-term drift or syllable mismatch? Choose A (2), B (1), or C (0).",
+            "Is the face/mouth visible enough to judge lip synchronization? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "AV2_Speaker_Attribution_Turn_Taking":
+        return [
+            "Is each voice attributed to the correct visible speaker? Choose A (2), B (1), or C (0).",
+            "Does the speaking order, pause, interruption, or turn-taking match the prompt and visible mouth motion? Choose A (2), B (1), or C (0).",
+            "Does the output avoid voice swapping, silent people speaking, or both speakers moving incorrectly? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "AV3_Action_Sync":
+        return [
+            "Do sound onsets occur at the exact visible contact or action moment? Choose A (2), B (1), or C (0).",
+            "Do rhythm, duration, and sound offset follow the visible action rather than lagging or continuing incorrectly? Choose A (2), B (1), or C (0).",
+            "Is the sound source clearly tied to the visible action without unrelated off-screen sounds? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "VT1_Subject_Scene_Grounding":
+        return [
+            "Does the video correctly show the requested subject identity, role, outfit, prop, and posture? Choose A (2), B (1), or C (0).",
+            "Is the background concrete and prompt-matched rather than a generic or blurry backdrop? Choose A (2), B (1), or C (0).",
+            "Do subject and scene details support each other plausibly? Choose A (2), B (1), or C (0).",
+            "Are enough visual details present to judge grounding reliably? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "VT2_Scene_Motion_Ability_TI2V":
+        return [
+            "Starting from the reference image, does the scene actually animate instead of staying nearly static? Choose A (2), B (1), or C (0).",
+            f"Does the requested {fam_txt} motion happen naturally and at the intended difficulty level? Choose A (2), B (1), or C (0).",
+            "Are the original subject, outfit, props, and background preserved while moving? Choose A (2), B (1), or C (0).",
+            "If the scene or background changes, is the transition coherent rather than warped or abrupt? Choose A (2), B (1), or C (0).",
+            "Does motion avoid identity collapse, structure damage, or scene drift? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "VT3_Prompt_Following":
+        return [
+            "Does the video include the requested scene, task, subject, action, and important objects? Choose A (2), B (1), or C (0).",
+            "If the prompt specifies an order, are the events completed in that order? Choose A (2), B (1), or C (0).",
+            "Are clothing, background, props, style, and layout details followed rather than substituted? Choose A (2), B (1), or C (0).",
+            "Does the clip avoid omitting, simplifying, or contradicting key prompt constraints? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "VT4_Camera_Control":
+        return [
+            f"Does the requested {fam_txt} camera behavior actually occur? Choose A (2), B (1), or C (0).",
+            "Are shot changes, framing, and camera motion natural rather than random or shaky? Choose A (2), B (1), or C (0).",
+            "After camera changes, do the subject, objects, and background remain consistent? Choose A (2), B (1), or C (0).",
+            "Does the camera keep the main action readable throughout the clip? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "AVT1_In_Video_Text_Consistency":
+        return [
+            f"Is the required visible text \"{c['visible_text']}\" present and readable? Choose A (2), B (1), or C (0).",
+            "Does the visible text match the prompt or spoken content when specified? Choose A (2), B (1), or C (0).",
+            "Is the text stable and plausibly placed in the scene or format? Choose A (2), B (1), or C (0).",
+            "Does the text integrate with the audio-video content without degrading the rest of the scene? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "AVT2_Format_Fidelity":
+        return [
+            f"Is the clip recognizable as the requested {fam_txt} video format? Choose A (2), B (1), or C (0).",
+            "Do the script, voice style, visual organization, and pacing match that format? Choose A (2), B (1), or C (0).",
+            "Do audio, video, and any on-screen text support the same format rather than conflicting? Choose A (2), B (1), or C (0).",
+            "Does it feel like a complete format segment rather than a loose collage of elements? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "AVT3_Fictional_Rare_Scene_Coherence":
+        return [
+            f"Is the requested rare/fictional setting ({fam_txt}) actually realized? Choose A (2), B (1), or C (0).",
+            "Are the audio identity, visual setting, and spoken content internally coherent? Choose A (2), B (1), or C (0).",
+            "Does the output avoid collapsing into an ordinary template that ignores the unusual premise? Choose A (2), B (1), or C (0).",
+            "Do character, environment, action, and narration remain consistent through the clip? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "AVT4_Dense_Prompt_Compliance":
+        return [
+            "Are the specified identity, scene, action, camera/audio/text details all represented? Choose A (2), B (1), or C (0).",
+            "Are multiple constraints satisfied at the same time rather than one modality overriding another? Choose A (2), B (1), or C (0).",
+            "Does the output avoid dropped conditions, wrong conditions, or over-simplified execution? Choose A (2), B (1), or C (0).",
+            "Do audio, video, and text remain mutually consistent under the dense prompt? Choose A (2), B (1), or C (0).",
+            "Is the final clip still natural and coherent despite the high constraint density? Choose A (2), B (1), or C (0).",
+        ]
+    if metric == "AVT5_UI_Screen_Layout_Reconstruction":
+        return [
+            f"Does the screen/UI layout contain the required {fam_txt} elements? Choose A (2), B (1), or C (0).",
+            "Are text, icons, panels, charts, controls, or HUD elements readable and spatially stable? Choose A (2), B (1), or C (0).",
+            "Do human action and narration match the interface state or on-screen content? Choose A (2), B (1), or C (0).",
+            "Does the dynamic UI avoid broken layout, flickering text, or inconsistent overlays? Choose A (2), B (1), or C (0).",
+        ]
+    generic = [
+        f"Does the output clearly satisfy the requested {fam_txt} condition? Choose A (2), B (1), or C (0).",
+        "Are the human subject, scene, and required objects/actions clear enough to judge the target metric? Choose A (2), B (1), or C (0).",
+        "Does the result avoid off-target failures that would make this sample unreliable for evaluation? Choose A (2), B (1), or C (0).",
+        "Overall, does the sample satisfy the intended metric-specific requirement? Choose A (2), B (1), or C (0).",
+        "If multiple modalities are involved, do they remain mutually consistent throughout the clip? Choose A (2), B (1), or C (0).",
+    ]
+    return generic[:count]
+
+
+def set_qs(sample, metric, c):
+    count = sum(1 for k in sample if k.startswith("Q") and k[1:].isdigit()) or 4
+    for k in list(sample):
+        if k.startswith("Q") and k[1:].isdigit():
+            del sample[k]
+    for i, text in enumerate(questions(metric, sample["prompt_family"], c, count), start=1):
+        sample[f"Q{i}"] = text
+
+
+def set_paths(sample, dim, metric, sid, mode):
+    sample["id"] = int(sid.rsplit("_", 1)[1])
+    sample["sample_id"] = sid
+    sample["generation_mode"] = mode
+    sample["video_path"] = f"{dim}/{metric}/{sid}.mp4"
+    if mode == "ti2v":
+        sample["image_path"] = f"{dim}/{metric}/{sid}.png"
+    else:
+        sample["image_path"] = None
+        sample["image_prompt"] = None
+
+
+def refine_file(path: Path) -> None:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    metric = data["metric_id"]
+    dim = path.parent.name
+    prefix = metric.split("_", 1)[0]
+    samples = data["samples"]
+    modes = {s["generation_mode"] for s in samples}
+
+    if modes == {"t2v"}:
+        bases = samples
+        new = []
+        for idx, old in enumerate(bases, start=1):
+            sample = copy.deepcopy(old)
+            sid = f"{prefix}_{idx:03d}"
+            set_paths(sample, dim, metric, sid, "t2v")
+            c = core(metric, sample, idx)
+            write_fields(sample, c, "t2v")
+            set_qs(sample, metric, c)
+            new.append(sample)
+    elif modes == {"ti2v"}:
+        bases = samples
+        new = []
+        for idx, old in enumerate(bases, start=1):
+            sample = copy.deepcopy(old)
+            sid = f"{prefix}_{idx:03d}"
+            set_paths(sample, dim, metric, sid, "ti2v")
+            c = core(metric, sample, idx)
+            write_fields(sample, c, "ti2v")
+            set_qs(sample, metric, c)
+            new.append(sample)
+    else:
+        bases = [s for s in samples if s["generation_mode"] == "t2v"]
+        new, cores = [], []
+        for idx, old in enumerate(bases, start=1):
+            sample = copy.deepcopy(old)
+            sid = f"{prefix}_{idx:03d}"
+            set_paths(sample, dim, metric, sid, "t2v")
+            c = core(metric, sample, idx)
+            write_fields(sample, c, "t2v")
+            set_qs(sample, metric, c)
+            cores.append(c)
+            new.append(sample)
+        offset = len(bases)
+        for pair_idx, old in enumerate(bases, start=1):
+            sample = copy.deepcopy(old)
+            sid = f"{prefix}_{offset + pair_idx:03d}"
+            set_paths(sample, dim, metric, sid, "ti2v")
+            c = cores[pair_idx - 1]
+            write_fields(sample, c, "ti2v")
+            set_qs(sample, metric, c)
+            new.append(sample)
+
+    data["samples"] = new
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    for json_path in sorted(ROOT.rglob("*.json")):
+        refine_file(json_path)
+
+
+if __name__ == "__main__":
+    main()
