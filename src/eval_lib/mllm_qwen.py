@@ -11,7 +11,6 @@ from eval_lib.video_io import PreparedMedia, guess_mime_type, read_file_base64
 
 OPENAI_CHAT_ENDPOINT_PATH = "/v1/chat/completions"
 JUDGE_ENDPOINT_PATH = "/judge"
-
 CHOICE_RE = re.compile(r"(?im)^\s*(?:choice|answer|option|选项|答案)?\s*[:：]?\s*([ABC])(?:[\.\)])?\b")
 CODE_FENCE_RE = re.compile(r"^\s*```(?:json)?\s*|\s*```\s*$", re.IGNORECASE)
 
@@ -333,6 +332,21 @@ def build_judge_instruction(sample: dict, media: PreparedMedia) -> str:
     prompt = sample.get("prompt") or ""
     tags = sample.get("tags")
     tags_text = json.dumps(tags, ensure_ascii=False, indent=2) if isinstance(tags, dict) else "null"
+    answer_template = {
+        "answers": [
+            {
+                "id": question["id"],
+                "choice": "A",
+                "score": 2,
+                "reason": "brief evidence-based reason",
+            }
+            for question in sample["questions"]
+        ],
+        "total_score": 2 * len(sample["questions"]),
+    }
+    answer_template_text = json.dumps(answer_template, ensure_ascii=False, indent=2)
+    question_count = len(sample["questions"])
+    question_ids = ", ".join(question["id"] for question in sample["questions"])
 
     return (
         "Evaluate one HAVABench generated sample.\n\n"
@@ -343,14 +357,19 @@ def build_judge_instruction(sample: dict, media: PreparedMedia) -> str:
         f"{prompt}\n\n"
         "Sample tags, if available:\n"
         f"{tags_text}\n\n"
-        "Answer every question independently. Before scoring, inspect the relevant media in "
-        "beginning, middle, and end segments internally; do not output this reasoning. "
+        "Answer every listed question independently. Do not stop after Q1. "
+        f"Your answers array must contain exactly {question_count} items, one for each question id "
+        f"in this exact order: {question_ids}.\n"
+        "Before scoring, inspect the relevant media in beginning, middle, and end segments internally; do not output this reasoning. "
         "Judge only the single property named by each question. Use only A, B, or C as the choice. "
+        "Use this scoring rule: A=2, B=1, C=0. "
+        "Set each item score to the numeric score for its choice, and set total_score to the sum of all item scores. "
         "Keep each reason brief and evidence-based. If the media is unclear, choose the lower score.\n\n"
         "Questions:\n"
         f"{questions}\n\n"
-        "Return exactly one JSON object and no extra text. Schema:\n"
-        '{"answers":[{"id":"Q1","choice":"A","reason":"brief reason"}]}'
+        "Return exactly one JSON object and no extra text. Use this complete schema shape, replacing choices, "
+        "scores, reasons, and total_score with your actual evaluation:\n"
+        f"{answer_template_text}"
     )
 
 

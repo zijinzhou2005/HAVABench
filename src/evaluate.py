@@ -113,7 +113,7 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         default=os.getenv("MLLM_MODEL", os.getenv("QWEN_MODEL", DEFAULT_MLLM_MODEL)),
         help=(
             "Judge model name sent to the endpoint. Default: $MLLM_MODEL, $QWEN_MODEL, or "
-            "Qwen/Qwen3-Omni-30B-A3B-Thinking"
+            "qwen3-omni-30b-a3b-instruct"
         ),
     )
     parser.add_argument(
@@ -166,6 +166,15 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
             "Concurrent MLLM requests. 0 means one worker per configured endpoint. "
             "Default: $MLLM_WORKERS, $QWEN_WORKERS, or 0"
         ),
+    )
+    parser.add_argument(
+        "--ids",
+        help="Comma-separated sample numeric ids or ranges to evaluate, e.g. 1,2,13-16.",
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        help="Evaluate at most this many selected samples after target/id filtering.",
     )
     parser.add_argument(
         "--auto-download-experts",
@@ -273,6 +282,43 @@ def parse_args() -> argparse.Namespace:
     if not args.target_tokens:
         args.target_tokens = ["all"]
     return args
+
+
+def parse_id_selector(value: str | None) -> set[int] | None:
+    if not value:
+        return None
+    selected: set[int] = set()
+    for raw_part in value.split(","):
+        part = raw_part.strip()
+        if not part:
+            continue
+        if "-" in part:
+            start_raw, end_raw = part.split("-", 1)
+            start = int(start_raw)
+            end = int(end_raw)
+            if end < start:
+                raise ValueError(f"Invalid id range: {part}")
+            selected.update(range(start, end + 1))
+        else:
+            selected.add(int(part))
+    return selected
+
+
+def filter_samples(samples: list[dict], args: argparse.Namespace) -> list[dict]:
+    selected_ids = parse_id_selector(args.ids)
+    filtered: list[dict] = []
+    for sample in samples:
+        if selected_ids is not None:
+            try:
+                sample_id = int(sample.get("id"))
+            except (TypeError, ValueError):
+                continue
+            if sample_id not in selected_ids:
+                continue
+        filtered.append(sample)
+        if args.limit is not None and len(filtered) >= args.limit:
+            break
+    return filtered
 
 
 def build_judge_label(args: argparse.Namespace) -> str:
@@ -521,7 +567,7 @@ def save_records(records: list[dict], result_dir: Path, save_per_sample: bool) -
 def main() -> None:
     args = parse_args()
     selected_specs = resolve_selected_specs(args.prompt_specs, args.target_tokens)
-    samples = load_samples(selected_specs)
+    samples = filter_samples(load_samples(selected_specs), args)
 
     expert_registry = build_expert_registry()
     mllm_clients = build_mllm_clients(args)
@@ -556,6 +602,8 @@ def main() -> None:
             "prompt_root": str(args.prompt_root),
             "video_base_dir": str(video_base_dir),
             "selected_targets": [normalize_target(token) for token in args.target_tokens],
+            "selected_ids": args.ids,
+            "limit": args.limit,
             "metrics": [spec.metric for spec in selected_specs],
             "dimensions": sorted({spec.dimension for spec in selected_specs}),
             "run_name": run_name,
@@ -589,7 +637,7 @@ def main() -> None:
                     "temperature": args.mllm_temperature,
                     "video_num_frames": args.mllm_video_num_frames,
                     "api_key_env": "MLLM_API_KEY or QWEN_API_KEY",
-                    "question_batching": "All Q1...Qn questions for one sample are sent in one request.",
+                    "question_batching": "All judge questions for one sample are sent in one request.",
                 }
                 if args.run_mllm
                 else {"enabled": False}
@@ -609,7 +657,7 @@ def main() -> None:
     if mllm_clients:
         print(
             f"[Config] mllm_endpoints={len(mllm_clients)} workers={mllm_workers} "
-            "(one sample request contains all Q1...Qn questions)"
+            "(one sample request contains all judge questions)"
         )
 
     samples_by_metric: dict[str, list[dict]] = defaultdict(list)

@@ -13,7 +13,7 @@ from pathlib import Path
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Smoke-test a Qwen-Omni vLLM OpenAI-compatible endpoint.")
     parser.add_argument("--base-url", default=os.getenv("QWEN_BASE_URL", "http://127.0.0.1:8901"))
-    parser.add_argument("--model", default=os.getenv("QWEN_MODEL", "Qwen/Qwen3-Omni-30B-A3B-Thinking"))
+    parser.add_argument("--model", default=os.getenv("QWEN_MODEL", "qwen3-omni-30b-a3b-instruct"))
     parser.add_argument("--prompt", default="Who are you? Answer in one sentence.")
     parser.add_argument("--audio-path", type=Path)
     parser.add_argument("--video-path", type=Path)

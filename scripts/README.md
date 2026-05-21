@@ -20,6 +20,7 @@ Rules:
 - `serve_minicpm_o_vllm.sh`: launch MiniCPM-o style vLLM workers in simple 1-8 GPU data parallel mode.
 - `run_minicpm_mllm_eval.sh`: one-command MiniCPM-o vLLM launch plus MLLM evaluation for any number of video models and targets.
 - `check_qwen_omni_vllm.sh`: sanity-check a Qwen-Omni vLLM endpoint.
+- `check_gemini_video_understanding.sh`: targeted one-video Gemini/OpenAI-compatible video-understanding smoke test.
 
 For the full prompt JSON contract, image prompt requirements, and image generation workflow, see [`docs/prompt_and_image_workflow.md`](../docs/prompt_and_image_workflow.md).
 
@@ -191,8 +192,8 @@ DRY_RUN=1 IDS=1-16 bash scripts/generate_videos_ovi.sh
 Fast MiniCPM-o evaluation can be run with one command. The normal workflow is to edit the default config block at the top of `scripts/run_minicpm_mllm_eval.sh`, especially:
 
 ```bash
-PYTHON_BIN=/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/havabench/bin/python
-VLLM_BIN=/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/havabench/bin/vllm
+PYTHON_BIN=python3
+VLLM_BIN=vllm
 DEFAULT_VIDEO_MODELS=ltx23,mova720,ovi
 DEFAULT_TARGETS=A1_Speech_Naturalness,AV1_Lip_Sync
 DEFAULT_WORKERS=8
@@ -234,6 +235,25 @@ outputs/<video_model>/mllm_minicpm-o-4_5/<targets>/minicpm_mllm_<video_model>_<Y
 
 The saved files include `summary.json`, `all_results.json`, and one `per_sample/*.json` file per sample by default. `summary.json` includes `mllm_score_summary`, which counts how many parsed answers scored `0`, `1`, and `2`, the total score, max score, and percentage of full score. Per-sample files preserve every question answer, parsed choice, numeric score, reason, and raw model text.
 
+## Gemini Video Understanding Smoke Test
+
+The Gemini MLLM wrapper uses an OpenAI-compatible chat endpoint. This is useful for quick checks, but it is not the same as the official Gemini native Files API path. To test whether the current endpoint can really inspect a local video, run:
+
+```bash
+GEMINI_API_KEY=... bash scripts/check_gemini_video_understanding.sh \
+  data/videos/mova720/A/A1_Speech_Naturalness/A1_003.mp4
+```
+
+By default, the script samples frames with `ffmpeg` and sends them as `image_url` data URLs, because many OpenAI-compatible Gemini proxies do not reliably parse `video_url`. It asks for structured JSON containing the visible scene, main person, action, setting, readable text, confidence, and evidence. To compare against raw `video_url` mode:
+
+```bash
+GEMINI_API_KEY=... bash scripts/check_gemini_video_understanding.sh \
+  data/videos/mova720/A/A1_Speech_Naturalness/A1_003.mp4 \
+  --input-mode video-url
+```
+
+A wrong scene description here means the endpoint is not reliable enough for video judging, even if the older decodability smoke test returns `A`.
+
 MiniCPM-o 4.5 style 8-GPU data parallel serving:
 
 ```bash
@@ -274,3 +294,55 @@ python3 src/evaluate.py \
 ```
 
 If `--mllm-workers` is `0`, evaluation uses one worker per configured endpoint.
+
+## Qwen3-Omni vLLM Serving
+
+Qwen3-Omni uses the same persistent model cache layout as MiniCPM-o:
+
+```text
+models/MLLM/huggingface/
+models/MLLM/huggingface/hub/
+models/MLLM/vllm/
+```
+
+The launcher defaults to `$CONDA_PREFIX/bin/vllm` when a conda environment is active, otherwise `vllm` from `PATH`.
+
+If a local snapshot exists under:
+
+```text
+models/MLLM/huggingface/hub/models--Qwen--Qwen3-Omni-30B-A3B-Instruct/snapshots/
+```
+
+the script serves that snapshot and sets offline Hugging Face flags. Otherwise it
+uses the Hugging Face model id `Qwen/Qwen3-Omni-30B-A3B-Instruct`, so the first
+run may download into the persistent cache. Do not put Hugging Face tokens in
+the script; use your shell environment if the download requires authentication.
+The launcher also defaults `VLLM_USE_V1=0`, matching Qwen's current vLLM
+compatibility guidance for Qwen3-Omni.
+
+Single-endpoint serving:
+
+```bash
+bash scripts/serve_qwen3_omni_vllm.sh
+```
+
+Hardware-specific overrides:
+
+```bash
+TENSOR_PARALLEL_SIZE=4 PORT=8901 bash scripts/serve_qwen3_omni_vllm.sh
+```
+
+After the server is up, check it with:
+
+```bash
+QWEN_MODEL=qwen3-omni-30b-a3b-instruct \
+bash scripts/check_qwen_omni_vllm.sh
+```
+
+Evaluation should use the served model name:
+
+```bash
+MLLM_BASE_URLS=http://127.0.0.1:8901 \
+MLLM_MODEL=qwen3-omni-30b-a3b-instruct \
+python src/evaluate.py --target AV1_Lip_Sync --video-model-name ltx23 --run-mllm --no-run-expert
+```

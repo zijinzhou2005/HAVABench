@@ -2,13 +2,13 @@
 
 ## Model Choice
 
-For local vLLM deployment, use `Qwen/Qwen3-Omni-30B-A3B-Thinking` by default.
+For local vLLM deployment, use `Qwen/Qwen3-Omni-30B-A3B-Instruct` by default.
 
 Reasoning:
 
 - `Qwen3.5-Omni` is stronger as an API model, but current public usage is through Alibaba Cloud / DashScope OpenAI-compatible APIs, not a local vLLM open-weight deployment path.
-- `Qwen/Qwen3-Omni-30B-A3B-Thinking` is the strongest open Qwen-Omni variant suitable for judging audio/video/text samples locally.
-- `Qwen/Qwen3-Omni-30B-A3B-Instruct` is the fallback if Thinking is too slow or unstable on the available GPUs.
+- `Qwen/Qwen3-Omni-30B-A3B-Instruct` is the local checkpoint currently cached for HAVABench judging.
+- `Qwen/Qwen3-Omni-30B-A3B-Thinking` can still be tested later by overriding `MODEL` if you download it separately.
 
 ## Start vLLM
 
@@ -25,7 +25,7 @@ TENSOR_PARALLEL_SIZE=4 MAX_MODEL_LEN=65536 bash scripts/serve_qwen3_omni_vllm.sh
 The script starts:
 
 ```bash
-vllm serve Qwen/Qwen3-Omni-30B-A3B-Thinking \
+vllm serve Qwen/Qwen3-Omni-30B-A3B-Instruct \
   --host 127.0.0.1 \
   --port 8901 \
   --dtype bfloat16 \
@@ -39,7 +39,7 @@ vllm serve Qwen/Qwen3-Omni-30B-A3B-Thinking \
 ```bash
 bash scripts/check_qwen_omni_vllm.sh \
   --base-url http://127.0.0.1:8901 \
-  --model Qwen/Qwen3-Omni-30B-A3B-Thinking
+  --model qwen3-omni-30b-a3b-instruct
 ```
 
 With media:
@@ -47,8 +47,8 @@ With media:
 ```bash
 bash scripts/check_qwen_omni_vllm.sh \
   --base-url http://127.0.0.1:8901 \
-  --model Qwen/Qwen3-Omni-30B-A3B-Thinking \
-  --video-path data/videos/<video_model>/A1_Speech_Naturalness/A1_001.mp4 \
+  --model qwen3-omni-30b-a3b-instruct \
+  --video-path data/videos/<video_model>/A/A1_Speech_Naturalness/A1_001.mp4 \
   --prompt "Describe the visible person and the speech quality briefly."
 ```
 
@@ -61,7 +61,7 @@ python3 src/evaluate.py \
   --run-mllm \
   --no-run-expert \
   --mllm-base-url http://127.0.0.1:8901 \
-  --mllm-model Qwen/Qwen3-Omni-30B-A3B-Thinking \
+  --mllm-model qwen3-omni-30b-a3b-instruct \
   --mllm-api-format openai_chat
 ```
 
@@ -73,10 +73,12 @@ Default MLLM media routing:
 
 ## Fallbacks
 
-If `Thinking` is too slow or GPU memory is tight:
+To test the Thinking checkpoint later, download it first and override the model explicitly:
 
 ```bash
-MODEL=Qwen/Qwen3-Omni-30B-A3B-Instruct bash scripts/serve_qwen3_omni_vllm.sh
+MODEL=Qwen/Qwen3-Omni-30B-A3B-Thinking \
+SERVED_MODEL_NAME=qwen3-omni-30b-a3b-thinking \
+bash scripts/serve_qwen3_omni_vllm.sh
 ```
 
 Then pass the same model name to `src/evaluate.py`.

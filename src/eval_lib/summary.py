@@ -15,6 +15,7 @@ def summarize_results(all_results: list[dict], prompt_specs: list) -> dict:
         "num_metrics": len(prompt_specs),
         "metrics": [spec.metric for spec in prompt_specs],
         "dimensions": sorted({spec.dimension for spec in prompt_specs}),
+        "score_headline": {},
         "num_samples": len(all_results),
         "num_completed": sum(1 for item in all_results if item.get("status") == "ok"),
         "num_missing_videos": sum(1 for item in all_results if item.get("status") == "missing_video"),
@@ -54,6 +55,7 @@ def summarize_results(all_results: list[dict], prompt_specs: list) -> dict:
     }
     summary["mllm_choice_counts"] = counter_map_to_plain_dict(mllm_counts)
     summary["mllm_score_summary"] = build_score_summary(mllm_scores)
+    summary["score_headline"] = build_score_headline(summary["mllm_score_summary"])
 
     for spec in prompt_specs:
         metric_results = per_metric_samples.get(spec.metric, [])
@@ -82,6 +84,9 @@ def summarize_results(all_results: list[dict], prompt_specs: list) -> dict:
             "mllm_choice_counts": counter_map_to_plain_dict(metric_mllm_counts),
             "mllm_score_summary": build_score_summary(metric_mllm_scores),
         }
+        summary["per_metric"][spec.metric]["score_headline"] = build_score_headline(
+            summary["per_metric"][spec.metric]["mllm_score_summary"]
+        )
 
     return summary
 
@@ -147,7 +152,8 @@ def build_score_summary(scored_answers: list[tuple[str, int | None]]) -> dict:
         summary["total_score"] += score
 
     summary["score_counts"] = {str(score): score_counts.get(str(score), 0) for score in (0, 1, 2)}
-    summary["max_score"] = summary["num_scored_questions"] * 2
+    summary["max_score"] = len(scored_answers) * 2
+    summary["max_score_note"] = "Full denominator: every expected question counts; unparsed/missing answers score 0."
     if summary["max_score"] > 0:
         summary["percentage_of_full_score"] = (summary["total_score"] / summary["max_score"]) * 100.0
 
@@ -156,14 +162,26 @@ def build_score_summary(scored_answers: list[tuple[str, int | None]]) -> dict:
         numeric_scores = [score for score in values if score is not None]
         q_score_counts = Counter(str(score) for score in numeric_scores)
         total_score = sum(numeric_scores)
-        max_score = len(numeric_scores) * 2
+        max_score = len(values) * 2
         per_question[qid] = {
             "num_scored_questions": len(numeric_scores),
             "num_unparsed_questions": len(values) - len(numeric_scores),
             "score_counts": {str(score): q_score_counts.get(str(score), 0) for score in (0, 1, 2)},
             "total_score": total_score,
             "max_score": max_score,
+            "max_score_note": "Full denominator: every expected question counts; unparsed/missing answers score 0.",
             "percentage_of_full_score": (total_score / max_score) * 100.0 if max_score > 0 else None,
         }
     summary["per_question"] = per_question
     return summary
+
+
+def build_score_headline(score_summary: dict) -> dict:
+    return {
+        "total_score": score_summary.get("total_score", 0),
+        "max_score": score_summary.get("max_score", 0),
+        "percentage_of_full_score": score_summary.get("percentage_of_full_score"),
+        "num_scored_questions": score_summary.get("num_scored_questions", 0),
+        "num_unparsed_questions": score_summary.get("num_unparsed_questions", 0),
+        "score_mapping": score_summary.get("score_mapping", CHOICE_TO_SCORE),
+    }

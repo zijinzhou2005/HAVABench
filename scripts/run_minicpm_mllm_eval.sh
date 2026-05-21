@@ -7,15 +7,29 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
+DEFAULT_HF_HOME="${DEFAULT_HF_HOME:-$ROOT/models/MLLM/huggingface}"
+DEFAULT_HUGGINGFACE_HUB_CACHE="${DEFAULT_HUGGINGFACE_HUB_CACHE:-$DEFAULT_HF_HOME/hub}"
+DEFAULT_VLLM_CACHE_ROOT="${DEFAULT_VLLM_CACHE_ROOT:-$ROOT/models/MLLM/vllm}"
+MINICPM_LOCAL_SNAPSHOT="${MINICPM_LOCAL_SNAPSHOT:-}"
+if [[ -z "$MINICPM_LOCAL_SNAPSHOT" ]]; then
+  minicpm_snapshots=("$DEFAULT_HUGGINGFACE_HUB_CACHE"/models--openbmb--MiniCPM-o-4_5/snapshots/*)
+  if [[ -d "${minicpm_snapshots[0]:-}" ]]; then
+    MINICPM_LOCAL_SNAPSHOT="${minicpm_snapshots[0]}"
+  fi
+fi
+
 # Edit this block for normal HAVABench runs. Command-line flags below can still
 # override these defaults for one-off tests.
-PYTHON_BIN="${PYTHON_BIN:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/havabench/bin/python}"
-VLLM_BIN="${VLLM_BIN:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/havabench/bin/vllm}"
-DEFAULT_VIDEO_MODELS="${DEFAULT_VIDEO_MODELS:-ltx23}"
-DEFAULT_TARGETS="${DEFAULT_TARGETS:-AV1_Lip_Sync}"
+PYTHON_BIN="${PYTHON_BIN:-${CONDA_PREFIX:+$CONDA_PREFIX/bin/python}}"
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+VLLM_BIN="${VLLM_BIN:-${CONDA_PREFIX:+$CONDA_PREFIX/bin/vllm}}"
+VLLM_BIN="${VLLM_BIN:-vllm}"
+DEFAULT_VIDEO_MODELS="${DEFAULT_VIDEO_MODELS:-ltx23,magi}"
+DEFAULT_TARGETS="${DEFAULT_TARGETS:-A1_Speech_Naturalness}"
+
 DEFAULT_WORKERS="${DEFAULT_WORKERS:-8}"
 DEFAULT_GPU_IDS="${DEFAULT_GPU_IDS:-0,1,2,3,4,5,6,7}"
-DEFAULT_MINICPM_MODEL="${DEFAULT_MINICPM_MODEL:-openbmb/MiniCPM-o-4_5}"
+DEFAULT_MINICPM_MODEL="${DEFAULT_MINICPM_MODEL:-${MINICPM_LOCAL_SNAPSHOT:-openbmb/MiniCPM-o-4_5}}"
 DEFAULT_SERVED_MODEL_NAME="${DEFAULT_SERVED_MODEL_NAME:-minicpm-o-4_5}"
 DEFAULT_BASE_PORT="${DEFAULT_BASE_PORT:-8901}"
 DEFAULT_HOST="${DEFAULT_HOST:-127.0.0.1}"
@@ -30,6 +44,15 @@ DEFAULT_MLLM_TIMEOUT_SEC="${DEFAULT_MLLM_TIMEOUT_SEC:-300}"
 DEFAULT_MLLM_MAX_TOKENS="${DEFAULT_MLLM_MAX_TOKENS:-2048}"
 DEFAULT_MLLM_TEMPERATURE="${DEFAULT_MLLM_TEMPERATURE:-0}"
 DEFAULT_OUTPUT_ROOT="${DEFAULT_OUTPUT_ROOT:-outputs}"
+DEFAULT_VLLM_LOG_ROOT="${DEFAULT_VLLM_LOG_ROOT:-outputs/vllm_logs/minicpm_o_4_5}"
+
+export HF_HOME="${HF_HOME:-$DEFAULT_HF_HOME}"
+export HUGGINGFACE_HUB_CACHE="${HUGGINGFACE_HUB_CACHE:-$DEFAULT_HUGGINGFACE_HUB_CACHE}"
+export VLLM_CACHE_ROOT="${VLLM_CACHE_ROOT:-$DEFAULT_VLLM_CACHE_ROOT}"
+if [[ -n "$MINICPM_LOCAL_SNAPSHOT" ]]; then
+  export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
+  export TRANSFORMERS_OFFLINE="${TRANSFORMERS_OFFLINE:-1}"
+fi
 
 print_usage() {
   cat <<'EOF'
@@ -59,7 +82,7 @@ Useful options:
   --targets CSV                Comma-separated selectors.
   --workers N                  Number of vLLM workers and MLLM request workers. Default: 8.
   --gpus CSV                   GPU ids for vLLM workers. Default: 0..workers-1.
-  --model MODEL                Hugging Face/local MiniCPM model. Default: openbmb/MiniCPM-o-4_5.
+  --model MODEL                Hugging Face/local MiniCPM model. Default: local cached snapshot, fallback openbmb/MiniCPM-o-4_5.
   --served-model-name NAME     Name sent to vLLM/evaluate.py. Default: minicpm-o-4_5.
   --base-port PORT             First vLLM port. Default: 8901.
   --run-name-prefix PREFIX     Optional prefix; timestamp is always appended.
@@ -100,27 +123,85 @@ join_by_comma() {
 wait_for_endpoint() {
   local url="$1"
   local timeout_sec="$2"
-  "$PYTHON_BIN" -c '
-import json
+  local endpoint="${url%/}/v1/models"
+  local start_ts
+  local now_ts
+  local elapsed
+  local last_report=0
+  local status=1
+  local check_output=""
+
+  start_ts="$(date +%s)"
+  while true; do
+    if check_output="$("$PYTHON_BIN" -c '
 import sys
-import time
 import urllib.request
 
-url = sys.argv[1].rstrip("/") + "/v1/models"
-deadline = time.time() + float(sys.argv[2])
-last_error = None
-while time.time() < deadline:
-    try:
-        with urllib.request.urlopen(url, timeout=5) as response:
-            if response.status < 500:
-                print(url)
-                sys.exit(0)
-    except Exception as exc:
-        last_error = exc
-    time.sleep(3)
-print(f"Timed out waiting for {url}: {last_error}", file=sys.stderr)
+url = sys.argv[1]
+try:
+    with urllib.request.urlopen(url, timeout=5) as response:
+        if response.status < 500:
+            print(url)
+            sys.exit(0)
+        print(f"HTTP {response.status}", file=sys.stderr)
+except Exception as exc:
+    print(str(exc), file=sys.stderr)
 sys.exit(1)
-' "$url" "$timeout_sec"
+' "$endpoint" 2>&1)"; then
+      echo "$check_output"
+      return 0
+    fi
+
+    now_ts="$(date +%s)"
+    elapsed=$((now_ts - start_ts))
+    if (( elapsed >= timeout_sec )); then
+      echo "Timed out waiting for $endpoint after ${elapsed}s: $check_output" >&2
+      return 1
+    fi
+
+    if (( elapsed - last_report >= 30 )); then
+      echo "[Serve] still waiting for $endpoint (${elapsed}s elapsed): $check_output"
+      last_report="$elapsed"
+    fi
+
+    check_serve_process_alive
+    sleep 10
+  done
+}
+
+print_vllm_log_tails() {
+  local log_root="$1"
+  local lines="${2:-120}"
+  local matched=0
+  local log_path
+
+  if [[ ! -d "$log_root" ]]; then
+    echo "[Logs] vLLM log directory does not exist: $log_root" >&2
+    return
+  fi
+
+  echo "[Logs] showing last $lines lines from vLLM worker logs in $log_root" >&2
+  for log_path in "$log_root"/worker_*_gpu_*_port_*.log; do
+    if [[ ! -e "$log_path" ]]; then
+      continue
+    fi
+    matched=1
+    echo >&2
+    echo "===== $log_path =====" >&2
+    tail -n "$lines" "$log_path" >&2 || true
+  done
+
+  if [[ "$matched" == "0" ]]; then
+    echo "[Logs] no worker logs matched: $log_root/worker_*_gpu_*_port_*.log" >&2
+  fi
+}
+
+check_serve_process_alive() {
+  if [[ -n "$SERVE_PID" ]] && ! kill -0 "$SERVE_PID" 2>/dev/null; then
+    echo "[Error] MiniCPM-o vLLM launcher exited before endpoints became ready." >&2
+    print_vllm_log_tails "$VLLM_LOG_ROOT" 160
+    exit 1
+  fi
 }
 
 VIDEO_MODELS=()
@@ -146,6 +227,7 @@ MLLM_TIMEOUT_SEC_VALUE="$DEFAULT_MLLM_TIMEOUT_SEC"
 MLLM_MAX_TOKENS="$DEFAULT_MLLM_MAX_TOKENS"
 MLLM_TEMPERATURE="$DEFAULT_MLLM_TEMPERATURE"
 OUTPUT_ROOT="$DEFAULT_OUTPUT_ROOT"
+VLLM_LOG_ROOT="${LOG_ROOT:-$DEFAULT_VLLM_LOG_ROOT}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -301,9 +383,11 @@ if [[ "$REUSE_VLLM" == "0" ]]; then
   MODEL="$MODEL" \
   SERVED_MODEL_NAME="$SERVED_MODEL_NAME" \
   VLLM_BIN="$VLLM_BIN" \
+  PYTHON_BIN="$PYTHON_BIN" \
   HOST="$HOST" \
   CLIENT_HOST="$CLIENT_HOST" \
   BASE_PORT="$BASE_PORT" \
+  LOG_ROOT="$VLLM_LOG_ROOT" \
   PARALLEL_WORKERS="$WORKERS" \
   GPU_IDS="$GPU_IDS" \
   bash scripts/serve_minicpm_o_vllm.sh &
@@ -314,7 +398,13 @@ fi
 
 echo "[Serve] waiting for endpoints"
 for base_url in "${BASE_URLS[@]}"; do
-  wait_for_endpoint "$base_url" "$READY_TIMEOUT_SEC"
+  check_serve_process_alive
+  if ! wait_for_endpoint "$base_url" "$READY_TIMEOUT_SEC"; then
+    echo "[Error] endpoint did not become ready: $base_url" >&2
+    print_vllm_log_tails "$VLLM_LOG_ROOT" 160
+    exit 1
+  fi
+  check_serve_process_alive
 done
 
 TARGET_ARGS=()

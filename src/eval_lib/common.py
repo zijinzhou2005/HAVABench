@@ -11,7 +11,7 @@ DEFAULT_VIDEO_ROOT = Path("data/videos")
 DEFAULT_OUTPUT_ROOT = Path("outputs")
 DEFAULT_EXPERT_CACHE_DIR = Path("models/expert_model")
 DEFAULT_VIDEO_MODEL_NAME = "seed"
-DEFAULT_MLLM_MODEL = "Qwen/Qwen3-Omni-30B-A3B-Thinking"
+DEFAULT_MLLM_MODEL = "qwen3-omni-30b-a3b-instruct"
 QUESTION_KEY_RE = re.compile(r"^Q(\d+)$")
 
 
