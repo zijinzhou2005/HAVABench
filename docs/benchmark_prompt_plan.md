@@ -11,7 +11,8 @@ The runtime prompt packages are stored directly under `data/prompts/**.json`, wh
 - `1296` samples total.
 - All prompt packages use the minimal runtime schema: `metric_id`, `version`, `samples`.
 - Each sample keeps generation/evaluation fields only: neutral prompt, model-specific prompts, image/video paths, and `Q1...Qn`.
-- Question counts are metric-specific: compact metrics use 3--4 questions, A1 and the heavier motion/dense metrics use 5 questions, and broad AVT metrics are kept short but stress multiple abilities jointly.
+- Question counts are metric-specific: compact metrics use 3--4 questions, the heavier motion/dense metrics use 5 questions, and broad AVT metrics are kept short but stress multiple abilities jointly.
+- Exact spoken text is intentionally limited. It is used when lexical evidence is part of the metric, such as A1, AT1, AT2, AV1, and AV2. Video-only metrics, AV3, and AT3 avoid fixed wording unless speech itself is the target behavior.
 
 ## Balance
 
@@ -25,7 +26,7 @@ The runtime prompt packages are stored directly under `data/prompts/**.json`, wh
 
 | Metric | Samples | Questions/sample |
 | --- | ---: | ---: |
-| A1 Speech Quality and Intelligibility | 108 | 5 |
+| A1 Speech Quality and Intelligibility | 108 | 4 |
 | A2 Timbre Correctness | 48 | 3 |
 | V1 Visual Temporal Consistency | 48 | 4 |
 | V2 Structural Integrity and Artifacts | 60 | 4 |
@@ -35,7 +36,7 @@ The runtime prompt packages are stored directly under `data/prompts/**.json`, wh
 | AV3 Action Sync | 60 | 3 |
 | AT1 Text Recall | 60 | 4 |
 | AT2 Language Intelligibility | 72 | 4 |
-| AT3 Spoken Content Richness | 48 | 4 |
+| AT3 Contextual Speech Appropriateness | 48 | 3 |
 | VT1 Subject and Scene Grounding (T2V) | 60 | 4 |
 | VT2 Scene Motion Ability (TI2V) | 60 | 5 |
 | VT3 Prompt Following | 60 | 4 |
@@ -48,10 +49,11 @@ The runtime prompt packages are stored directly under `data/prompts/**.json`, wh
 
 ## Metric Boundaries
 
-- A1 tests both clean ordinary speech and speech under challenging acoustic or delivery conditions. Its internal prompt families are split into clean speech and stress speech, so clean/stress sub-scores can be reported in the supplement.
+- A1 tests both clean ordinary speech and lightly challenging speech or delivery conditions. It avoids severe acoustic cases that are hard for humans to judge reliably; clean/light-stress sub-scores can be reported in the supplement.
 - A2 tests source timbre, not overall speech quality. It is MLLM-dominant; DNSMOS is not routed for A2 because high MOS does not imply correct timbre.
 - Exact long-form recall remains AT1, language/dialect identity remains AT2, and multi-speaker turn-taking remains AV2. A1 only uses specified spoken lines to make word-level intelligibility and pronunciation errors judgeable.
 - AT1 owns exact spoken text recall.
+- AT3 owns scenario-appropriate free speech without exact wording, such as whether a weather segment actually sounds like a weather forecast or a street-interview answer actually answers the interview prompt.
 - AT2 owns language, dialect, accent, code-switching, and language intelligibility. It explicitly covers Mandarin, English, Cantonese, French, German, other European languages, Chinese varieties, accents, and tempo/emotion changes.
 - AV1 owns lip sync even when the visual prompt resembles A1 talking prompts.
 - AVT1 owns visible in-video text: subtitles, blackboard text, signs, posters, labels, notes, titles, and lower thirds.
@@ -72,7 +74,7 @@ The runtime prompt packages are stored directly under `data/prompts/**.json`, wh
 | AV3 Action Sync | percussive hand actions; instrument actions; mechanical object actions; dance rhythm; sports contact; continuous action sounds |
 | AT1 Text Recall | word-level recall; sentence recall; number/date/name recall; instruction order; fast speech recall; brief paragraph recall |
 | AT2 Language Intelligibility | multilingual core; Chinese varieties; European languages; code-switching; accent/pronunciation; tempo/emotion stability |
-| AT3 Spoken Content Richness | concept explanation; personal story; scene description; argument/opinion; process/tutorial; creative speculation |
+| AT3 Contextual Speech Appropriateness | street-interview answer; weather forecast brief; classroom/tutorial explanation; field report update; service/product pitch; casual vlog commentary |
 | VT1 Subject and Scene Grounding (T2V) | profession identity; public-persona-like style; fictional role; host/performer; athlete/sport role; format-conditioned identity |
 | VT2 Scene Motion Ability (TI2V) | subtle head/face motion; speaking hand gestures; hand-object interaction; pose-to-body action; short route/space motion; background state transition |
 | VT3 Prompt Following | scene semantics; action semantics; temporal order; style/emotion; key elements; layout semantics |
@@ -89,7 +91,7 @@ Each metric is organized to avoid a flat prompt pool. Some metrics use a true di
 
 | Metric group | Ladder logic |
 | --- | --- |
-| A1 | clean or mild speech first, then whisper, far-field, reverberation, weather, overlap, emotion, and extreme speaking rate |
+| A1 | clean or mild speech first, then soft speech, moderate distance, light reverberation, light ambience/chatter, and moderate emotion or speaking-rate changes |
 | A2 | common human voice timbre first, then singing, instruments, material events, and non-speech source timbre |
 | V1 | ordinary person/scene consistency first, then expression, viewpoint, occlusion, prop anchors, and long-range consistency |
 | V2 | face/mouth and hand structure first, then full-body joints, contact boundaries, and fine-detail artifacts |
@@ -99,7 +101,7 @@ Each metric is organized to avoid a flat prompt pool. Some metrics use a true di
 | AV3 | discrete impacts first, then instrument/mechanical actions, rhythm, sports contact, and continuous action sounds |
 | AT1 | word and sentence recall first, then numbers/names, instruction order, fast speech, and paragraph recall |
 | AT2 | common languages first, then Chinese varieties, European languages, code-switching, accent/pronunciation, and tempo/emotion stress |
-| AT3 | short explanations first, then stories, scene descriptions, arguments, tutorials, and creative elaboration |
+| AT3 | common scenario speech first, then weather/report/tutorial/pitch/vlog cases where the model must generate relevant speech without an exact script |
 | VT1 | common identity/scene grounding first, then public-persona style, fictional roles, performers, sports roles, and format-conditioned identity |
 | VT2 | subtle face/head motion first, then speaking gestures, hand-object interaction, body actions, short routes, and larger background transitions |
 | VT3 | scene/action following first, then temporal order, style/emotion, key elements, and layout relations |

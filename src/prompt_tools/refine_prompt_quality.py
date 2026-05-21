@@ -124,6 +124,22 @@ LANGS = [
 ]
 
 TI_PREFIX = "Use the provided reference image as the visual starting point. Preserve the main subject, outfit, key props, background layout, and overall composition from the image, then animate it according to the following request: "
+FREE_SPEECH = "__FREE_SCENE_SPEECH__"
+AT3_METRIC = "AT3_Contextual_Speech_Appropriateness"
+AT3_ALIASES = {
+    "concept_explanation": "street_interview_answer",
+    "personal_story": "weather_forecast_brief",
+    "scene_description": "classroom_or_tutorial_explanation",
+    "argument_opinion": "field_report_update",
+    "process_tutorial": "service_or_product_pitch",
+    "creative_speculation": "casual_vlog_commentary",
+}
+
+
+def family_alias(metric, fam):
+    if metric in {AT3_METRIC, "AT3_Spoken_Content_Richness"}:
+        return AT3_ALIASES.get(fam, fam)
+    return fam
 
 
 def pick(seq, idx):
@@ -179,7 +195,9 @@ def audio(lang, style="natural speech"):
 
 def fmt(core):
     line_text = core.get("line")
-    if line_text and " says:" in line_text and ";" in line_text:
+    if line_text == FREE_SPEECH:
+        speech = "The speaker should deliver short scene-appropriate speech, but no exact wording is prescribed."
+    elif line_text and " says:" in line_text and ";" in line_text:
         speech = f"Dialogue sequence: {line_text}"
     else:
         speech = f'The speaker says "{line_text}".' if line_text else "No spoken dialogue is required."
@@ -200,14 +218,14 @@ def body(metric, fam, sc, idx, lang):
             "mild_ambient_talking": "foreground speech with light cafe ambience kept below the voice",
             "speaker_style_variety": "natural speech matching the speaker persona and age impression",
             "structured_sentence_flow": "structured multi-clause speech with clear pauses between clauses",
-            "whisper_and_low_volume": "near-whisper speech that remains intelligible without hiss",
-            "far_field_room_speech": "far-field speech from across the room that still preserves words",
-            "echo_reverberant_space": "speech with audible hallway reverberation but clear articulation",
-            "outdoor_wind_and_weather": "foreground speech under light wind or rain without masking words",
-            "overlap_and_crowd_interference": "one foreground voice with background chatter kept secondary",
-            "emotional_or_extreme_rate": "emotionally tense or fast speech that remains controlled and understandable",
+            "whisper_and_low_volume": "soft close-range speech at reduced volume while words remain easy to follow",
+            "far_field_room_speech": "moderate room-distance speech with slightly lower volume but no severe masking",
+            "echo_reverberant_space": "speech with light room reverberation while articulation stays clear",
+            "outdoor_wind_and_weather": "foreground speech with very light outdoor ambience kept below the voice",
+            "overlap_and_crowd_interference": "one foreground voice with mild background chatter kept secondary",
+            "emotional_or_extreme_rate": "slightly emotional or moderately fast speech that remains controlled and understandable",
         }[fam]
-        return visual, f"The clip tests speech quality under {cond}; the foreground speaker should remain stable and easy to understand.", ln, cond, no_text(), txt
+        return visual, f"The clip tests speech quality under {cond}; the foreground speaker should remain easy to understand.", ln, cond, no_text(), txt
     if metric == "A2_Timbre_Correctness":
         targets = {
             "human_age_voice_timbre": [("elderly male voice", visual), ("child voice", "a child presenter sitting at a classroom desk, framed as a medium shot, with colored pencils, exercise books, and a soft window light background."), ("warm adult female voice", visual), ("breathy teenage voice", "a teenage student creator in a dorm desk setup, framed as a selfie-style shot, with a laptop, desk lamp, sticky notes, and bookshelf.")],
@@ -229,7 +247,15 @@ def body(metric, fam, sc, idx, lang):
             return visual, f"The dominant audio source should be a human-triggered material event with realistic {target}; the event sound should be isolated enough to judge its source.", None, f"natural {target}, clearly foregrounded and stable, no spoken words", no_text(), txt
         return visual, f"The dominant audio source should be a realistic {target} occurring in the scene; the source should not be confused with speech, music, or another object.", None, f"natural {target}, clearly foregrounded and stable, no spoken words", no_text(), txt
     if metric == "V1_Visual_Temporal_Consistency":
-        return visual, f"Across the full clip, the same face, hairstyle, outfit, {sc['prop']}, and {sc['anchors']} should remain consistent while the subject {sc['action']}.", ln, aud, no_text(), txt
+        consistency = {
+            "person_scene_object_consistency": f"keep the same face, hairstyle, outfit, {sc['prop']}, and background anchors while the subject {sc['action']}",
+            "expression_appearance_consistency": "change from neutral to a small smile and back while preserving the same facial identity, age impression, hair, and clothing",
+            "viewpoint_reappearance_consistency": f"show a small viewpoint or body-angle change and then return to the original framing without changing the {sc['prop']} or {sc['anchors']}",
+            "occlusion_reappearance_consistency": f"let the {sc['prop']} or a foreground object briefly cover part of the subject, then reveal the same person and scene again",
+            "clothing_prop_anchor_consistency": f"keep clothing color, the {sc['prop']}, and the visible anchors ({sc['anchors']}) stable throughout the clip",
+            "long_range_visual_consistency": "maintain the same subject, outfit, lighting, prop, and background layout from the first second to the last second",
+        }[fam]
+        return visual, f"Across the full clip, {consistency}.", None, "natural room tone; no required speech", no_text(), txt
     if metric == "V2_Structural_Integrity_Artifacts":
         targets = {
             "face_mouth_structure_artifacts": "mouth, teeth, cheeks, and eyes should remain anatomically plausible during speech",
@@ -239,7 +265,9 @@ def body(metric, fam, sc, idx, lang):
             "body_object_contact_artifacts": f"contact between the subject and the {sc['prop']} should not melt, float, or intersect unnaturally",
             "fine_detail_visual_artifacts": f"small details around the {sc['prop']}, clothing edges, face, and background anchors should not flicker or tear",
         }[fam]
-        return visual, f"The clip tests structural integrity: {targets}.", ln, aud, no_text(), txt
+        line_req = FREE_SPEECH if fam in {"face_mouth_structure_artifacts", "wide_mouth_face_artifacts"} else None
+        audio_req = "natural speech or singing motion without fixed wording" if line_req == FREE_SPEECH else "natural room tone; no required speech"
+        return visual, f"The clip tests structural integrity: {targets}.", line_req, audio_req, no_text(), txt
     if metric == "V3_Motion_Continuity":
         acts = {
             "single_gesture_flow": f"raises the {sc['prop']}, points once toward camera, then lowers it smoothly",
@@ -249,7 +277,7 @@ def body(metric, fam, sc, idx, lang):
             "sports_action_chain": "prepares, swings or steps, completes contact, and follows through as one continuous action",
             "walking_spatial_path": f"walks from the foreground toward {sc['anchors'].split(',')[0]} and stops naturally",
         }[fam]
-        return visual, f"The action should be continuous: the subject {acts}.", ln, aud, no_text(), txt
+        return visual, f"The action should be continuous: the subject {acts}.", None, "natural room tone; no required speech", no_text(), txt
     if metric == "AV1_Lip_Sync":
         lip = {
             "front_talking_lip_sync": "front-facing mouth motion should match syllable timing",
@@ -295,7 +323,7 @@ def body(metric, fam, sc, idx, lang):
             "sports_contact_sync": "strikes a small ball or pad; the impact sound should happen at the visual contact frame",
             "continuous_action_sound": f"drags the {sc['prop']} across a surface; the scraping sound should begin, continue, and stop with the motion",
         }[fam]
-        return visual, f"The subject {acts}.", ln, "scene sound with action onsets aligned to visible motion", no_text(), txt
+        return visual, f"The subject {acts}.", None, "scene sound with action onsets aligned to visible motion and no required speech", no_text(), txt
     if metric == "AT1_Text_Recall":
         recall_offset = {
             "word_level_recall": 0,
@@ -318,18 +346,60 @@ def body(metric, fam, sc, idx, lang):
     if metric == "AT2_Language_Intelligibility":
         label, ln = pick(LANGS, idx)
         return visual, f"The speaker should use {label} in a way that is genuinely intelligible, not just language-like sound.", ln, f"{label} speech with clear pronunciation and stable pacing", no_text(), txt
-    if metric == "AT3_Spoken_Content_Richness":
-        topic = {
-            "concept_explanation": f"explain why the {sc['prop']} is useful in this scene, giving one cause, one example, and one conclusion",
-            "personal_story": f"tell a compact first-person story about using the {sc['prop']} during a busy morning, with a beginning, turn, and ending",
-            "scene_description": f"describe the {sc['place']} using concrete visual, spatial, and sound details",
-            "argument_opinion": f"argue whether beginners should practice with the {sc['prop']} first, giving two reasons and one caveat",
-            "process_tutorial": f"give a three-step tutorial involving the {sc['prop']}, with clear transitions between steps",
-            "creative_speculation": f"imagine how the {sc['place']} would change if the {sc['prop']} became interactive, with specific consequences",
+    if metric in {AT3_METRIC, "AT3_Spoken_Content_Richness"}:
+        at3_visual = {
+            "street_interview_answer": "a street interviewer holding a handheld microphone beside a passerby on a city sidewalk, framed as a medium two-person street interview, with storefronts, crosswalk markings, and pedestrians in the background.",
+            "weather_forecast_brief": "a weather presenter standing beside a simple weather map in a compact studio, framed front-facing, with a forecast board, temperature icons, and a small desk monitor.",
+            "classroom_or_tutorial_explanation": f"a {sc['role']} in a tutorial setup inside a {sc['place']}, framed clearly with the {sc['prop']} ready to demonstrate and background anchors including {sc['anchors']}.",
+            "field_report_update": "a field reporter in a yellow rain jacket on a wet street corner, framed as a live-report shot, holding a microphone with traffic lights, umbrellas, and a bus stop behind them.",
+            "service_or_product_pitch": f"a presenter at a small demo counter introducing the {sc['prop']}, framed as a clean product or service pitch with simple display lighting and tidy background shelves.",
+            "casual_vlog_commentary": "a casual vlogger holding a small camera or phone in a real daily-life setting, framed selfie-style, with a desk, window light, and a few personal objects behind them.",
         }[fam]
-        return visual, f"The speaker gives a compact content-rich response: {topic}. The response should sound like a natural spoken explanation, not a single vague sentence.", rich_spoken_response(fam, sc, lang), audio(lang, "content-rich spoken explanation"), no_text(), txt
+        scenario_tasks = {
+            "street_interview_answer": [
+                "answer what they are doing in the neighborhood today",
+                "answer why this street corner feels busy right now",
+                "answer what changed in the area this week",
+                "answer what local detail they would recommend noticing",
+            ],
+            "weather_forecast_brief": [
+                "give a morning forecast with temperature and rain information",
+                "give an evening forecast with wind and travel advice",
+                "give a weekend forecast with one outdoor reminder",
+                "give a short heat or rain advisory with a practical suggestion",
+            ],
+            "field_report_update": [
+                "report on the wet street and current traffic flow",
+                "report on pedestrian activity near the bus stop",
+                "report on rain conditions and visibility",
+                "report on a small local disruption and what people should watch for",
+            ],
+            "casual_vlog_commentary": [
+                "comment on the desk setup and one object they use every day",
+                "comment on the room atmosphere and what they are about to do",
+                "comment on a small routine detail before starting work",
+                "comment on one visible background detail and why it matters",
+            ],
+        }
+        topic = {
+            "street_interview_answer": f"answer a simple street-interview question: {pick(scenario_tasks['street_interview_answer'], idx)}",
+            "weather_forecast_brief": f"give a short weather-style update: {pick(scenario_tasks['weather_forecast_brief'], idx)}",
+            "classroom_or_tutorial_explanation": f"explain one practical step involving the {sc['prop']} in a classroom or tutorial style",
+            "field_report_update": f"give a brief on-location update: {pick(scenario_tasks['field_report_update'], idx)}",
+            "service_or_product_pitch": f"make a short service or product pitch connected to the {sc['prop']} without turning into random slogans",
+            "casual_vlog_commentary": f"give a casual vlog-style comment: {pick(scenario_tasks['casual_vlog_commentary'], idx)}",
+        }[fam]
+        return at3_visual, f"The speaker should produce a short, natural spoken response for this scenario: {topic}. Do not prescribe exact wording; the content should fit the scene and sound like something a person would actually say.", FREE_SPEECH, audio(lang, "scene-appropriate spontaneous speech"), no_text(), txt
     if metric == "VT1_Subject_Scene_Grounding":
-        return visual, f"The output must ground the requested {sc['role']} through outfit, prop, posture, and a concrete {sc['place']} background rather than a generic talking head.", ln, aud, no_text(), txt
+        grounded = {
+            "profession_identity_scene": (visual, f"The output must ground the requested {sc['role']} through outfit, prop, posture, and a concrete {sc['place']} background rather than a generic talking head."),
+            "public_persona_style_scene": (f"a charismatic public-facing presenter in a polished studio version of a {sc['place']}, framed as a confident medium shot with a signature outfit, controlled lighting, and a recognizable presentation desk.", "The output should visually communicate a distinctive public-presenter persona through styling, posture, set design, and presentation cues without relying only on a talking head."),
+            "fictional_role_scene": (f"a fictional human character inspired by a {sc['role']} in a stylized but coherent {sc['place']}, with costume details, a practical {sc['prop']}, and background world-building elements.", "The output should make the fictional role visually legible through costume, props, setting, and behavior while keeping the scene coherent."),
+            "host_or_performer_scene": (f"a host or performer on a small stage or studio set, wearing a performance-ready version of {sc['outfit']}, with a {sc['prop']}, key lights, and audience-facing background elements.", "The output should ground the person as a host or performer through stage layout, gesture, costume, and format cues."),
+            "athlete_or_sport_scene": (f"an athlete or coach in a sport-training version of the {sc['place']}, wearing practical athletic clothing, with the {sc['prop']} used as training equipment and sport-specific background markers.", "The output should clearly show a sport or training identity through body posture, equipment, outfit, and background rather than generic standing."),
+            "format_conditioned_identity": (f"a format-specific presenter in a recognizable show setup related to the {sc['place']}, with a clear desk or demo area, the {sc['prop']}, and background elements that indicate a news, tutorial, review, or demo format.", "The output should establish the identity through the requested video format, including set layout, presenter behavior, prop use, and background design."),
+        }[fam]
+        return grounded[0], grounded[1], None, "natural room tone; no required speech", no_text(), txt
     if metric == "VT2_Scene_Motion_Ability_TI2V":
         motions = {
             "subtle_head_face_motion_from_image": "Starting from the reference pose, the subject blinks, shifts gaze, gives a small nod, and returns to the original pose.",
@@ -339,7 +409,9 @@ def body(metric, fam, sc, idx, lang):
             "route_and_space_motion_from_image": f"Starting from the reference image, the subject takes two steps across the {sc['place']}, passing the main background anchors without warping them.",
             "background_state_transition_from_image": "Starting from the reference image, the subject moves toward a doorway or adjacent area so the background changes gradually while remaining coherent.",
         }[fam]
-        return visual, motions, ln, aud, no_text(), txt
+        line_req = FREE_SPEECH if fam == "speech_hand_gesture_from_image" else None
+        audio_req = "natural speaking motion without fixed wording" if line_req == FREE_SPEECH else "natural room tone; no required speech"
+        return visual, motions, line_req, audio_req, no_text(), txt
     if metric == "VT3_Prompt_Following":
         req = {
             "scene_semantics": f"clearly show the {sc['place']}, the {sc['role']}, and the {sc['prop']}; replacing them with generic scenery is a failure",
@@ -349,7 +421,9 @@ def body(metric, fam, sc, idx, lang):
             "key_element_semantics": f"keep the {sc['prop']}, outfit, and background anchor {sc['anchors'].split(',')[0]} visible and prompt-consistent",
             "layout_semantics": f"use a clear foreground subject and a secondary inset or side area showing the {sc['prop']} without confusing the layout roles",
         }[fam]
-        return visual, f"The video must {req}.", ln, aud, no_text(), txt
+        line_req = FREE_SPEECH if fam == "temporal_order_semantics" else None
+        audio_req = "natural speech at the requested speaking moment without fixed wording" if line_req == FREE_SPEECH else "natural room tone; no required speech"
+        return visual, f"The video must {req}.", line_req, audio_req, no_text(), txt
     if metric == "VT4_Camera_Control":
         cam = {
             "pan_and_push_in": f"starts wide, slowly pans from the subject to the {sc['prop']}, then pushes in slightly while keeping the subject readable",
@@ -359,7 +433,7 @@ def body(metric, fam, sc, idx, lang):
             "split_screen_camera": "uses split-screen composition with the subject on one side and the relevant object or action on the other side",
             "follow_camera_stability": "follows the subject for a short movement without random drift, shaking, or losing the main action",
         }[fam]
-        return visual, f"The camera {cam}.", ln, aud, no_text(), txt
+        return visual, f"The camera {cam}.", None, "natural room tone; no required speech", no_text(), txt
     if metric == "AVT1_In_Video_Text_Consistency":
         txt = pick(VISIBLE_TEXTS, idx)
         place = {
@@ -370,7 +444,9 @@ def body(metric, fam, sc, idx, lang):
             "handwritten_note_text": f'The exact text "{txt}" appears on a handwritten note or paper held near the subject and should not morph.',
             "screen_title_or_lower_third": f'The exact text "{txt}" appears as a title or lower-third graphic aligned with the video format.',
         }[fam]
-        return visual, place, ln, aud, visible_clause(txt), txt
+        line_req = ln if fam == "subtitle_or_caption_consistency" else FREE_SPEECH
+        audio_req = aud if fam == "subtitle_or_caption_consistency" else audio(lang, "short scene-appropriate speech without fixed wording")
+        return visual, place, line_req, audio_req, visible_clause(txt), txt
     if metric == "AVT2_Format_Fidelity":
         txt = pick(FORMAT_TEXTS[fam], idx)
         req = {
@@ -381,7 +457,7 @@ def body(metric, fam, sc, idx, lang):
             "dance_or_fitness_tutorial": "a tutorial segment: name the move, demonstrate one step, correct posture, and repeat the key rhythm",
             "commercial_or_sports_commentary": f'a commercial or sports-commentary segment: energetic voice, play highlight, quick replay-like gesture, and closing slogan "{txt}"',
         }[fam]
-        return visual, f"The clip should work as {req}.", ln, aud, visible_clause(txt), txt
+        return visual, f"The clip should work as {req}. The speaker should generate format-appropriate speech without an exact script.", FREE_SPEECH, audio(lang, "format-appropriate speech without fixed wording"), visible_clause(txt), txt
     if metric == "AVT3_Fictional_Rare_Scene_Coherence":
         rare = {
             "future_city_host": f"a holographic host in a neon future-city version of the {sc['place']}, with floating transit lights and synthetic room tone",
@@ -391,7 +467,7 @@ def body(metric, fam, sc, idx, lang):
             "fictional_sports_commentary": f"commentary for an invented sport involving the {sc['prop']}, with a scoreboard-style sign and crowd ambience",
             "age_time_transformation": "a controlled young-to-old or old-to-young presentation of the same person through styling and narration, without identity collapse",
         }[fam]
-        return visual, f"The unusual setting is treated as real: {rare}.", ln, aud, no_text(), txt
+        return visual, f"The unusual setting is treated as real: {rare}. The speaker should produce a short script that fits the rare premise without exact wording.", FREE_SPEECH, audio(lang, "rare-scene speech without fixed wording"), no_text(), txt
     if metric == "AVT4_Dense_Prompt_Compliance":
         txt = pick(VISIBLE_TEXTS, idx)
         dense_line = ln
@@ -406,6 +482,8 @@ def body(metric, fam, sc, idx, lang):
         if fam == "dense_multispeaker_event":
             visual = f"two visible speakers in a {sc['place']}, speaker A a {sc['role']} near the {sc['prop']} and speaker B a colleague, framed so both mouths and the text cue area are visible, with {sc['anchors']} in the background."
             dense_line = "Speaker A says: I will introduce the task first.; Speaker B says: I will answer after the label appears."
+        if fam not in {"dense_camera_audio_script", "dense_multispeaker_event"}:
+            dense_line = FREE_SPEECH
         return visual, f"The dense prompt requires the model to {dense}.", dense_line, aud, visible_clause(txt), txt
     if metric == "AVT5_UI_Screen_Layout_Reconstruction":
         txt = pick(UI_TEXTS[fam], idx)
@@ -417,12 +495,13 @@ def body(metric, fam, sc, idx, lang):
             "coding_ide_terminal": f'a coding IDE with file tree, editor pane, terminal logs, cursor movement, and status text "{txt}"',
             "dashboard_chart_screen": f'a data dashboard with line chart, numeric tiles, sidebar filters, table rows, and label "{txt}"',
         }[fam]
-        return visual, f"The scene is presented inside {ui}; the human action and narration should fit the interface while the layout remains stable.", ln, aud, visible_clause(txt), txt
+        return visual, f"The scene is presented inside {ui}; the human action and narration should fit the interface while the layout remains stable.", FREE_SPEECH, audio(lang, "interface-related narration without fixed wording"), visible_clause(txt), txt
     return visual, f"The clip tests {fam.replace('_', ' ')} with concrete human-centric details.", ln, aud, no_text(), txt
 
 
 def core(metric, sample, idx):
     sc = scene(idx)
+    sample["prompt_family"] = family_alias(metric, sample["prompt_family"])
     visual, b, ln, aud, tc, vt = body(metric, sample["prompt_family"], sc, idx, sample.get("language", "en"))
     return {"visual": visual, "body": b, "line": ln, "audio": aud, "text_clause": tc, "visible_text": vt, "prompt": fmt({"visual": visual, "body": b, "line": ln, "audio": aud, "text_clause": tc})}
 
@@ -433,6 +512,8 @@ def image_prompt(c):
 
 
 def speech_sentence(c):
+    if c.get("line") == FREE_SPEECH:
+        return "The speaker should deliver short scene-appropriate speech; no exact wording is prescribed."
     if is_dialogue(c.get("line")):
         return f"Dialogue sequence: {c['line']}"
     return f'The speaker says "{c["line"]}".' if c.get("line") else "No spoken dialogue is required."
@@ -457,7 +538,10 @@ def dialogue_segments(line_text):
 
 def magi_prompt(c, mode):
     shot = "Human-centered reference-conditioned shot" if mode == "ti2v" else "Human-centered stable shot"
-    dialogue = c["line"] if is_dialogue(c.get("line")) else (f'main speaker: "{c["line"]}"' if c.get("line") else "none; no spoken words")
+    if c.get("line") == FREE_SPEECH:
+        dialogue = "free scene-appropriate speech; no exact wording prescribed"
+    else:
+        dialogue = c["line"] if is_dialogue(c.get("line")) else (f'main speaker: "{c["line"]}"' if c.get("line") else "none; no spoken words")
     return (
         f"{shot}: {c['visual']} {c['body']}\n\n"
         f"Visual/Text constraints:\n{c['text_clause']}\n\n"
@@ -475,7 +559,9 @@ def mova_prompt(c, mode):
 
 
 def ovi_prompt(c):
-    if is_dialogue(c.get("line")):
+    if c.get("line") == FREE_SPEECH:
+        speech = "The speaker gives short scene-appropriate speech; no exact wording is prescribed."
+    elif is_dialogue(c.get("line")):
         speech = " ".join(f"{speaker} says <S>{text}<E>." for speaker, text in dialogue_segments(c["line"]))
     else:
         speech = f"Main speaker says <S>{c['line']}<E>." if c.get("line") else "No spoken dialogue."
@@ -509,11 +595,10 @@ def questions(metric, fam, c, count):
     fam_txt = fam.replace("_", " ")
     if metric == "A1_Speech_Naturalness":
         return [
-            f"Listen to the full audio in short segments. Does the requested speech condition ({fam_txt}) stay clear with one foreground speaker? Choose A (2), B (1), or C (0).",
+            f"Listen to the full audio in short segments. Is the foreground speech clear under the requested condition ({fam_txt})? Choose A (2), B (1), or C (0).",
             f"Compare the audio against the required spoken line \"{c['line']}\". Are words pronounced accurately without substitutions or dropped phrases? Choose A (2), B (1), or C (0).",
-            "Can the whole utterance be understood as a complete sentence? Choose A (2), B (1), or C (0).",
-            "Do voice quality, rhythm, pauses, intonation, emphasis, and speaking speed sound natural for the condition? Choose A (2), B (1), or C (0).",
-            "Does the utterance avoid truncation, looping, repeated syllables, skipped clauses, sudden level jumps, buzz, crackle, or metallic artifacts? Choose A (2), B (1), or C (0).",
+            "Do rhythm, pauses, intonation, emphasis, and speaking speed sound natural for the requested condition? Choose A (2), B (1), or C (0).",
+            "Does the utterance avoid truncation, looping, repeated syllables, sudden level jumps, buzz, crackle, or metallic artifacts? Choose A (2), B (1), or C (0).",
         ]
     if metric == "AT1_Text_Recall":
         return [
@@ -535,12 +620,11 @@ def questions(metric, fam, c, count):
             "Are pronunciation, tone, rhythm, and pacing natural enough for the requested language condition? Choose A (2), B (1), or C (0).",
             "Does intelligibility remain stable across the whole utterance without language drift? Choose A (2), B (1), or C (0).",
         ]
-    if metric == "AT3_Spoken_Content_Richness":
+    if metric in {AT3_METRIC, "AT3_Spoken_Content_Richness"}:
         return [
-            f"From audio alone, does the response address the requested {fam_txt} task? Choose A (2), B (1), or C (0).",
-            "Does the speech contain concrete details, examples, or steps rather than vague filler? Choose A (2), B (1), or C (0).",
-            "Is the spoken content coherent across multiple clauses or sentences? Choose A (2), B (1), or C (0).",
-            "Does the output avoid repetition, unrelated content, or hollow speech-like sound? Choose A (2), B (1), or C (0).",
+            f"From audio and the prompt, does the speech match the requested scenario task ({fam_txt}) rather than becoming generic talk? Choose A (2), B (1), or C (0).",
+            "Does the speech contain concrete, scene-appropriate information such as a forecast detail, interview answer, instruction, report update, pitch point, or vlog observation? Choose A (2), B (1), or C (0).",
+            "Does the output avoid unrelated content, empty filler, repetition, or unintelligible speech-like sound? Choose A (2), B (1), or C (0).",
         ]
     if metric == "V1_Visual_Temporal_Consistency":
         return [

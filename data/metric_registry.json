@@ -655,21 +655,26 @@
         "AT2_LanguageIntelligibility"
       ]
     },
-    "AT3_Spoken_Content_Richness": {
-      "zh": "口语内容丰富度",
+    "AT3_Contextual_Speech_Appropriateness": {
+      "zh": "场景化口语适切性",
       "dimension": "AT",
       "metric_type": "audio_text_alignment",
-      "focus_level": "open_world_realization",
-      "description": "评估需要模型主动展开内容时，生成语音是否丰富、具体、有信息量，并在多句表达中保持逻辑连贯，而不是只产生空泛或重复性的口语。",
+      "focus_level": "contextual_speech_realization",
+      "description": "评估模型在没有逐字台词约束时，能否根据 prompt 和场景生成正常、相关、可理解的口语内容，例如街头采访回答、天气预报、课堂讲解、现场报道、产品介绍或 vlog 评论，而不是只产生空泛、重复或与场景无关的声音。",
       "evaluation_targets": [
-        "specific_details",
-        "multi_sentence_elaboration",
-        "logical_coherence",
-        "informational_substance",
-        "non_hollow_speech"
+        "scenario_task_match",
+        "scene_appropriate_spoken_content",
+        "concrete_information",
+        "intelligibility",
+        "filler_loop_unrelated_absence"
       ],
       "prompt_families": [
-        "content_richness_prompt"
+        "street_interview_answer",
+        "weather_forecast_brief",
+        "classroom_or_tutorial_explanation",
+        "field_report_update",
+        "service_or_product_pitch",
+        "casual_vlog_commentary"
       ],
       "pool_type": "dedicated_pool_required",
       "used_tag_types": [
@@ -677,34 +682,34 @@
         "role",
         "scene",
         "language_profile",
-        "style_era"
+        "scenario_speech_task"
       ],
       "suggested_active_tags": [
         "task_format",
         "role",
         "scene",
-        "style_era"
+        "scenario_speech_task"
       ],
       "suggested_controlled_tags": [
         "language_profile.speech_rate=normal_speech",
         "audio_profile.acoustic_condition=clean_audio"
       ],
       "suggested_forbidden_tags": [
-        "recall_content_type"
+        "exact_spoken_text_recall"
       ],
       "requires_dedicated_stress_prompts": true,
       "mllm_question_focus": [
-        "concrete_information_density",
-        "task_fulfillment",
-        "logical_coherence",
+        "scenario_task_match",
+        "scene_appropriate_information",
         "filler_loop_unrelated_absence"
       ],
       "expert_models": [],
       "global_embedding_alignment": false,
-      "metric_id": "AT3_Spoken_Content_Richness",
+      "metric_id": "AT3_Contextual_Speech_Appropriateness",
       "legacy_metric_ids": [
         "AT3_ContentRichness",
-        "AT3_SpokenContentRichness"
+        "AT3_SpokenContentRichness",
+        "AT3_Spoken_Content_Richness"
       ]
     },
     "VT1_Subject_Scene_Grounding": {
