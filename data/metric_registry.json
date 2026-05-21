@@ -159,6 +159,8 @@
       "prompt_families": [
         "human_timbre_prompt",
         "instrument_timbre_prompt",
+        "instrument_technique_timbre",
+        "material_contrast_timbre",
         "human_animal_triggered_event"
       ],
       "pool_type": "dedicated_pool_preferred",
@@ -503,12 +505,16 @@
       "evaluation_targets": [
         "visible_action_audio_timing",
         "trigger_event_alignment",
-        "rhythmic_action_sound_binding"
+        "rhythmic_action_sound_binding",
+        "ordered_sound_chain_alignment",
+        "offscreen_sound_reaction_timing"
       ],
       "prompt_families": [
         "human_object_event",
         "dance_sync",
-        "instrument_performance"
+        "instrument_performance",
+        "multi_event_sound_chain",
+        "offscreen_sound_reaction"
       ],
       "pool_type": "dedicated_pool_preferred",
       "used_tag_types": [
@@ -538,7 +544,9 @@
       "mllm_question_focus": [
         "action_sound_onset_timing",
         "rhythm_and_duration_sync",
-        "visible_source_sound_binding"
+        "visible_source_sound_binding",
+        "ordered_sound_sequence",
+        "offscreen_cue_to_human_reaction"
       ],
       "expert_models": [],
       "global_embedding_alignment": false,
@@ -1135,6 +1143,7 @@
         "cross_modal_consistency_under_complexity",
         "ordered_requirement_following",
         "explicit_timeline_following",
+        "offscreen_interruption_handling",
         "naturalness_under_dense_constraints"
       ],
       "prompt_families": [
@@ -1144,7 +1153,8 @@
         "dense_multistep_tutorial",
         "dense_multispeaker_event",
         "dense_environment_sound_motion",
-        "dense_timeline_script"
+        "dense_timeline_script",
+        "dense_offscreen_reaction"
       ],
       "pool_type": "dedicated_pool_preferred",
       "used_tag_types": [
@@ -1177,6 +1187,7 @@
         "identity_scene_action_constraints",
         "camera_audio_script_text_constraints",
         "timeline_stage_following",
+        "offscreen_sound_reaction",
         "fine_detail_retention",
         "multimodal_coherence",
         "natural_executability"

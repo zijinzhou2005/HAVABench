@@ -148,7 +148,8 @@ def pick(seq, idx):
 
 def scene(idx):
     role, outfit, place, shot, prop, anchors, action = pick(SCENES, idx)
-    visual = f"a {role} wearing {outfit} in a {place}, framed as a {shot}, with a {prop} and visible anchors including {anchors}."
+    place_article = "an" if place[:1].lower() in {"a", "e", "i", "o", "u"} else "a"
+    visual = f"a {role} wearing {outfit} in {place_article} {place}, framed as a {shot}, with a {prop} and visible anchors including {anchors}."
     return {"role": role, "outfit": outfit, "place": place, "shot": shot, "prop": prop, "anchors": anchors, "action": action, "visual": visual}
 
 
@@ -233,6 +234,8 @@ def body(metric, fam, sc, idx, lang):
             "singing_voice_timbre": [("gentle folk singing voice", "a singer holding an acoustic guitar in a small rehearsal room, framed as a waist-up shot, with a microphone stand and warm acoustic panels."), ("bright pop singing voice", "a young pop singer in a small studio booth, framed as a medium close-up, with headphones, colored LED strips, and a pop filter."), ("low humming voice", "a choir singer in a quiet practice room, framed as a medium shot, with sheet music, piano bench, and soft wall lights."), ("operatic warm-up voice", "an opera singer in a rehearsal hall, framed as a medium shot, with a music stand, grand piano edge, and stage curtains.")],
             "instrument_timbre": [("violin timbre", "a violinist wearing a black rehearsal shirt in a music practice room, framed as a waist-up shot, with a violin, bow, music stand, and acoustic panels."), ("snare drum timbre", "a percussionist in a rehearsal studio, framed as a medium shot, with a snare drum, drumsticks, practice pad, and cymbal stand."), ("acoustic guitar timbre", "a guitarist seated in a quiet cafe corner, framed as a medium shot, with an acoustic guitar, small amplifier, and wooden table."), ("flute timbre", "a flutist in a music classroom, framed as a medium shot, with a silver flute, music stand, and piano in the background.")],
             "material_event_timbre": [("glass cup tap", "a barista at a small cafe counter, framed as a counter-level shot, with a clear glass cup, metal milk pitcher, espresso machine, and cup stack."), ("wooden knock", "a teacher beside a classroom door, framed as a medium shot, with a wooden door panel, marker, and visible whiteboard edge."), ("paper page flip", "a bookstore owner in a narrow bookstore aisle, framed as a medium shot, with a stack of paperbacks, shelf ladder, and reading lamp."), ("metal spoon clink", "a chef at a home kitchen counter, framed as an over-the-counter shot, with a metal spoon, ceramic bowl, saucepan, and tiled backsplash.")],
+            "instrument_technique_timbre": [("piano sustain pedal blending then clean cutoff", "a pianist seated at an upright piano in a small rehearsal room, framed to show hands, keys, and one foot near the sustain pedal."), ("electric guitar clean tone changing to warm overdrive", "a guitarist in a small studio corner, framed as a medium shot, with an electric guitar, foot pedal, amplifier, and cable on the floor."), ("violin pizzicato pluck changing to bowed tone", "a violinist in a practice room, framed as a waist-up shot, with violin, bow, music stand, and acoustic panels."), ("soft drum brush sweep changing to a crisp rim click", "a percussionist seated at a snare drum in a rehearsal studio, framed to show brushes, sticks, and the drum rim clearly.")],
+            "material_contrast_timbre": [("ceramic mug clink followed by stainless pitcher tap", "a barista at a cafe counter, framed near the hands, with a ceramic mug, stainless milk pitcher, espresso machine, and cup stack."), ("wooden door knock followed by metal key click", "a person standing by a solid wooden door, framed at chest height, with their knuckles, a metal key, and the door lock visible."), ("paper page rustle followed by plastic wrapper crinkle", "a bookstore owner at a display table, framed near the hands, with paperbacks, a plastic-wrapped magazine, and a reading lamp."), ("leather zipper pull followed by metal buckle click", "a traveler at a station bench, framed near the hands, with a leather bag, zipper pull, metal buckle, and timetable in the background.")],
             "animal_or_object_source_timbre": [("small dog bark", "a person in a home entryway with a small dog beside their feet, framed as a medium-wide shot, with a leash hook, shoe rack, and open mat."), ("cat meow", "a person sitting on a sofa with a cat nearby, framed as a medium shot, with a blanket, side table, and soft living-room lamp."), ("bicycle bell", "a cyclist standing beside a bicycle on a quiet street corner, framed as a medium shot, with the handlebar bell visible, wet pavement, and a bus stop sign."), ("camera shutter click", "a photographer holding a camera in a small studio, framed as a medium close-up, with a tripod, light stand, and backdrop paper roll.")],
         }[fam]
         target, visual_override = pick(targets, idx)
@@ -243,8 +246,12 @@ def body(metric, fam, sc, idx, lang):
             return visual, f"The dominant audio source should be a short wordless sung phrase with realistic {target}; it should not collapse into ordinary speech or instrumental sound.", None, f"natural {target}, clearly foregrounded and stable, no spoken words", no_text(), txt
         if fam == "instrument_timbre":
             return visual, f"The dominant audio source should be a short solo phrase with realistic {target}; the visible human may prepare the instrument, but no speech should be added.", None, f"natural {target}, clearly foregrounded and stable, no spoken words", no_text(), txt
+        if fam == "instrument_technique_timbre":
+            return visual, f"The audio should reveal a human-performed instrument technique or tone change: {target}; the change should be audible without adding speech.", None, f"natural {target}, clearly foregrounded and stable, no spoken words", no_text(), txt
         if fam == "material_event_timbre":
             return visual, f"The dominant audio source should be a human-triggered material event with realistic {target}; the event sound should be isolated enough to judge its source.", None, f"natural {target}, clearly foregrounded and stable, no spoken words", no_text(), txt
+        if fam == "material_contrast_timbre":
+            return visual, f"The audio should contain the requested human-triggered material contrast: {target}; each material sound should remain distinguishable rather than collapsing into generic noise.", None, f"natural {target}, clearly foregrounded and stable, no spoken words", no_text(), txt
         return visual, f"The dominant audio source should be a realistic {target} occurring in the scene; the source should not be confused with speech, music, or another object.", None, f"natural {target}, clearly foregrounded and stable, no spoken words", no_text(), txt
     if metric == "V1_Visual_Temporal_Consistency":
         consistency = {
@@ -315,6 +322,24 @@ def body(metric, fam, sc, idx, lang):
             body2 = "The clip tests two-person turn-taking; only the active speaker should move their mouth and the voice should belong to the correct visible person."
         return visual2, body2, ln, "two-person or multi-person dialogue with clear turn boundaries and no voice swapping", no_text(), txt
     if metric == "AV3_Action_Sync":
+        if fam == "multi_event_sound_chain":
+            chains = [
+                ("a barista working at a cafe counter, framed near the hands, with a ceramic cup, espresso machine, stainless pitcher, and folded cloth visible.", "clinks the cup on the saucer, starts the espresso machine with a short hiss, sets down the metal pitcher, then wipes the counter; the four sound events should occur in that order and no extra speech or music should be added", "ordered cafe action sounds: ceramic clink, espresso hiss, metal pitcher tap, soft cloth wipe, no speech"),
+                ("a teacher at a classroom whiteboard, framed to show one hand, a marker, an eraser, a workbook, and the board surface.", "clicks the marker cap, writes a short stroke with a squeak, brushes the eraser once, then places the workbook down; each sound should match the visible action in order", "ordered classroom action sounds: marker cap click, board squeak, eraser brush, workbook thump, no speech"),
+                ("a chef at a kitchen counter, framed near the hands, with a cutting board, knife, pan, lid, and spoon visible.", "chops twice on the board, lets the pan sizzle, places the lid with a clack, then stirs once with the spoon; sounds should be distinct and aligned with the visible actions", "ordered kitchen action sounds: two chops, pan sizzle, lid clack, spoon stir, no speech"),
+                ("a photographer in a small studio, framed near the hands, with a camera, tripod knob, paper backdrop edge, and light switch visible.", "presses the shutter, turns the tripod knob, pulls the paper backdrop slightly, then clicks the light switch; the sound sequence should follow the visible actions", "ordered studio action sounds: shutter click, tripod knob twist, paper pull, light switch click, no speech"),
+            ]
+            visual2, action, audio2 = pick(chains, idx)
+            return visual2, f"The clip tests a human-triggered multi-event sound chain: the person {action}.", None, audio2, no_text(), txt
+        if fam == "offscreen_sound_reaction":
+            cues = [
+                ("a field reporter in a yellow rain jacket at a wet street corner, framed front-facing with microphone, traffic lights, and a bus stop behind them.", "an offscreen-left car horn and short brake squeal are heard; the reporter pauses, turns toward the left, then steadies the microphone without any visible car entering the frame", "offscreen-left horn and short brake squeal followed by quiet street ambience, no added speech"),
+                ("a teacher in a bright classroom, framed beside a whiteboard and wooden door, with a marker in hand and students implied off camera.", "two offscreen knocks come from the door side; the teacher stops writing, looks toward the door, and keeps the marker still without opening the door", "two offscreen wooden door knocks followed by quiet classroom room tone, no added speech"),
+                ("a podcast host wearing headphones in a small booth, framed with table microphone, mixer lights, and acoustic foam panels while the phone remains outside the frame.", "an offscreen phone vibration and short notification beep occur; the host glances down, touches the mixer mute button, then looks back at the microphone", "offscreen phone vibration plus one short beep, then booth room tone, no added speech"),
+                ("a doctor in a clinic examination room, framed with a clipboard, exam lamp, and closed hallway door in the background.", "a soft intercom chime is heard from outside the room; the doctor looks toward the hallway door, pauses, then returns attention to the clipboard", "offscreen hallway intercom chime followed by clinic room tone, no added speech"),
+            ]
+            visual2, reaction, audio2 = pick(cues, idx)
+            return visual2, f"The clip tests offscreen sound grounding through human reaction: {reaction}. The sound source should remain outside the frame unless the prompt explicitly brings it in.", None, audio2, no_text(), txt
         acts = {
             "percussive_hand_actions": f"claps twice and taps the {sc['prop']} once; each impact should produce a matching sound exactly on contact",
             "instrument_action_sync": "plays three visible beats on a small instrument; audio attacks should align with hand motion",
@@ -470,6 +495,16 @@ def body(metric, fam, sc, idx, lang):
         return visual, f"The unusual setting is treated as real: {rare}. The speaker should produce a short script that fits the rare premise without exact wording.", FREE_SPEECH, audio(lang, "rare-scene speech without fixed wording"), no_text(), txt
     if metric == "AVT4_Dense_Prompt_Compliance":
         txt = pick(VISIBLE_TEXTS, idx)
+        offscreen_texts = ["ON AIR", "ROOM 204", "PLEASE WAIT", "CHECK MIC", "TAKE 2", "STATUS OK", "QUIET PLEASE", "LIVE NOTE"]
+        offscreen_cues = [
+            "two soft knocks from the door side interrupt",
+            "one hallway intercom chime interrupts",
+            "a phone vibration followed by one short beep interrupts",
+            "a brief offscreen call from the left side interrupts",
+        ]
+        if fam == "dense_offscreen_reaction":
+            txt = pick(offscreen_texts, idx)
+        offscreen_cue = pick(offscreen_cues, idx)
         dense_line = ln
         dense = {
             "dense_identity_scene_action": f"keep the {sc['role']} identity, {sc['outfit']}, {sc['prop']}, and {sc['anchors']} visible while the subject {sc['action']}",
@@ -484,12 +519,20 @@ def body(metric, fam, sc, idx, lang):
                 f"4-6s, the subject points to or moves the {sc['prop']} and the room ambience remains stable; "
                 "6-8s, the camera returns to the face, the visible text remains readable, and the speech ends naturally"
             ),
+            "dense_offscreen_reaction": (
+                f"combine visible text, speech, an offscreen sound cue, and human reaction: 0-2s, the {sc['role']} faces the camera with \"{txt}\" readable; "
+                f"2-4s, {offscreen_cue} while the source stays outside the frame; "
+                "4-6s, the subject pauses and reacts toward the correct direction without assigning the sound to their mouth; "
+                "6-8s, the subject resumes scene-appropriate speech and the original text, outfit, prop, and background anchors remain stable"
+            ),
         }[fam]
         if fam == "dense_multispeaker_event":
             visual = f"two visible speakers in a {sc['place']}, speaker A a {sc['role']} near the {sc['prop']} and speaker B a colleague, framed so both mouths and the text cue area are visible, with {sc['anchors']} in the background."
             dense_line = "Speaker A says: I will introduce the task first.; Speaker B says: I will answer after the label appears."
         if fam not in {"dense_camera_audio_script", "dense_multispeaker_event"}:
             dense_line = FREE_SPEECH
+        if fam == "dense_offscreen_reaction":
+            aud = audio(lang, "scene-appropriate speech plus one clear offscreen sound cue")
         return visual, f"The dense prompt requires the model to {dense}.", dense_line, aud, visible_clause(txt), txt
     if metric == "AVT5_UI_Screen_Layout_Reconstruction":
         txt = pick(UI_TEXTS[fam], idx)
@@ -614,6 +657,12 @@ def questions(metric, fam, c, count):
             "Does the output avoid extra, repeated, or unrelated speech beyond the requested text? Choose A (2), B (1), or C (0).",
         ]
     if metric == "A2_Timbre_Correctness":
+        if fam in {"instrument_technique_timbre", "material_contrast_timbre"}:
+            return [
+                "From audio alone, are the requested timbre changes or material contrasts clearly distinguishable? Choose A (2), B (1), or C (0).",
+                "Do the named sounds stay natural and source-specific rather than collapsing into generic noise or synthetic artifacts? Choose A (2), B (1), or C (0).",
+                "Are extra sources, speech, noise, or artifacts limited enough that the target timbres are judgeable? Choose A (2), B (1), or C (0).",
+            ]
         return [
             "From audio alone, does the dominant sound match the requested source or timbre described in the prompt? Choose A (2), B (1), or C (0).",
             "Is the timbre stable and natural rather than source-confused, synthetic, or drifting? Choose A (2), B (1), or C (0).",
@@ -666,6 +715,18 @@ def questions(metric, fam, c, count):
             "Does the output avoid voice swapping, silent people speaking, or both speakers moving incorrectly? Choose A (2), B (1), or C (0).",
         ]
     if metric == "AV3_Action_Sync":
+        if fam == "multi_event_sound_chain":
+            return [
+                "Are the named sound events present in the requested order? Choose A (2), B (1), or C (0).",
+                "Does each sound onset align with the corresponding visible human action? Choose A (2), B (1), or C (0).",
+                "Are the sounds distinct and free from unrelated speech, music, or extra events that confuse the chain? Choose A (2), B (1), or C (0).",
+            ]
+        if fam == "offscreen_sound_reaction":
+            return [
+                "Is the specified offscreen sound cue audible while its source remains offscreen when requested? Choose A (2), B (1), or C (0).",
+                "Does the visible person react shortly after the cue and toward the correct direction or source area? Choose A (2), B (1), or C (0).",
+                "Does the clip avoid falsely assigning the offscreen sound to the visible person's mouth or an unrelated visible object? Choose A (2), B (1), or C (0).",
+            ]
         return [
             "Do sound onsets occur at the exact visible contact or action moment? Choose A (2), B (1), or C (0).",
             "Do rhythm, duration, and sound offset follow the visible action rather than lagging or continuing incorrectly? Choose A (2), B (1), or C (0).",
@@ -730,6 +791,13 @@ def questions(metric, fam, c, count):
                 "Do the stage transitions remain natural without jumps, missing stages, or obvious simplification? Choose A (2), B (1), or C (0).",
                 "Do audio, video, and visible text remain mutually consistent across the full 8-second script? Choose A (2), B (1), or C (0).",
             ]
+        if fam == "dense_offscreen_reaction":
+            return [
+                "Are the visible text, subject identity, prop, and background anchors preserved while the offscreen cue occurs? Choose A (2), B (1), or C (0).",
+                "Is the offscreen cue audible and not incorrectly shown or assigned to the visible speaker's mouth? Choose A (2), B (1), or C (0).",
+                "Does the subject react at the right moment and then resume the scene naturally? Choose A (2), B (1), or C (0).",
+                "Do speech, reaction, visible text, and camera/scene continuity remain jointly consistent? Choose A (2), B (1), or C (0).",
+            ]
         return [
             "Are the specified identity, scene, action, camera/audio/text details all represented? Choose A (2), B (1), or C (0).",
             "Are multiple constraints satisfied at the same time rather than one modality overriding another? Choose A (2), B (1), or C (0).",
@@ -752,6 +820,24 @@ def questions(metric, fam, c, count):
         "If multiple modalities are involved, do they remain mutually consistent throughout the clip? Choose A (2), B (1), or C (0).",
     ]
     return generic[:count]
+
+
+def append_family_bases(bases, metric):
+    additions = {
+        "A2_Timbre_Correctness": [("instrument_technique_timbre", 4), ("material_contrast_timbre", 4)],
+        "AV3_Action_Sync": [("multi_event_sound_chain", 4), ("offscreen_sound_reaction", 4)],
+        "AVT4_Dense_Prompt_Compliance": [("dense_offscreen_reaction", 4)],
+    }.get(metric, [])
+    next_index = len(bases) + 1
+    for fam, n in additions:
+        if any(s["prompt_family"] == fam for s in bases):
+            continue
+        for i in range(n):
+            sample = copy.deepcopy(bases[(i + next_index - 1) % len(bases)])
+            sample["prompt_family"] = fam
+            sample["language"] = "zh" if (i + next_index) % 2 else "en"
+            bases.append(sample)
+        next_index = len(bases) + 1
 
 
 def set_qs(sample, metric, c):
@@ -813,6 +899,7 @@ def refine_file(path: Path) -> None:
                 sample["prompt_family"] = "dense_timeline_script"
                 sample["language"] = "zh" if i % 2 else "en"
                 bases.append(sample)
+        append_family_bases(bases, metric)
         new, cores = [], []
         for idx, old in enumerate(bases, start=1):
             sample = copy.deepcopy(old)

@@ -8,7 +8,7 @@ The runtime prompt packages are stored directly under `data/prompts/**.json`, wh
 
 - `20` metrics.
 - Variable sample counts by metric.
-- `1312` samples total.
+- `1352` samples total.
 - All prompt packages use the minimal runtime schema: `metric_id`, `version`, `samples`.
 - Each sample keeps generation/evaluation fields only: neutral prompt, model-specific prompts, image/video paths, and `Q1...Qn`.
 - Question counts are metric-specific: compact metrics use 3--4 questions, the heavier motion/dense metrics use 5 questions, and broad AVT metrics are kept short but stress multiple abilities jointly.
@@ -27,13 +27,13 @@ The runtime prompt packages are stored directly under `data/prompts/**.json`, wh
 | Metric | Samples | Questions/sample |
 | --- | ---: | ---: |
 | A1 Speech Quality and Intelligibility | 108 | 4 |
-| A2 Timbre Correctness | 48 | 3 |
+| A2 Timbre Correctness | 64 | 3 |
 | V1 Visual Temporal Consistency | 48 | 4 |
 | V2 Structural Integrity and Artifacts | 60 | 4 |
 | V3 Motion Continuity | 48 | 4 |
 | AV1 Lip Sync | 60 | 3 |
 | AV2 Speaker Attribution and Turn-Taking | 48 | 3 |
-| AV3 Action Sync | 60 | 3 |
+| AV3 Action Sync | 76 | 3 |
 | AT1 Text Recall | 60 | 4 |
 | AT2 Language Intelligibility | 72 | 4 |
 | AT3 Contextual Speech Appropriateness | 48 | 3 |
@@ -44,13 +44,13 @@ The runtime prompt packages are stored directly under `data/prompts/**.json`, wh
 | AVT1 In-Video Text Consistency | 84 | 4 |
 | AVT2 Format Fidelity | 72 | 4 |
 | AVT3 Fictional or Rare Scene Coherence | 72 | 4 |
-| AVT4 Dense Prompt Compliance | 112 | 5 |
+| AVT4 Dense Prompt Compliance | 120 | 5 |
 | AVT5 UI and Screen Layout Reconstruction | 84 | 4 |
 
 ## Metric Boundaries
 
 - A1 tests both clean ordinary speech and lightly challenging speech or delivery conditions. It avoids severe acoustic cases that are hard for humans to judge reliably; clean/light-stress sub-scores can be reported in the supplement.
-- A2 tests source timbre, not overall speech quality. It is MLLM-dominant; DNSMOS is not routed for A2 because high MOS does not imply correct timbre.
+- A2 tests source timbre, not overall speech quality. It now includes a small set of human-performed instrument-technique and material-contrast samples, but remains audio-only and MLLM-dominant; DNSMOS is not routed for A2 because high MOS does not imply correct timbre.
 - Exact long-form recall remains AT1, language/dialect identity remains AT2, and multi-speaker turn-taking remains AV2. A1 only uses specified spoken lines to make word-level intelligibility and pronunciation errors judgeable.
 - AT1 owns exact spoken text recall.
 - AT3 owns scenario-appropriate free speech without exact wording, such as whether a weather segment actually sounds like a weather forecast or a street-interview answer actually answers the interview prompt.
@@ -58,20 +58,20 @@ The runtime prompt packages are stored directly under `data/prompts/**.json`, wh
 - AV1 owns lip sync even when the visual prompt resembles A1 talking prompts.
 - AVT1 owns visible in-video text: subtitles, blackboard text, signs, posters, labels, notes, titles, and lower thirds.
 - AVT metrics are comprehensive stress tests, so overlap with earlier single-capability metrics is expected. Their purpose is to test whether audio, video, text, timing, visible-text, format, and interaction abilities degrade under harder joint prompts.
-- AVT4 owns high-density prompts; it should not absorb every difficult sample from other metrics unless the prompt has many simultaneous constraints. A small timeline-script subset uses explicit 0--2s, 2--4s, 4--6s, and 6--8s stages to test fine-grained temporal scripting.
+- AVT4 owns high-density prompts; it should not absorb every difficult sample from other metrics unless the prompt has many simultaneous constraints. A small timeline-script subset uses explicit 0--2s, 2--4s, 4--6s, and 6--8s stages to test fine-grained temporal scripting, and a small offscreen-reaction subset tests whether dense prompts remain coherent when an unseen sound interrupts a human speaker.
 
 ## Prompt Families
 
 | Metric | Prompt families |
 | --- | --- |
 | A1 Speech Quality and Intelligibility | clean daily talking; professional explainer; self-recorded media; mild ambient talking; speaker-style variety; structured sentence flow; whisper and low volume; far-field room speech; echo/reverberant space; outdoor wind/weather; overlap/crowd interference; emotional or extreme-rate speech |
-| A2 Timbre Correctness | human age voice timbre; professional voice timbre; singing voice timbre; instrument timbre; material event timbre; animal or object source timbre |
+| A2 Timbre Correctness | human age voice timbre; professional voice timbre; singing voice timbre; instrument timbre; instrument technique timbre; material event timbre; material contrast timbre; animal or object source timbre |
 | V1 Visual Temporal Consistency | person/scene/object consistency; expression appearance consistency; viewpoint reappearance; occlusion reappearance; clothing/prop anchors; long-range visual consistency |
 | V2 Structural Integrity and Artifacts | face/mouth artifacts; wide-mouth face artifacts; hand/finger/object integrity; body joints; body-object contact; fine-detail visual artifacts |
 | V3 Motion Continuity | single gesture flow; dance phrase; instrument motion; object interaction; sports action chain; walking/spatial path |
 | AV1 Lip Sync | front talking; side view; singing; pause/silence; fast syllables; partial occlusion |
 | AV2 Speaker Attribution and Turn-Taking | two-person turn-taking; interruption/pause; split-screen dialogue; group discussion; silent listener control; offscreen vs visible speaker |
-| AV3 Action Sync | percussive hand actions; instrument actions; mechanical object actions; dance rhythm; sports contact; continuous action sounds |
+| AV3 Action Sync | percussive hand actions; instrument actions; mechanical object actions; dance rhythm; sports contact; continuous action sounds; multi-event human-triggered sound chains; offscreen sound reaction |
 | AT1 Text Recall | word-level recall; sentence recall; number/date/name recall; instruction order; fast speech recall; brief paragraph recall |
 | AT2 Language Intelligibility | multilingual core; Chinese varieties; European languages; code-switching; accent/pronunciation; tempo/emotion stability |
 | AT3 Contextual Speech Appropriateness | street-interview answer; weather forecast brief; classroom/tutorial explanation; field report update; service/product pitch; casual vlog commentary |
@@ -82,7 +82,7 @@ The runtime prompt packages are stored directly under `data/prompts/**.json`, wh
 | AVT1 In-Video Text Consistency | subtitle/caption; board writing; road/public sign; poster/label/product text; handwritten note; title/lower third |
 | AVT2 Format Fidelity | weather forecast; news broadcast; vlog update; interview segment; dance/fitness tutorial; commercial/sports commentary |
 | AVT3 Fictional or Rare Scene Coherence | future-city host; space-station vlog; robot interviewer; medieval modern ad; fictional sports commentary; age/time transformation |
-| AVT4 Dense Prompt Compliance | dense identity/scene/action; dense camera/audio/script; dense subtitle/layout/style; dense tutorial; dense multispeaker event; dense environment sound/motion; dense timeline script |
+| AVT4 Dense Prompt Compliance | dense identity/scene/action; dense camera/audio/script; dense subtitle/layout/style; dense tutorial; dense multispeaker event; dense environment sound/motion; dense timeline script; dense offscreen sound reaction |
 | AVT5 UI and Screen Layout Reconstruction | game HUD; live-stream overlay; phone/app interface; video player/presentation; coding IDE/terminal; dashboard/chart screen |
 
 ## Difficulty / Coverage Ladder
@@ -92,13 +92,13 @@ Each metric is organized to avoid a flat prompt pool. Some metrics use a true di
 | Metric group | Ladder logic |
 | --- | --- |
 | A1 | clean or mild speech first, then soft speech, moderate distance, light reverberation, light ambience/chatter, and moderate emotion or speaking-rate changes |
-| A2 | common human voice timbre first, then singing, instruments, material events, and non-speech source timbre |
+| A2 | common human voice timbre first, then singing, instruments, instrument-technique changes, material events, material contrasts, and non-speech source timbre |
 | V1 | ordinary person/scene consistency first, then expression, viewpoint, occlusion, prop anchors, and long-range consistency |
 | V2 | face/mouth and hand structure first, then full-body joints, contact boundaries, and fine-detail artifacts |
 | V3 | simple gesture first, then dance, instrument/object interaction, sports action, and spatial path |
 | AV1 | frontal talking first, then side view, singing, pauses, fast syllables, and partial occlusion |
 | AV2 | two-person turn-taking first, then interruption, split screen, group order, silent-listener control, and offscreen attribution |
-| AV3 | discrete impacts first, then instrument/mechanical actions, rhythm, sports contact, and continuous action sounds |
+| AV3 | discrete impacts first, then instrument/mechanical actions, rhythm, sports contact, continuous action sounds, ordered sound chains, and offscreen cues that trigger human reactions |
 | AT1 | word and sentence recall first, then numbers/names, instruction order, fast speech, and paragraph recall |
 | AT2 | common languages first, then Chinese varieties, European languages, code-switching, accent/pronunciation, and tempo/emotion stress |
 | AT3 | common scenario speech first, then weather/report/tutorial/pitch/vlog cases where the model must generate relevant speech without an exact script |
@@ -109,7 +109,7 @@ Each metric is organized to avoid a flat prompt pool. Some metrics use a true di
 | AVT1 | explicit subtitles first, then board writing, signs, labels, handwriting, and screen/lower-third text |
 | AVT2 | familiar broadcast formats first, then vlog/interview, tutorials, and commercial or sports commentary |
 | AVT3 | unusual but structured settings first, then rare identity/world combinations and time/age transformation |
-| AVT4 | dense identity/scene/action first, then camera/audio/script, text/layout/style, tutorial, multispeaker, environment-motion constraints, and a small explicit 8-second timeline subset |
+| AVT4 | dense identity/scene/action first, then camera/audio/script, text/layout/style, tutorial, multispeaker, environment-motion constraints, explicit 8-second timeline cases, and offscreen-interruption stress cases |
 | AVT5 | UI layouts cover interactive overlays, app/player screens, IDE/terminal, charts, and game HUDs; final ordering can be tuned after pilot videos |
 
 ## Reuse Policy
