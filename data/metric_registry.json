@@ -1134,14 +1134,17 @@
         "multi_constraint_satisfaction",
         "cross_modal_consistency_under_complexity",
         "ordered_requirement_following",
+        "explicit_timeline_following",
         "naturalness_under_dense_constraints"
       ],
       "prompt_families": [
-        "long_scripted_scene",
-        "multi_role_multi_action_prompt",
-        "camera_audio_screen_text_constraints",
-        "ordered_event_constraints",
-        "style_and_rhythm_constraints"
+        "dense_identity_scene_action",
+        "dense_camera_audio_script",
+        "dense_subtitle_layout_style",
+        "dense_multistep_tutorial",
+        "dense_multispeaker_event",
+        "dense_environment_sound_motion",
+        "dense_timeline_script"
       ],
       "pool_type": "dedicated_pool_preferred",
       "used_tag_types": [
@@ -1173,6 +1176,7 @@
       "mllm_question_focus": [
         "identity_scene_action_constraints",
         "camera_audio_script_text_constraints",
+        "timeline_stage_following",
         "fine_detail_retention",
         "multimodal_coherence",
         "natural_executability"

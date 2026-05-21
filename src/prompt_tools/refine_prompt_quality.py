@@ -478,6 +478,12 @@ def body(metric, fam, sc, idx, lang):
             "dense_multistep_tutorial": f"demonstrate three steps using the {sc['prop']}: show it, explain the key point, then perform the action once",
             "dense_multispeaker_event": "show two people; speaker A introduces the task, speaker B replies, and active speaker, camera focus, and text cue stay aligned",
             "dense_environment_sound_motion": f"move the {sc['prop']} while matching environmental sound begins, continues, and stops with the motion; background anchors stay stable",
+            "dense_timeline_script": (
+                f"follow an explicit 8-second timeline: 0-2s, the {sc['role']} faces the camera while the text \"{txt}\" is visible; "
+                f"2-4s, the camera pushes toward the {sc['prop']} while the speaker begins a short explanation; "
+                f"4-6s, the subject points to or moves the {sc['prop']} and the room ambience remains stable; "
+                "6-8s, the camera returns to the face, the visible text remains readable, and the speech ends naturally"
+            ),
         }[fam]
         if fam == "dense_multispeaker_event":
             visual = f"two visible speakers in a {sc['place']}, speaker A a {sc['role']} near the {sc['prop']} and speaker B a colleague, framed so both mouths and the text cue area are visible, with {sc['anchors']} in the background."
@@ -716,6 +722,14 @@ def questions(metric, fam, c, count):
             "Do character, environment, action, and narration remain consistent through the clip? Choose A (2), B (1), or C (0).",
         ]
     if metric == "AVT4_Dense_Prompt_Compliance":
+        if fam == "dense_timeline_script":
+            return [
+                "Does the video follow the requested 0-2s, 2-4s, 4-6s, and 6-8s timeline in the correct order? Choose A (2), B (1), or C (0).",
+                "Are the key visual requirements for each stage present, including face, prop/action, camera return, and readable text? Choose A (2), B (1), or C (0).",
+                "Does the speech or audio begin, continue, and end in the appropriate timeline stages? Choose A (2), B (1), or C (0).",
+                "Do the stage transitions remain natural without jumps, missing stages, or obvious simplification? Choose A (2), B (1), or C (0).",
+                "Do audio, video, and visible text remain mutually consistent across the full 8-second script? Choose A (2), B (1), or C (0).",
+            ]
         return [
             "Are the specified identity, scene, action, camera/audio/text details all represented? Choose A (2), B (1), or C (0).",
             "Are multiple constraints satisfied at the same time rather than one modality overriding another? Choose A (2), B (1), or C (0).",
@@ -793,6 +807,12 @@ def refine_file(path: Path) -> None:
             new.append(sample)
     else:
         bases = [s for s in samples if s["generation_mode"] == "t2v"]
+        if metric == "AVT4_Dense_Prompt_Compliance" and not any(s["prompt_family"] == "dense_timeline_script" for s in bases):
+            for i, old in enumerate(bases[:8], start=1):
+                sample = copy.deepcopy(old)
+                sample["prompt_family"] = "dense_timeline_script"
+                sample["language"] = "zh" if i % 2 else "en"
+                bases.append(sample)
         new, cores = [], []
         for idx, old in enumerate(bases, start=1):
             sample = copy.deepcopy(old)
