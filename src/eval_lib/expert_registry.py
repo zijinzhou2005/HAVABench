@@ -4,7 +4,6 @@ from dataclasses import dataclass
 from typing import Callable
 
 from eval_lib.experts.a_speech_naturalness_artifact import evaluate as evaluate_a_speech_naturalness_artifact
-from eval_lib.experts.dnsmos import evaluate as evaluate_dnsmos
 from eval_lib.experts.v_identity_consistency import evaluate as evaluate_v_identity_consistency
 from eval_lib.video_io import PreparedMedia
 
@@ -19,17 +18,15 @@ class ExpertRegistration:
 
 
 DEFAULT_EXPERT_REGISTRY: dict[str, tuple[ExpertRegistration, ...]] = {
-    "A3_SpecialAudio": (ExpertRegistration(name="dnsmos", runner=evaluate_dnsmos),),
-    "A1_SpeechNaturalness": (
+    "A1_Speech_Naturalness": (
         ExpertRegistration(
-            name="a1_speech_naturalness_dnsmos_nisqa",
+            name="a1_speech_quality_dnsmos",
             runner=evaluate_a_speech_naturalness_artifact,
         ),
     ),
-    "A2_TimbreCorrectness": (ExpertRegistration(name="dnsmos", runner=evaluate_dnsmos),),
-    "V1_IdentityConsistency": (
+    "V1_Visual_Temporal_Consistency": (
         ExpertRegistration(
-            name="insightface_identity_consistency",
+            name="insightface_face_consistency",
             runner=evaluate_v_identity_consistency,
         ),
     ),

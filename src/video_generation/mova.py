@@ -14,7 +14,7 @@ from typing import Any
 from PIL import Image
 
 
-DEFAULT_PROMPT_JSON = Path("data/prompts/A/A1_SpeechNaturalness.json")
+DEFAULT_PROMPT_JSON = Path("data/prompts/A/A1_Speech_Naturalness.json")
 DEFAULT_MOVA_DIR = Path(
     os.getenv("MOVA_DIR", "/inspire/hdd/project/qproject-fundationmodel/public/zijin/MOVA")
 )

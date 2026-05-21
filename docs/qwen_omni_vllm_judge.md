@@ -48,7 +48,7 @@ With media:
 bash scripts/check_qwen_omni_vllm.sh \
   --base-url http://127.0.0.1:8901 \
   --model Qwen/Qwen3-Omni-30B-A3B-Thinking \
-  --video-path data/videos/<video_model>/A1_SpeechNaturalness/A1_001.mp4 \
+  --video-path data/videos/<video_model>/A1_Speech_Naturalness/A1_001.mp4 \
   --prompt "Describe the visible person and the speech quality briefly."
 ```
 
@@ -56,7 +56,7 @@ bash scripts/check_qwen_omni_vllm.sh \
 
 ```bash
 python3 src/evaluate.py \
-  --target A1_SpeechNaturalness \
+  --target A1_Speech_Naturalness \
   --video-model-name <video_model> \
   --run-mllm \
   --no-run-expert \

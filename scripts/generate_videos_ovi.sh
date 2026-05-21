@@ -10,7 +10,7 @@ export PYTHONPATH="$ROOT/src:$OVI_DIR${PYTHONPATH:+:$PYTHONPATH}"
 PYTHON_BIN="${PYTHON:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/ovi/bin/python}"
 
 # Editable defaults. Command-line arguments still override these values.
-PROMPT_JSON="${PROMPT_JSON:-data/prompts/A/A3_SpecialAudio.json}"
+PROMPT_JSON="${PROMPT_JSON:-data/prompts/A/A1_Speech_Naturalness.json}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-data/videos/ovi}"
 IMAGE_ROOT="${IMAGE_ROOT:-data/image}"
 PROMPT_FIELD="${PROMPT_FIELD:-prompt_ovi}"

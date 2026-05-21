@@ -2,12 +2,14 @@
 
 This note is for people who will continue writing HAVABench prompt JSON files and generating TI2V reference images.
 
+For the full metric-family plan, reuse policy, and expert-model policy, see [`benchmark_prompt_plan.md`](benchmark_prompt_plan.md).
+
 ## Current Workflow
 
 HAVABench uses a prompt-centric workflow:
 
 1. Write one prompt JSON package for each metric under `data/prompts/<dimension>/<metric_id>.json`.
-2. Each sample contains the prompt, tags, media paths, and metric-specific judge questions.
+2. Each sample contains runtime prompts, media paths, and metric-specific judge questions.
 3. Generate reference images only for `ti2v` samples.
 4. Generate model videos later from the same JSON files.
 5. Evaluation reads the prompt JSON and looks for generated videos under a model-specific video root.
@@ -30,54 +32,44 @@ Required top-level structure:
 
 ```json
 {
-  "schema_name": "HAVABench_MetricPromptPackage",
-  "version": "v*_...",
-  "metric_id": "A2_TimbreCorrectness",
-  "metric_zh": "音色正确",
-  "metric_en": "Timbre Correctness",
-  "dimension": "A",
-  "metric_config": {},
-  "generation_policy": {},
-  "sample_contract": {},
+  "metric_id": "A1_Speech_Naturalness",
+  "version": "v*_runtime_minimal",
   "samples": []
 }
 ```
 
-Each sample should use this simplified format:
+Keep metric definitions, prompt-family plans, and scoring rationale in the paper, supplementary material, or docs. The prompt JSON should stay close to a runtime file. Each sample should keep only fields used by generation, image generation, evaluation, or later score slicing:
 
 ```json
 {
-  "id": 13,
-  "sample_id": "A2_013",
-  "shared_media_id": "A2_013",
-  "prompt_family": "human_voice_timbre",
-  "prompt_variant": "classroom_child_answer",
+  "id": 1,
+  "sample_id": "A1_001",
+  "prompt_family": "clean_daily_talking",
   "language": "zh",
   "generation_mode": "ti2v",
   "prompt": "...",
+  "prompt_magi": "...",
+  "prompt_mova": "...",
+  "prompt_ovi": "...",
+  "prompt_ltx": "...",
   "image_prompt": "...",
-  "tags": ["task_format", "scene", "role"],
-  "reusable_by_metrics": [],
-  "reuse_note": "...",
+  "image_path": "A/A1_Speech_Naturalness/A1_001.png",
+  "video_path": "A/A1_Speech_Naturalness/A1_001.mp4",
   "Q1": "...",
   "Q2": "...",
-  "Q3": "...",
-  "Q4": "...",
-  "Q5": "...",
-  "video_path": "A/A2_TimbreCorrectness/A2_013.mp4",
-  "image_path": "A/A2_TimbreCorrectness/A2_013.png"
+  "Q3": "..."
 }
 ```
 
-Do not include both `mllm_questions` and `Q1`-`Q5`. For now use only `Q1`-`Q5`.
+Do not include both `mllm_questions` and `Q1`-`Qn`. For now use only numbered `Q1`, `Q2`, ... keys.
 
 ## Prompt Writing Requirements
 
-For each metric, keep these rules unless the metric owner explicitly changes them:
+For each metric, keep these rules unless the metric plan explicitly changes them:
 
-- Use `48` samples per metric.
-- Use `24` Chinese prompts and `24` English prompts.
-- Use `24` T2V prompts and `24` TI2V prompts.
+- Follow the sample counts in `docs/benchmark_prompt_plan.md`.
+- Keep Chinese and English prompts balanced within each metric.
+- Keep T2V and TI2V balanced within each metric unless the metric is intentionally TI2V-only.
 - Write prompts for about `8s` of generated video at `1080P`.
 - Chinese and English prompts should not be direct translations of each other.
 - Prompts should reflect realistic real-world usage scenarios, not abstract metric templates.
@@ -86,9 +78,9 @@ For each metric, keep these rules unless the metric owner explicitly changes the
 - Every sample must have `video_path`.
 - `ti2v` samples must have both `image_prompt` and `image_path`.
 - `t2v` samples should set `image_path` to `null`; `image_prompt` can be `null` or empty.
-- Keep paths relative, for example `A/A2_TimbreCorrectness/A2_013.mp4`.
-- Keep tags together with the prompt sample so later analysis can recover what each prompt is testing.
-- Evaluation questions should match the metric and prompt family. For example, A2 human voice, instrument, pet, and material-event prompts may need different Q1-Q5 wording.
+- Keep paths relative, for example `A/A1_Speech_Naturalness/A1_001.mp4`.
+- Keep high-level prompt grouping in `prompt_family`; add per-sample tags only when a metric truly needs them for analysis.
+- Evaluation questions should match the metric and prompt family. For example, A2 human voice, instrument, pet, and material-event prompts may need different numbered-question wording.
 
 Recommended path pattern:
 
@@ -100,8 +92,8 @@ image_path: A/<MetricId>/<SampleId>.png
 Example:
 
 ```text
-A/A2_TimbreCorrectness/A2_013.mp4
-A/A2_TimbreCorrectness/A2_013.png
+A/A1_Speech_Naturalness/A1_001.mp4
+A/A1_Speech_Naturalness/A1_001.png
 ```
 
 ## Image Prompt Requirements
@@ -145,21 +137,21 @@ Generate all missing TI2V images for one prompt JSON:
 
 ```bash
 sh scripts/generate_images_gemini.sh \
-  --prompt-json data/prompts/A/A2_TimbreCorrectness.json
+  --prompt-json data/prompts/A/A2_Timbre_Correctness.json
 ```
 
 Run in parallel to make API requests faster:
 
 ```bash
 PARALLEL_WORKERS=4 sh scripts/generate_images_gemini.sh \
-  --prompt-json data/prompts/A/A2_TimbreCorrectness.json
+  --prompt-json data/prompts/A/A2_Timbre_Correctness.json
 ```
 
 Generate only selected sample ids:
 
 ```bash
 PARALLEL_WORKERS=4 sh scripts/generate_images_gemini.sh \
-  --prompt-json data/prompts/A/A2_TimbreCorrectness.json \
+  --prompt-json data/prompts/A/A2_Timbre_Correctness.json \
   --ids 13-24,37-48
 ```
 
@@ -167,14 +159,14 @@ Preview what would be generated without calling the API:
 
 ```bash
 DRY_RUN=1 sh scripts/generate_images_gemini.sh \
-  --prompt-json data/prompts/A/A2_TimbreCorrectness.json
+  --prompt-json data/prompts/A/A2_Timbre_Correctness.json
 ```
 
 Regenerate existing images:
 
 ```bash
 PARALLEL_WORKERS=4 sh scripts/generate_images_gemini.sh \
-  --prompt-json data/prompts/A/A2_TimbreCorrectness.json \
+  --prompt-json data/prompts/A/A2_Timbre_Correctness.json \
   --overwrite
 ```
 
@@ -202,7 +194,7 @@ python3 - <<'PY'
 import json
 from pathlib import Path
 
-prompt_json = Path("data/prompts/A/A2_TimbreCorrectness.json")
+prompt_json = Path("data/prompts/A/A2_Timbre_Correctness.json")
 image_root = Path("data/image")
 data = json.loads(prompt_json.read_text(encoding="utf-8"))
 samples = data["samples"]
@@ -228,14 +220,14 @@ LTX-2:
 
 ```bash
 PARALLEL_WORKERS=8 sh scripts/generate_videos_ltx.sh \
-  --prompt-json data/prompts/A/A2_TimbreCorrectness.json
+  --prompt-json data/prompts/A/A2_Timbre_Correctness.json
 ```
 
 daVinci-MagiHuman:
 
 ```bash
 PARALLEL_WORKERS=8 sh scripts/generate_videos_davinci.sh \
-  --prompt-json data/prompts/A/A1_SpeechNaturalness.json
+  --prompt-json data/prompts/A/A1_Speech_Naturalness.json
 ```
 
 Both wrappers use simple data parallelism by default: one worker per GPU, each worker gets a different shard, so the same sample should not be generated repeatedly.
@@ -281,5 +273,5 @@ git rm --cached -r data/image
 - Forgetting `image_path` for TI2V samples.
 - Adding readable text into image prompts when the metric is not testing text.
 - Making Chinese and English prompts direct translations.
-- Reusing the same Q1-Q5 for prompt families that test different audio sources.
+- Reusing the same question set for prompt families that test different audio sources.
 - Committing generated images, videos, API responses, or local keys.

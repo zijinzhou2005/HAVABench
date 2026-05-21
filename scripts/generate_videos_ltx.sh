@@ -9,7 +9,7 @@ export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 PYTHON_BIN="${PYTHON:-python3}"
 
 # Editable defaults. Command-line arguments still override these values.
-PROMPT_JSON="${PROMPT_JSON:-data/prompts/A/A1_SpeechNaturalness.json}"
+PROMPT_JSON="${PROMPT_JSON:-data/prompts/A/A1_Speech_Naturalness.json}"
 LTX_DIR="${LTX_DIR:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/LTX-2}"
 LTX_RUNNER="${LTX_RUNNER:-module}"
 LTX_PIPELINE_MODULE="${LTX_PIPELINE_MODULE:-ltx_pipelines.ti2vid_two_stages}"

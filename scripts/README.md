@@ -38,10 +38,10 @@ All video generation scripts default to `OVERWRITE=1`, so rerunning on the serve
 OVERWRITE=0 bash scripts/generate_videos_ltx.sh
 ```
 
-Prompt JSON defaults to `data/prompts/A/A1_SpeechNaturalness.json`. Override it per metric:
+Prompt JSON defaults to `data/prompts/A/A1_Speech_Naturalness.json`. Override it per metric:
 
 ```bash
-PROMPT_JSON=data/prompts/A/A2_TimbreCorrectness.json bash scripts/generate_videos_ltx.sh
+PROMPT_JSON=data/prompts/A/A2_Timbre_Correctness.json bash scripts/generate_videos_ltx.sh
 ```
 
 ## Maintenance Entrypoints
@@ -153,7 +153,7 @@ If it does not exist, the wrapper creates it automatically. Since `data/image/` 
 Default MOVA command:
 
 ```bash
-PROMPT_JSON=data/prompts/A/A2_TimbreCorrectness.json bash scripts/generate_videos_mova.sh
+PROMPT_JSON=data/prompts/A/A2_Timbre_Correctness.json bash scripts/generate_videos_mova.sh
 ```
 
 ## Ovi Generation
@@ -194,7 +194,7 @@ Fast MiniCPM-o evaluation can be run with one command. The normal workflow is to
 PYTHON_BIN=/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/havabench/bin/python
 VLLM_BIN=/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/havabench/bin/vllm
 DEFAULT_VIDEO_MODELS=ltx23,mova720,ovi
-DEFAULT_TARGETS=A1_SpeechNaturalness,AV1_LipSync
+DEFAULT_TARGETS=A1_Speech_Naturalness,AV1_Lip_Sync
 DEFAULT_WORKERS=8
 DEFAULT_GPU_IDS=0,1,2,3,4,5,6,7
 ```
@@ -211,8 +211,8 @@ The script starts one vLLM worker per selected GPU, waits for all endpoints, the
 bash scripts/run_minicpm_mllm_eval.sh \
   --video-model-name ltx23 \
   --video-model-name mova720 \
-  --target AV1_LipSync \
-  --target A1_SpeechNaturalness \
+  --target AV1_Lip_Sync \
+  --target A1_Speech_Naturalness \
   --workers 8 \
   --gpus 0,1,2,3,4,5,6,7
 ```
@@ -222,7 +222,7 @@ You can also pass comma-separated lists:
 ```bash
 bash scripts/run_minicpm_mllm_eval.sh \
   --video-model-names ltx23,mova720,ovi \
-  --targets A1_SpeechNaturalness,AV1_LipSync \
+  --targets A1_Speech_Naturalness,AV1_Lip_Sync \
   --workers 8
 ```
 
@@ -267,7 +267,7 @@ Then run evaluation with concurrent MLLM requests:
 MLLM_BASE_URLS=http://127.0.0.1:8901,http://127.0.0.1:8902 \
 MLLM_MODEL=minicpm-o-4_5 \
 python3 src/evaluate.py \
-  --target AV1_LipSync \
+  --target AV1_Lip_Sync \
   --video-model-name ltx23 \
   --run-mllm \
   --mllm-workers 2

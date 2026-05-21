@@ -6,7 +6,7 @@ export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 PYTHON_BIN="${PYTHON:-python3}"
 
 # Editable defaults. Command-line arguments still override these values.
-PROMPT_JSON="${PROMPT_JSON:-data/prompts/A/A1_SpeechNaturalness.json}"
+PROMPT_JSON="${PROMPT_JSON:-data/prompts/A/A1_Speech_Naturalness.json}"
 DAVINCI_DIR="${DAVINCI_MAGIHUMAN_DIR:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/daVinci-MagiHuman/daVinci-MagiHuman}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-data/videos/magi}"
 IMAGE_ROOT="${IMAGE_ROOT:-data/image}"

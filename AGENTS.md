@@ -22,7 +22,7 @@ The benchmark is organized by six dimensions:
 - `VT`: video-text alignment
 - `AVT`: audio-video-text joint alignment
 
-Current numbered metric IDs are the active naming style, for example `A1_SpeechNaturalness`, `V1_IdentityConsistency`, and `AV1_LipSync`. Some older agent documents still mention legacy names such as `A_Speech_Naturalness_Artifact` or `V_Identity_Consistency`; treat `data/metric_registry.json` and current prompt filenames as the source of truth.
+Current numbered metric IDs are the active naming style, for example `A1_Speech_Naturalness`, `V1_Visual_Temporal_Consistency`, and `AV1_Lip_Sync`. Some older agent documents still mention legacy names such as `A_Speech_Naturalness_Artifact` or `V_Identity_Consistency`; treat `data/metric_registry.json` and current prompt filenames as the source of truth.
 
 ## Required Reading Order
 
@@ -57,7 +57,7 @@ Use object-style prompt packages:
 {
   "schema_name": "HAVABench_MetricPromptPackage",
   "version": "...",
-  "metric_id": "A1_SpeechNaturalness",
+  "metric_id": "A1_Speech_Naturalness",
   "metric_zh": "...",
   "metric_en": "...",
   "dimension": "A",
@@ -137,7 +137,7 @@ Useful maintenance commands include:
 ```bash
 bash scripts/maintenance/refresh_prompt_media_paths.sh
 bash scripts/maintenance/refresh_prompt_tag_summary.sh
-python agents/code/validate_prompt_json.py data/prompts/AV/AV1_LipSync.json
+python agents/code/validate_prompt_json.py data/prompts/AV/AV1_Lip_Sync.json
 ```
 
 Validate with the command that matches the file generation currently in use. Some older `agents/code/` helpers assume legacy naming or flat-list files, so read the script before applying it to numbered object-style packages.
@@ -167,7 +167,7 @@ Use dry-run or limited IDs first when available. Keep model checkouts, generated
 Main entrypoint:
 
 ```bash
-python src/evaluate.py --target AV1_LipSync --video-model-name ltx23 --run-mllm --no-run-expert
+python src/evaluate.py --target AV1_Lip_Sync --video-model-name ltx23 --run-mllm --no-run-expert
 ```
 
 Selection supports:
@@ -200,7 +200,7 @@ The repository has evolved through several schema and naming rounds. Important d
 
 - Older docs mention flat prompt JSON lists with only `id`, `video_name`, `prompt`, and `Q1...Qn`.
 - Current files are object-style packages with top-level metadata and `samples`.
-- Older metric names such as `AV_Speaker_Order` have been replaced by numbered IDs such as `AV2_SpeakerOrder`.
+- Older metric names such as `AV_Speaker_Order` have been replaced by numbered IDs such as `AV2_Speaker_Attribution_Turn_Taking`.
 - `agents/metric_dimension.md` is useful as a human-readable prompt map, but may lag behind exact current sample counts or filenames.
 - `agents/SERVER_HANDOFF.md`, `docs/prompt_and_image_workflow.md`, `data/metric_registry.json`, and actual files under `data/prompts/` are more current for schema and workflow.
 

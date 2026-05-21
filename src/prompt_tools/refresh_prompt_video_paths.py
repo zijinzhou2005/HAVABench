@@ -34,13 +34,16 @@ def update_file(path: Path) -> None:
     code = metric_code(metric_id)
     data = json.loads(path.read_text(encoding="utf-8"))
     items, root_obj = load_prompt_items(data, path)
+    dimension = root_obj.get("dimension") if root_obj is not None else path.parent.name
+    if not isinstance(dimension, str) or not dimension:
+        dimension = path.parent.name
 
     for index, item in enumerate(items, start=1):
         if not isinstance(item, dict):
             raise ValueError(f"Item {index} in {path} must be a JSON object.")
         item["id"] = index
         item["video_name"] = f"{code}_{index:03d}.mp4"
-        item["video_path"] = f"{metric_id}/{code}_{index:03d}.mp4"
+        item["video_path"] = f"{dimension}/{metric_id}/{code}_{index:03d}.mp4"
 
     if root_obj is not None:
         sample_contract = root_obj.get("sample_contract")
@@ -54,8 +57,8 @@ def update_file(path: Path) -> None:
         if isinstance(media_policy, dict):
             media_policy["path_field"] = "video_path"
             media_policy["path_type"] = "relative_to_model_video_dir"
-            media_policy["path_pattern"] = "<metric_id>/<metric_code>_<sample_index:03d>.mp4"
-            media_policy["example"] = f"{metric_id}/{code}_001.mp4"
+            media_policy["path_pattern"] = "<dimension>/<metric_id>/<metric_code>_<sample_index:03d>.mp4"
+            media_policy["example"] = f"{dimension}/{metric_id}/{code}_001.mp4"
 
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"updated {path.relative_to(ROOT)}")

@@ -9,7 +9,7 @@ export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 PYTHON_BIN="${PYTHON:-python3}"
 
 # Editable defaults. Command-line arguments still override these values.
-PROMPT_JSON="${PROMPT_JSON:-data/prompts/A/A1_SpeechNaturalness.json}"
+PROMPT_JSON="${PROMPT_JSON:-data/prompts/A/A1_Speech_Naturalness.json}"
 MOVA_DIR="${MOVA_DIR:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/MOVA}"
 RUN_SCRIPT="${RUN_SCRIPT:-scripts/run_h200_single.sh}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-data/videos/mova720}"

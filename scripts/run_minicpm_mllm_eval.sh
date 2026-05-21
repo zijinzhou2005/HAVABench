@@ -12,7 +12,7 @@ cd "$ROOT"
 PYTHON_BIN="${PYTHON_BIN:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/havabench/bin/python}"
 VLLM_BIN="${VLLM_BIN:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/havabench/bin/vllm}"
 DEFAULT_VIDEO_MODELS="${DEFAULT_VIDEO_MODELS:-ltx23}"
-DEFAULT_TARGETS="${DEFAULT_TARGETS:-AV1_LipSync}"
+DEFAULT_TARGETS="${DEFAULT_TARGETS:-AV1_Lip_Sync}"
 DEFAULT_WORKERS="${DEFAULT_WORKERS:-8}"
 DEFAULT_GPU_IDS="${DEFAULT_GPU_IDS:-0,1,2,3,4,5,6,7}"
 DEFAULT_MINICPM_MODEL="${DEFAULT_MINICPM_MODEL:-openbmb/MiniCPM-o-4_5}"
@@ -38,7 +38,7 @@ Usage:
 
 Edit the default config block at the top of this script for normal runs:
   DEFAULT_VIDEO_MODELS="ltx23,mova720,ovi"
-  DEFAULT_TARGETS="A1_SpeechNaturalness,AV1_LipSync"
+  DEFAULT_TARGETS="A1_Speech_Naturalness,AV1_Lip_Sync"
   DEFAULT_WORKERS=8
   DEFAULT_GPU_IDS=0,1,2,3,4,5,6,7
 
@@ -47,7 +47,7 @@ You can still override defaults from the command line:
     --video-model-name ltx23 \
     --video-model-name mova720 \
     --target A \
-    --target AV1_LipSync \
+    --target AV1_Lip_Sync \
     --workers 8
 
 Useful options:

@@ -17,7 +17,7 @@ from eval_lib.video_io import PreparedMedia
 NISQA_GITHUB_OWNER = "gabrielmittag"
 NISQA_GITHUB_REPO = "NISQA"
 NISQA_DEFAULT_REF = "master"
-NISQA_REQUIRED_METRICS = frozenset({"A1_SpeechNaturalness"})
+NISQA_REQUIRED_METRICS = frozenset({"A1_Speech_Naturalness"})
 
 
 @dataclass(frozen=True)

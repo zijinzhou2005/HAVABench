@@ -35,7 +35,7 @@ class FaceTrackObservation:
 
 def evaluate(sample: dict, media: PreparedMedia, runtime: dict) -> dict:
     if media.video_path is None:
-        raise RuntimeError("V1_IdentityConsistency requires video input.")
+        raise RuntimeError("V1_Visual_Temporal_Consistency requires video input.")
 
     config = runtime.get("insightface") or {}
     root_dir = Path(config["root_dir"])
@@ -132,7 +132,7 @@ def evaluate(sample: dict, media: PreparedMedia, runtime: dict) -> dict:
             "final_score_100": final_score_100,
         },
         "paper_report": {
-            "v_identity_consistency_100": final_score_100,
+            "v_visual_temporal_face_consistency_100": final_score_100,
         },
         "diagnostics": {
             "sampled_frame_indices": track["frame_indices"],

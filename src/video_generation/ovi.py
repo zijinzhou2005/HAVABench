@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 
-DEFAULT_PROMPT_JSON = Path("data/prompts/A/A1_SpeechNaturalness.json")
+DEFAULT_PROMPT_JSON = Path("data/prompts/A/A1_Speech_Naturalness.json")
 DEFAULT_OVI_DIR = Path(
     os.getenv("OVI_DIR", "/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/Ovi")
 )

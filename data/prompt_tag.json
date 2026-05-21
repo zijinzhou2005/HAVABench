@@ -109,7 +109,7 @@
       },
       "recall_content_type": {
         "zh": "文本召回内容类型",
-        "description": "用于定义 AT1_TextRecall 中需要被准确说出的关键信息类别，例如数字、日期、人名和指令内容。",
+        "description": "用于定义 AT1_Text_Recall 中需要被准确说出的关键信息类别，例如数字、日期、人名和指令内容。",
         "structure": "values",
         "leaf_tag_count": 8
       },
@@ -1433,9 +1433,9 @@
     },
     "recall_content_type": {
       "zh": "文本召回内容类型",
-      "description": "用于定义 AT1_TextRecall 中需要被准确说出的关键信息类别，例如数字、日期、人名和指令内容。",
+      "description": "用于定义 AT1_Text_Recall 中需要被准确说出的关键信息类别，例如数字、日期、人名和指令内容。",
       "used_for": [
-        "AT1_TextRecall"
+        "AT1_Text_Recall"
       ],
       "values": [
         {
@@ -1476,8 +1476,8 @@
       "zh": "约束类型",
       "description": "用于标记复杂场景或高约束样本中的主要约束来源，帮助构建多条件组合 prompt。",
       "used_for": [
-        "AVT2_ComplexScene",
-        "AVT4_HighConstraint"
+        "AVT2_Format_Fidelity",
+        "AVT4_Dense_Prompt_Compliance"
       ],
       "values": [
         {
@@ -1514,8 +1514,8 @@
       "zh": "遮挡程度",
       "description": "用于描述人脸、嘴部或关键结构的可见程度，主要服务于身份稳定和 lip sync 等可见性敏感指标。",
       "used_for": [
-        "V2_StructureStability",
-        "AV1_LipSync"
+        "V2_Structural_Integrity_Artifacts",
+        "AV1_Lip_Sync"
       ],
       "values": [
         {
@@ -1536,8 +1536,7 @@
       "zh": "说话者模式",
       "description": "用于定义单人、轮流、多人插话和重叠说话等说话者组织方式，服务于多人脚本和说话顺序相关指标。",
       "used_for": [
-        "AV2_SpeakerOrder",
-        "AVT3_MultiSpeakerScript"
+        "AV2_Speaker_Attribution_Turn_Taking"
       ],
       "values": [
         {
@@ -1566,7 +1565,7 @@
       "zh": "字幕布局",
       "description": "用于定义字幕或屏幕文字在画面中的布局样式，服务于字幕一致性和屏幕文本相关样本。",
       "used_for": [
-        "AVT1_SubtitleConsistency"
+        "AVT1_In_Video_Text_Consistency"
       ],
       "values": [
         {
@@ -1595,7 +1594,7 @@
       "zh": "镜头专项测试开关",
       "description": "用于显式标记当前样本是否进入镜头与转场专项测试池，便于与共享广覆盖样本区分。",
       "used_for": [
-        "V3_CameraTransition"
+        "VT4_Camera_Control"
       ],
       "values": [
         {
@@ -1612,7 +1611,7 @@
       "zh": "特殊音频专项测试开关",
       "description": "用于显式标记当前样本是否进入特殊音频专项测试池，便于与常规语音自然度样本区分。",
       "used_for": [
-        "A3_SpecialAudio"
+        "A1_Speech_Naturalness"
       ],
       "values": [
         {
@@ -1630,9 +1629,9 @@
     "name": "single_visible_speaker_talking_pool",
     "zh": "单人可见说话共享池",
     "used_for": [
-      "A1_SpeechNaturalness",
-      "V1_IdentityConsistency",
-      "AV1_LipSync"
+      "A1_Speech_Naturalness",
+      "V1_Visual_Temporal_Consistency",
+      "AV1_Lip_Sync"
     ],
     "recommended_tags": {
       "task_format": [

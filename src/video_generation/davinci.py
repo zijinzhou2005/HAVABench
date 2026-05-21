@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 
-DEFAULT_PROMPT_JSON = Path("data/prompts/A/A1_SpeechNaturalness.json")
+DEFAULT_PROMPT_JSON = Path("data/prompts/A/A1_Speech_Naturalness.json")
 DEFAULT_DAVINCI_DIR = Path(
     os.getenv(
         "DAVINCI_MAGIHUMAN_DIR",

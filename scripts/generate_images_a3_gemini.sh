@@ -7,7 +7,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-PROMPT_JSON="${PROMPT_JSON:-data/prompts/AV/AV1_LipSync.json}"
+PROMPT_JSON="${PROMPT_JSON:-data/prompts/AV/AV1_Lip_Sync.json}"
 IMAGE_ROOT="${IMAGE_ROOT:-data/image}"
 PARALLEL_WORKERS="${PARALLEL_WORKERS:-4}"
 MAX_ATTEMPTS="${MAX_ATTEMPTS:-9}"

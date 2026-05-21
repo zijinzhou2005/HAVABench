@@ -22,7 +22,6 @@ Install order matters: `vllm` should be installed before `requirements.txt`.
 
 This file includes the runtime for:
 
-- `NISQA` / `NISQA-TTS`
 - `InsightFace`
 - `onnxruntime-gpu`
 - `opencv-python-headless`
@@ -46,12 +45,6 @@ Do not install `requirements-legacy-expert.txt` after `vllm`; it will downgrade
 
 ## 3. Expert Assets
 
-`NISQA` repo snapshots and weights are auto-downloaded by default into:
-
-```text
-models/expert_model
-```
-
 `InsightFace` model packs such as `buffalo_l` should be prepared locally under:
 
 ```text
@@ -62,7 +55,6 @@ This is controlled by:
 
 - `--auto-download-experts`
 - `--expert-asset-dir`
-- `--nisqa-repo-ref`
 
 For `V_Identity_Consistency`, the recommended path is a manually prepared local model directory rather than runtime auto-download.
 

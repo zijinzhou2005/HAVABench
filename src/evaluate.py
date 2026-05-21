@@ -27,7 +27,6 @@ from eval_lib.common import (
 from eval_lib.discovery import PromptSpec, discover_prompt_specs, load_samples, resolve_selected_specs
 from eval_lib.expert_registry import build_expert_registry, run_registered_experts
 from eval_lib.experts.insightface_runtime import build_default_insightface_runtime
-from eval_lib.experts.nisqa import NISQA_REQUIRED_METRICS, prepare_nisqa_runtime_config
 from eval_lib.mllm_qwen import QwenOmniClient, QwenOmniConfig, run_qwen3_omni
 from eval_lib.summary import summarize_results
 from eval_lib.video_io import prepare_sample_media, resolve_video_base_dir, resolve_video_path
@@ -183,46 +182,9 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         help="Local directory for local expert repos and weights. Default: models/expert_model",
     )
     parser.add_argument(
-        "--nisqa-python-bin",
-        default=os.getenv("NISQA_PYTHON_BIN", sys.executable),
-        help="Python binary used to run the official NISQA repo. Default: current python",
-    )
-    parser.add_argument(
-        "--nisqa-repo-ref",
-        default=os.getenv("NISQA_REPO_REF", "master"),
-        help="Git ref used when auto-downloading the official NISQA repo. Default: master",
-    )
-    parser.add_argument(
-        "--nisqa-repo-dir",
-        default=os.getenv("NISQA_REPO_DIR"),
-        help="Path to the official NISQA repository. Default: $NISQA_REPO_DIR",
-    )
-    parser.add_argument(
-        "--nisqa-quality-model",
-        default=os.getenv("NISQA_MODEL_PATH"),
-        help="Path to nisqa.tar. Default: $NISQA_MODEL_PATH",
-    )
-    parser.add_argument(
-        "--nisqa-tts-model",
-        default=os.getenv("NISQA_TTS_MODEL_PATH"),
-        help="Path to nisqa_tts.tar. Default: $NISQA_TTS_MODEL_PATH",
-    )
-    parser.add_argument(
-        "--nisqa-batch-size",
-        type=int,
-        default=int(os.getenv("NISQA_BATCH_SIZE", "1")),
-        help="Batch size passed to NISQA run_predict.py. Default: 1",
-    )
-    parser.add_argument(
-        "--nisqa-num-workers",
-        type=int,
-        default=int(os.getenv("NISQA_NUM_WORKERS", "0")),
-        help="Number of workers passed to NISQA run_predict.py. Default: 0",
-    )
-    parser.add_argument(
         "--insightface-model-pack",
         default=os.getenv("INSIGHTFACE_MODEL_PACK", "buffalo_l"),
-        help="InsightFace model pack used for V1_IdentityConsistency. Default: buffalo_l",
+        help="InsightFace model pack used for V1_Visual_Temporal_Consistency. Default: buffalo_l",
     )
     parser.add_argument(
         "--insightface-det-size",
@@ -240,13 +202,13 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         "--insightface-max-sampled-frames",
         type=int,
         default=int(os.getenv("INSIGHTFACE_MAX_SAMPLED_FRAMES", "24")),
-        help="Maximum uniformly sampled frames per video for V1_IdentityConsistency. Default: 24",
+        help="Maximum uniformly sampled frames per video for V1_Visual_Temporal_Consistency. Default: 24",
     )
     parser.add_argument(
         "--insightface-min-valid-frames",
         type=int,
         default=int(os.getenv("INSIGHTFACE_MIN_VALID_FRAMES", "3")),
-        help="Minimum valid tracked face frames required to score V1_IdentityConsistency. Default: 3",
+        help="Minimum valid tracked face frames required to score V1_Visual_Temporal_Consistency. Default: 3",
     )
     parser.add_argument(
         "--strict-missing-video",
@@ -266,7 +228,7 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         action="append",
         help=(
             "Repeatable selector. Use a metric name, a dimension name, or all. "
-            "Example: --target A --target A1_SpeechNaturalness"
+            "Example: --target A --target A1_Speech_Naturalness"
         ),
     )
     parser.add_argument(
@@ -425,17 +387,6 @@ def build_expert_runtime(args: argparse.Namespace, result_dir: Path, tmp_audio_d
     return {
         "result_dir": result_dir,
         "tmp_audio_dir": tmp_audio_dir,
-        "nisqa": {
-            "python_bin": args.nisqa_python_bin,
-            "auto_download": args.auto_download_experts,
-            "cache_dir": args.expert_asset_dir,
-            "repo_ref": args.nisqa_repo_ref,
-            "repo_dir": args.nisqa_repo_dir,
-            "quality_model_path": args.nisqa_quality_model,
-            "tts_model_path": args.nisqa_tts_model,
-            "batch_size": args.nisqa_batch_size,
-            "num_workers": args.nisqa_num_workers,
-        },
         "insightface": insightface_runtime,
     }
 
@@ -599,22 +550,6 @@ def main() -> None:
     if needs_audio_dir:
         ensure_dir(tmp_audio_dir)
     expert_runtime = build_expert_runtime(args, result_dir, tmp_audio_dir if needs_audio_dir else None)
-    if args.run_expert and any(spec.metric in NISQA_REQUIRED_METRICS for spec in selected_specs):
-        try:
-            expert_runtime["nisqa"] = prepare_nisqa_runtime_config(expert_runtime.get("nisqa"))
-        except Exception as exc:
-            nisqa_runtime = expert_runtime.get("nisqa")
-            if not isinstance(nisqa_runtime, dict):
-                nisqa_runtime = {}
-            nisqa_runtime = dict(nisqa_runtime)
-            nisqa_runtime["prepare_status"] = "error"
-            nisqa_runtime["prepare_error"] = f"{type(exc).__name__}: {exc}"
-            expert_runtime["nisqa"] = nisqa_runtime
-            print(
-                "[Warn] NISQA assets were not prepared; A1 expert evaluation "
-                f"will still try other available experts. {nisqa_runtime['prepare_error']}"
-            )
-
     save_json(
         {
             "video_model_name": args.video_model_name,
@@ -654,7 +589,7 @@ def main() -> None:
                     "temperature": args.mllm_temperature,
                     "video_num_frames": args.mllm_video_num_frames,
                     "api_key_env": "MLLM_API_KEY or QWEN_API_KEY",
-                    "question_batching": "All Q1-Q5 questions for one sample are sent in one request.",
+                    "question_batching": "All Q1...Qn questions for one sample are sent in one request.",
                 }
                 if args.run_mllm
                 else {"enabled": False}
@@ -674,7 +609,7 @@ def main() -> None:
     if mllm_clients:
         print(
             f"[Config] mllm_endpoints={len(mllm_clients)} workers={mllm_workers} "
-            "(one sample request contains all Q1-Q5 questions)"
+            "(one sample request contains all Q1...Qn questions)"
         )
 
     samples_by_metric: dict[str, list[dict]] = defaultdict(list)

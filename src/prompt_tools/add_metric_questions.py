@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 QUESTION_BANK = {
-    "A1_SpeechNaturalness": [
+    "A1_Speech_Naturalness": [
         "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is overall natural, coherent, and close to real human speech, without obvious unnaturalness or artifacts that affect listening quality.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
         "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious stitching, abrupt breaks, jumps, stuttering, or local dropouts between phrases or sentences.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
         "Please ignore whether the spoken content is correct and judge only from the audio itself. Determine whether the human voice is free from obvious abnormal noise or distortion, such as popping, electrical noise, buzzing, compression distortion, metallic quality, or hollow resonance.\n\nChoose only one option:\nA. Fully meets the criterion\nB. Mostly meets the criterion\nC. Does not meet the criterion\n\nYou must first output the option, then give a brief reason.",
