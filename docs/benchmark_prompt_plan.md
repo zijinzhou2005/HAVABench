@@ -19,7 +19,7 @@ The runtime prompt packages are stored directly under `data/prompts/**.json`, wh
 - Every metric remains balanced across Chinese/English. Most metrics are balanced across T2V/TI2V.
 - `VT1_Subject_Scene_Grounding` is intentionally T2V-only because it evaluates subject and background grounding without a reference image.
 - `VT2_Scene_Motion_Ability_TI2V` is intentionally TI2V-only because it evaluates whether a reference image can be animated into a coherent video.
-- T2V and TI2V samples may share semantic content, roles, scenes, or prompt families, but their prompt wording is mode-aware. TI2V prompts explicitly tell the generator to use the provided reference image as the visual starting point and preserve the subject, outfit, key props, background layout, and composition before animating the requested change.
+- T2V and TI2V samples may share semantic content, roles, scenes, or prompt families, but their prompt wording is mode-aware. In mixed T2V/TI2V JSON files, all T2V samples are placed first and all TI2V samples follow in paired order: for a 48-sample metric, sample 1 and sample 25 are semantically matched. TI2V prompts explicitly tell the generator to use the provided reference image as the visual starting point and preserve the subject, outfit, key props, background layout, and composition before animating the requested change.
 
 ## Sample and Question Counts
 
@@ -114,7 +114,7 @@ Each metric is organized to avoid a flat prompt pool. Some metrics use a true di
 
 The current runtime JSON uses separate `video_path` values for every metric. This avoids accidental missing-video dependencies when the server generates one metric at a time.
 
-We still use soft reuse at the planning level: related metrics share comparable roles, scenes, and utterance types, but each metric has its own stress prompt and its own MLLM questions. Within a mixed T2V/TI2V metric, content can be paired or highly related, but TI2V text must not be copied unchanged from T2V; it must be phrased as an image-conditioned generation request. After a pilot run, hard video reuse can be introduced selectively for:
+We still use soft reuse at the planning level: related metrics share comparable roles, scenes, and utterance types, but each metric has its own stress prompt and its own MLLM questions. Within a mixed T2V/TI2V metric, content is paired in the same order across the front T2V block and the back TI2V block, but TI2V text is not copied unchanged from T2V; it is phrased as an image-conditioned generation request. After a pilot run, hard video reuse can be introduced selectively for:
 
 - A1 clean talking / AV1 clean talking samples, if mouth visibility is sufficient.
 - AV2 / AT2 multi-person or code-switching samples.
