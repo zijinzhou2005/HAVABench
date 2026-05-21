@@ -145,10 +145,18 @@ def pick(seq, idx):
     return seq[(idx - 1) % len(seq)]
 
 
+def article_for(phrase):
+    return "an" if phrase[:1].lower() in {"a", "e", "i", "o", "u"} else "a"
+
+
+def place_phrase(sc):
+    return f"{article_for(sc['place'])} {sc['place']}"
+
+
 def scene(idx):
     role, outfit, place, shot, prop, anchors, action = pick(SCENES, idx)
-    place_article = "an" if place[:1].lower() in {"a", "e", "i", "o", "u"} else "a"
-    shot_article = "an" if shot[:1].lower() in {"a", "e", "i", "o", "u"} else "a"
+    place_article = article_for(place)
+    shot_article = article_for(shot)
     visual = f"a {role} wearing {outfit} in {place_article} {place}, framed as {shot_article} {shot}, with a {prop} and visible anchors including {anchors}."
     return {"role": role, "outfit": outfit, "place": place, "shot": shot, "prop": prop, "anchors": anchors, "action": action, "visual": visual}
 
@@ -297,27 +305,27 @@ def body(metric, fam, sc, idx, lang):
         return visual, f"The face must remain judgeable for lip sync: {lip}.", ln, aud, no_text(), txt
     if metric == "AV2_Speaker_Attribution_Turn_Taking":
         if fam == "split_screen_dialogue":
-            visual2 = f"a split-screen view of two visible speakers in a {sc['place']}: the left panel shows a {sc['role']}, and the right panel shows a colleague, with both mouths clearly visible and {sc['anchors']} as matching background cues."
+            visual2 = f"a split-screen view of two visible speakers in {place_phrase(sc)}: the left panel shows a {sc['role']}, and the right panel shows a colleague, with both mouths clearly visible and {sc['anchors']} as matching background cues."
             ln = "Left speaker says: \u6211\u5728\u5de6\u8fb9\u3002; Right speaker says: \u6211\u4ece\u53f3\u8fb9\u56de\u7b54\u3002" if lang == "zh" else "Left speaker says: I am on the left side.; Right speaker says: I answer from the right side."
             body2 = "The clip tests split-screen dialogue; only the panel of the active speaker should show mouth motion, and the voices should not swap sides."
         elif fam == "group_discussion_order":
-            visual2 = f"three visible speakers seated in a {sc['place']}, with a {sc['role']} on the left, a colleague in the center, and another colleague on the right; all mouths are visible, with {sc['anchors']} in the background."
+            visual2 = f"three visible speakers seated in {place_phrase(sc)}, with a {sc['role']} on the left, a colleague in the center, and another colleague on the right; all mouths are visible, with {sc['anchors']} in the background."
             ln = "Left speaker says: \u7b2c\u4e00\uff0c\u6211\u4ecb\u7ecd\u4e3b\u9898\u3002; Center speaker says: \u7b2c\u4e8c\uff0c\u6211\u8865\u5145\u4e00\u4e2a\u7ec6\u8282\u3002; Right speaker says: \u7b2c\u4e09\uff0c\u6211\u6765\u603b\u7ed3\u3002" if lang == "zh" else "Left speaker says: First, I introduce the topic.; Center speaker says: Second, I add one detail.; Right speaker says: Third, I close the point."
             body2 = "The clip tests group discussion order; the three short turns should follow left, center, then right without voice or mouth-motion confusion."
         elif fam == "silent_listener_control":
-            visual2 = f"two visible speakers in a {sc['place']}, the left speaker a {sc['role']} and the right person a silent listener, framed so both faces are visible, with {sc['anchors']} in the background."
+            visual2 = f"two visible speakers in {place_phrase(sc)}, the left speaker a {sc['role']} and the right person a silent listener, framed so both faces are visible, with {sc['anchors']} in the background."
             ln = "Left speaker says: \u6211\u6765\u89e3\u91ca\u8fd9\u4e00\u90e8\u5206\uff0c\u4f60\u5148\u542c\u3002; Right listener remains silent." if lang == "zh" else "Left speaker says: I will explain this part while you listen.; Right listener remains silent."
             body2 = "The clip tests silent-listener control; the listener should not speak or move their mouth while the active speaker talks."
         elif fam == "offscreen_vs_visible_speaker":
-            visual2 = f"one visible {sc['role']} in a {sc['place']} with a second person implied off camera; the visible person's mouth is clear, with {sc['anchors']} in the background."
+            visual2 = f"one visible {sc['role']} in {place_phrase(sc)} with a second person implied off camera; the visible person's mouth is clear, with {sc['anchors']} in the background."
             ln = "Offscreen speaker says: \u51c6\u5907\u597d\u4e86\u5417\uff1f; Visible speaker says: \u662f\u7684\uff0c\u73b0\u5728\u53ef\u4ee5\u5f00\u59cb\u3002" if lang == "zh" else "Offscreen speaker says: Are you ready to begin?; Visible speaker says: Yes, I am ready now."
             body2 = "The clip tests offscreen versus visible speaker attribution; the first voice should not be assigned to the visible person's mouth, while the visible speaker should answer afterward."
         elif fam == "interruption_and_pause":
-            visual2 = f"two visible speakers in a {sc['place']}, the left speaker a {sc['role']} and the right speaker a colleague, framed so both mouths are visible, with {sc['anchors']} in the background."
+            visual2 = f"two visible speakers in {place_phrase(sc)}, the left speaker a {sc['role']} and the right speaker a colleague, framed so both mouths are visible, with {sc['anchors']} in the background."
             ln = "Left speaker says: \u6211\u89c9\u5f97\u4e0b\u4e00\u6b65\u5f88\u7b80\u5355\u3002; Right speaker says: \u7b49\u7b49\uff0c\u6211\u8865\u5145\u4e00\u4e2a\u7ec6\u8282\u3002; Left speaker says: \u4f60\u8bf4\u5427\u3002" if lang == "zh" else "Left speaker says: I think the next step is simple.; Right speaker says: Wait, let me add one detail.; Left speaker says: Go ahead."
             body2 = "The clip tests interruption and pause; mouth motion and voices should follow the interruption order without both speakers talking at once."
         else:
-            visual2 = f"two visible speakers in a {sc['place']}, the left speaker a {sc['role']} and the right speaker a colleague, framed so both mouths are visible, with {sc['anchors']} in the background."
+            visual2 = f"two visible speakers in {place_phrase(sc)}, the left speaker a {sc['role']} and the right speaker a colleague, framed so both mouths are visible, with {sc['anchors']} in the background."
             ln = "Left speaker says: \u6211\u5148\u8bf4\u660e\u7b2c\u4e00\u70b9\u3002; Right speaker says: \u7136\u540e\u6211\u6765\u56de\u7b54\u3002" if lang == "zh" else "Left speaker says: We start with the first point.; Right speaker says: Then I will answer."
             body2 = "The clip tests two-person turn-taking; only the active speaker should move their mouth and the voice should belong to the correct visible person."
         return visual2, body2, ln, "two-person or multi-person dialogue with clear turn boundaries and no voice swapping", no_text(), txt
@@ -375,7 +383,7 @@ def body(metric, fam, sc, idx, lang):
         at3_visual = {
             "street_interview_answer": "a street interviewer holding a handheld microphone beside a passerby on a city sidewalk, framed as a medium two-person street interview, with storefronts, crosswalk markings, and pedestrians in the background.",
             "weather_forecast_brief": "a weather presenter standing beside a simple weather map in a compact studio, framed front-facing, with a forecast board, temperature icons, and a small desk monitor.",
-            "classroom_or_tutorial_explanation": f"a {sc['role']} in a tutorial setup inside a {sc['place']}, framed clearly with the {sc['prop']} ready to demonstrate and background anchors including {sc['anchors']}.",
+            "classroom_or_tutorial_explanation": f"a {sc['role']} in a tutorial setup inside {place_phrase(sc)}, framed clearly with the {sc['prop']} ready to demonstrate and background anchors including {sc['anchors']}.",
             "field_report_update": "a field reporter in a yellow rain jacket on a wet street corner, framed as a live-report shot, holding a microphone with traffic lights, umbrellas, and a bus stop behind them.",
             "service_or_product_pitch": f"a presenter at a small demo counter introducing the {sc['prop']}, framed as a clean product or service pitch with simple display lighting and tidy background shelves.",
             "casual_vlog_commentary": "a casual vlogger holding a small camera or phone in a real daily-life setting, framed selfie-style, with a desk, window light, and a few personal objects behind them.",
@@ -418,7 +426,7 @@ def body(metric, fam, sc, idx, lang):
     if metric == "VT1_Subject_Scene_Grounding":
         grounded = {
             "profession_identity_scene": (visual, f"The output must ground the requested {sc['role']} through outfit, prop, posture, and a concrete {sc['place']} background rather than a generic talking head."),
-            "public_persona_style_scene": (f"a charismatic public-facing presenter in a polished studio version of a {sc['place']}, framed as a confident medium shot with a signature outfit, controlled lighting, and a recognizable presentation desk.", "The output should visually communicate a distinctive public-presenter persona through styling, posture, set design, and presentation cues without relying only on a talking head."),
+            "public_persona_style_scene": (f"a charismatic public-facing presenter in a polished studio version of {place_phrase(sc)}, framed as a confident medium shot with a signature outfit, controlled lighting, and a recognizable presentation desk.", "The output should visually communicate a distinctive public-presenter persona through styling, posture, set design, and presentation cues without relying only on a talking head."),
             "fictional_role_scene": (f"a fictional human character inspired by a {sc['role']} in a stylized but coherent {sc['place']}, with costume details, a practical {sc['prop']}, and background world-building elements.", "The output should make the fictional role visually legible through costume, props, setting, and behavior while keeping the scene coherent."),
             "host_or_performer_scene": (f"a host or performer on a small stage or studio set, wearing a performance-ready version of {sc['outfit']}, with a {sc['prop']}, key lights, and audience-facing background elements.", "The output should ground the person as a host or performer through stage layout, gesture, costume, and format cues."),
             "athlete_or_sport_scene": (f"an athlete or coach in a sport-training version of the {sc['place']}, wearing practical athletic clothing, with the {sc['prop']} used as training equipment and sport-specific background markers.", "The output should clearly show a sport or training identity through body posture, equipment, outfit, and background rather than generic standing."),
@@ -527,7 +535,7 @@ def body(metric, fam, sc, idx, lang):
             ),
         }[fam]
         if fam == "dense_multispeaker_event":
-            visual = f"two visible speakers in a {sc['place']}, speaker A a {sc['role']} near the {sc['prop']} and speaker B a colleague, framed so both mouths and the text cue area are visible, with {sc['anchors']} in the background."
+            visual = f"two visible speakers in {place_phrase(sc)}, speaker A a {sc['role']} near the {sc['prop']} and speaker B a colleague, framed so both mouths and the text cue area are visible, with {sc['anchors']} in the background."
             dense_line = "Speaker A says: \u6211\u5148\u4ecb\u7ecd\u8fd9\u4e2a\u4efb\u52a1\u3002; Speaker B says: \u6807\u7b7e\u51fa\u73b0\u540e\u6211\u518d\u56de\u7b54\u3002" if lang == "zh" else "Speaker A says: I will introduce the task first.; Speaker B says: I will answer after the label appears."
         if fam not in {"dense_camera_audio_script", "dense_multispeaker_event"}:
             dense_line = FREE_SPEECH
