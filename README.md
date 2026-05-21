@@ -25,6 +25,13 @@ python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index
 python -m pip install torchmetrics==1.7.3
 ```
 
+For cloud-server expert testing with ASR/OCR enabled, see
+[docs/expert_server_quickstart.md](docs/expert_server_quickstart.md) and install:
+
+```bash
+python -m pip install -r requirements-expert-server.txt
+```
+
 `requirements.txt` includes the vLLM-compatible runtime for:
 
 - `InsightFace` / `ArcFace`-style face identity scoring

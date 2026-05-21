@@ -1,0 +1,14 @@
+# HAVABench expert-model server runtime.
+# Install CUDA PyTorch first, then install this file:
+#   python -m pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+#   python -m pip install -r requirements-expert-server.txt
+#
+# PaddleOCR also requires PaddlePaddle. Install the GPU wheel that matches the
+# cloud server CUDA version from Paddle's official index, for example:
+#   python -m pip install paddlepaddle-gpu -i https://www.paddlepaddle.org.cn/packages/stable/cu126/
+
+-r requirements-legacy-expert.txt
+
+torchmetrics==1.7.3
+openai-whisper>=20240930
+paddleocr>=2.7.3,<3.0

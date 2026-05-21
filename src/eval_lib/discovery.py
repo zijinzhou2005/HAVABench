@@ -127,9 +127,12 @@ def load_samples(prompt_specs: list[PromptSpec]) -> list[dict]:
 
             sample = {
                 "id": sample_id,
+                "sample_id": item.get("sample_id"),
                 "dimension": spec.dimension,
                 "metric": spec.metric,
                 "prompt_file": str(spec.path),
+                "prompt_family": item.get("prompt_family"),
+                "language": item.get("language"),
                 "prompt": item.get("prompt"),
                 "video_path": item.get("video_path"),
                 "video_name": item.get("video_name") or f"{spec.metric}_{sample_id}.mp4",

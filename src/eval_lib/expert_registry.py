@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from typing import Callable
 
 from eval_lib.experts.a_speech_naturalness_artifact import evaluate as evaluate_a_speech_naturalness_artifact
+from eval_lib.experts.asr_text import evaluate as evaluate_asr_text
+from eval_lib.experts.ocr_text import evaluate as evaluate_ocr_text
 from eval_lib.experts.v_identity_consistency import evaluate as evaluate_v_identity_consistency
 from eval_lib.video_io import PreparedMedia
 
@@ -23,11 +25,59 @@ DEFAULT_EXPERT_REGISTRY: dict[str, tuple[ExpertRegistration, ...]] = {
             name="a1_speech_quality_dnsmos",
             runner=evaluate_a_speech_naturalness_artifact,
         ),
+        ExpertRegistration(
+            name="asr_spoken_text_aux",
+            runner=evaluate_asr_text,
+        ),
+    ),
+    "AT1_Text_Recall": (
+        ExpertRegistration(
+            name="asr_text_recall",
+            runner=evaluate_asr_text,
+        ),
+    ),
+    "AT2_Language_Intelligibility": (
+        ExpertRegistration(
+            name="asr_language_intelligibility_aux",
+            runner=evaluate_asr_text,
+        ),
+    ),
+    "AT3_Contextual_Speech_Appropriateness": (
+        ExpertRegistration(
+            name="asr_transcript_aux",
+            runner=evaluate_asr_text,
+        ),
     ),
     "V1_Visual_Temporal_Consistency": (
         ExpertRegistration(
             name="insightface_face_consistency",
             runner=evaluate_v_identity_consistency,
+        ),
+    ),
+    "AVT1_In_Video_Text_Consistency": (
+        ExpertRegistration(
+            name="ocr_visible_text",
+            runner=evaluate_ocr_text,
+        ),
+        ExpertRegistration(
+            name="asr_spoken_text_aux",
+            runner=evaluate_asr_text,
+        ),
+    ),
+    "AVT4_Dense_Prompt_Compliance": (
+        ExpertRegistration(
+            name="ocr_visible_text_aux",
+            runner=evaluate_ocr_text,
+        ),
+        ExpertRegistration(
+            name="asr_spoken_text_aux",
+            runner=evaluate_asr_text,
+        ),
+    ),
+    "AVT5_UI_Screen_Layout_Reconstruction": (
+        ExpertRegistration(
+            name="ocr_ui_text_aux",
+            runner=evaluate_ocr_text,
         ),
     ),
 }

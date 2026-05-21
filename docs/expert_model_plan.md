@@ -56,3 +56,7 @@ For each metric, report the MLLM score as the main benchmark score. Expert diagn
 - Save all intermediate tracks: sampled frames, face boxes, mouth crops, OCR boxes, ASR transcripts, diarization segments, audio onsets, and visual onsets.
 - Store expert outputs separately from MLLM outputs so failed expert pipelines do not block benchmark scoring.
 - Always include a `skip_reason` rather than returning zero for invalid preconditions.
+
+## Current code status
+
+The first server-test version is implemented for DNSMOS/NISQA, Whisper ASR, PaddleOCR, and InsightFace. See `docs/expert_server_quickstart.md` for installation and smoke-test commands. AV1 lip sync, AV2 speaker attribution, AV3 action-sound onset, VT2 TI2V motion, and VT4 camera control remain planned expert diagnostics and should be validated on a small pilot set before being used in the main benchmark tables.

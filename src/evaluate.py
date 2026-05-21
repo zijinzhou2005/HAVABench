@@ -220,6 +220,80 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         help="Minimum valid tracked face frames required to score V1_Visual_Temporal_Consistency. Default: 3",
     )
     parser.add_argument(
+        "--asr-model",
+        default=os.getenv("HAVA_ASR_MODEL", "small"),
+        help="OpenAI Whisper model used by ASR expert diagnostics. Default: small",
+    )
+    parser.add_argument(
+        "--asr-device",
+        default=os.getenv("HAVA_ASR_DEVICE", "cuda"),
+        help="Device for ASR expert diagnostics. Use cuda or cpu. Default: cuda",
+    )
+    parser.add_argument(
+        "--asr-fp16",
+        action=argparse.BooleanOptionalAction,
+        default=os.getenv("HAVA_ASR_FP16", "1") != "0",
+        help="Use fp16 for Whisper ASR when supported. Default: enabled",
+    )
+    parser.add_argument(
+        "--run-nisqa",
+        action=argparse.BooleanOptionalAction,
+        default=os.getenv("HAVA_RUN_NISQA", "0") == "1",
+        help="Also run NISQA/NISQA-TTS for A1 when assets are available. Default: disabled",
+    )
+    parser.add_argument(
+        "--nisqa-python-bin",
+        default=os.getenv("NISQA_PYTHON_BIN", sys.executable),
+        help="Python binary used to execute NISQA run_predict.py. Default: current Python",
+    )
+    parser.add_argument(
+        "--nisqa-repo-dir",
+        type=Path,
+        default=Path(os.getenv("NISQA_REPO_DIR", "")) if os.getenv("NISQA_REPO_DIR") else None,
+        help="Local NISQA repo directory. If omitted and --run-nisqa is enabled, auto-download may be used.",
+    )
+    parser.add_argument(
+        "--nisqa-quality-model-path",
+        type=Path,
+        default=Path(os.getenv("NISQA_QUALITY_MODEL_PATH", "")) if os.getenv("NISQA_QUALITY_MODEL_PATH") else None,
+        help="Path to NISQA quality model, usually weights/nisqa.tar.",
+    )
+    parser.add_argument(
+        "--nisqa-tts-model-path",
+        type=Path,
+        default=Path(os.getenv("NISQA_TTS_MODEL_PATH", "")) if os.getenv("NISQA_TTS_MODEL_PATH") else None,
+        help="Path to NISQA-TTS model, usually weights/nisqa_tts.tar.",
+    )
+    parser.add_argument(
+        "--nisqa-auto-download",
+        action=argparse.BooleanOptionalAction,
+        default=os.getenv("NISQA_AUTO_DOWNLOAD", "1") != "0",
+        help="Auto-download NISQA repo/weights when --run-nisqa is enabled. Default: enabled",
+    )
+    parser.add_argument(
+        "--ocr-lang",
+        default=os.getenv("HAVA_OCR_LANG", "ch"),
+        help="PaddleOCR language pack for visible-text diagnostics. Default: ch",
+    )
+    parser.add_argument(
+        "--ocr-gpu",
+        action=argparse.BooleanOptionalAction,
+        default=os.getenv("HAVA_OCR_GPU", "1") != "0",
+        help="Use GPU for PaddleOCR when available. Default: enabled",
+    )
+    parser.add_argument(
+        "--ocr-max-frames",
+        type=int,
+        default=int(os.getenv("HAVA_OCR_MAX_FRAMES", "12")),
+        help="Maximum sampled frames per video for OCR. Default: 12",
+    )
+    parser.add_argument(
+        "--ocr-min-confidence",
+        type=float,
+        default=float(os.getenv("HAVA_OCR_MIN_CONF", "0.35")),
+        help="Minimum OCR confidence kept for text matching. Default: 0.35",
+    )
+    parser.add_argument(
         "--strict-missing-video",
         action="store_true",
         help="Stop immediately if an expected video file is missing.",
@@ -434,6 +508,30 @@ def build_expert_runtime(args: argparse.Namespace, result_dir: Path, tmp_audio_d
         "result_dir": result_dir,
         "tmp_audio_dir": tmp_audio_dir,
         "insightface": insightface_runtime,
+        "asr": {
+            "backend": "whisper",
+            "model_name": args.asr_model,
+            "device": args.asr_device,
+            "fp16": args.asr_fp16,
+        },
+        "nisqa": {
+            "enabled": args.run_nisqa,
+            "python_bin": args.nisqa_python_bin,
+            "repo_dir": str(args.nisqa_repo_dir) if args.nisqa_repo_dir else "",
+            "quality_model_path": (
+                str(args.nisqa_quality_model_path) if args.nisqa_quality_model_path else ""
+            ),
+            "tts_model_path": str(args.nisqa_tts_model_path) if args.nisqa_tts_model_path else "",
+            "auto_download": args.nisqa_auto_download,
+            "cache_dir": args.expert_asset_dir,
+        },
+        "ocr": {
+            "backend": "paddleocr",
+            "lang": args.ocr_lang,
+            "use_gpu": args.ocr_gpu,
+            "max_frames": args.ocr_max_frames,
+            "min_confidence": args.ocr_min_confidence,
+        },
     }
 
 
