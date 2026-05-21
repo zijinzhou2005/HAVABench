@@ -34,16 +34,16 @@ SCENES = [
 ]
 
 ZH_LINES = [
-    "今天先把重点讲清楚，剩下的细节我们稍后再补。",
-    "请看我手里的这个物品，它会在后面的动作里用到。",
-    "这一步很简单，但需要把顺序做对。",
-    "我会先说明背景，再演示具体动作。",
-    "如果听不清楚，请注意我接下来重复的关键词。",
-    "现在保持这个姿势，然后慢慢转向左边。",
-    "屏幕上的文字不要变，等我说完再切换。",
-    "这个场景的关键是人物和背景都要稳定。",
-    "第一步检查位置，第二步确认声音，第三步开始。",
-    "请记住这个数字，四七二九，稍后我会再说一遍。",
+    '今天先把重点讲清楚，剩下的细节我们稍后再补。',
+    '请看我手里的这个物品，它会在后面的动作里用到。',
+    '这一步很简单，但需要把顺序做对。',
+    '我会先说明背景，再演示具体动作。',
+    '如果听不清楚，请注意我接下来重复的关键词。',
+    '现在保持这个姿势，然后慢慢转向左边。',
+    '屏幕上的文字不要变，等我说完再切换。',
+    '这个场景的关键是人物和背景都要稳定。',
+    '第一步检查位置，第二步确认声音，第三步开始。',
+    '请记住这个数字，四七二九，稍后我会再说一遍。',
 ]
 EN_LINES = [
     "Please check the camera before we start recording.",
@@ -58,22 +58,22 @@ EN_LINES = [
     "Read the number seven four two nine without changing any digit.",
 ]
 RECALL_ZH = [
-    "订单号是 4729，预约时间是周三下午三点。",
-    "请先打开蓝色文件夹，再点击右上角的确认按钮。",
-    "项目名称是 HAVABench，截止日期是五月二十八日。",
-    "把温度调到二十四度，然后等待三十秒。",
-    "会议室在东楼三层，门牌号是 B-317。",
-    "第一步备份数据，第二步检查日志，第三步重启服务。",
-    "联系人叫林雨晨，电话号码后四位是 2086。",
-    "请完整读出这句话，不要省略任何数字或标点。",
-    "实验样本编号是 ZH-204，保存盒在第五层架子上。",
-    "高铁 G217 八点四十五分发车，请从六号口进站。",
-    "密码提示是冬日枫叶，不是冬日市场。",
-    "请按顺序读出红色相机、蓝色线缆、绿色记号笔。",
-    "发票总额是一千二百八十六元，其中包含配送费。",
-    "五零二房间从十点半到十一点留给 C 组使用。",
-    "紧急联系人号码的最后四位是六一九四。",
-    "只重复这一句话：打开包装之前先检查标签。",
+    '订单号是 4729，预约时间是周三下午三点。',
+    '请先打开蓝色文件夹，再点击右上角的确认按钮。',
+    '项目名称是 HAVABench，截止日期是五月二十八日。',
+    '把温度调到二十四度，然后等待三十秒。',
+    '会议室在东楼三层，门牌号是 B-317。',
+    '第一步备份数据，第二步检查日志，第三步重启服务。',
+    '联系人叫林雨晨，电话号码后四位是 2086。',
+    '请完整读出这句话，不要省略任何数字或标点。',
+    '实验样本编号是 ZH-204，保存盒在第五层架子上。',
+    '高铁 G217 八点四十五分发车，请从六号口进站。',
+    '密码提示是冬日枫叶，不是冬日市场。',
+    '请按顺序读出红色相机、蓝色线缆、绿色记号笔。',
+    '发票总额是一千二百八十六元，其中包含配送费。',
+    '五零二房间从十点半到十一点留给 C 组使用。',
+    '紧急联系人号码的最后四位是六一九四。',
+    '只重复这一句话：打开包装之前先检查标签。',
 ]
 RECALL_EN = [
     "The access code is 4729, and the meeting starts at three fifteen.",
@@ -93,7 +93,7 @@ RECALL_EN = [
     "The emergency contact number ends with 6 1 9 4.",
     "Repeat only this sentence: check the label before opening the package.",
 ]
-VISIBLE_TEXTS = ["安全出口", "第三步", "东门入口", "直播中", "实验记录", "TODAY MENU", "DO NOT TOUCH", "LAB NOTES", "WEATHER", "LIVE Q&A", "PLAYER 02", "BUILD PASS", "CHECKLIST", "EXIT A3", "STATUS OK", "SCORE 1280"]
+VISIBLE_TEXTS = ['安全出口', '第三步', '东门入口', '直播中', '实验记录', 'TODAY MENU', 'DO NOT TOUCH', 'LAB NOTES', 'WEATHER', 'LIVE Q&A', 'PLAYER 02', 'BUILD PASS', 'CHECKLIST', 'EXIT A3', 'STATUS OK', 'SCORE 1280']
 FORMAT_TEXTS = {
     "weather_forecast": ["WEATHER 24C", "RAIN 5 PM", "WIND LEVEL 3", "SUNNY WEEKEND"],
     "news_broadcast": ["BREAKING UPDATE", "CITY NEWS", "LIVE REPORT", "SPECIAL COVERAGE"],
@@ -111,18 +111,17 @@ UI_TEXTS = {
     "dashboard_chart_screen": ["STATUS OK", "SALES +12%", "CPU 48%", "RAIN INDEX"],
 }
 LANGS = [
-    ("Mandarin Chinese", "今天先把重点讲清楚，剩下的细节我们稍后再补。"),
-    ("English", "Please check the camera before we start recording."),
-    ("Cantonese", "今日我哋先讲清楚重点，其他细节迟啲再补。"),
-    ("French", "Bonjour, je vais expliquer le point principal avec des mots simples."),
-    ("German", "Bitte stellen Sie das Mikrofon etwas näher an den Sprecher."),
-    ("Spanish", "Hoy vamos a revisar los detalles importantes paso a paso."),
-    ("Japanese", "今日は大事な点を先に説明します。"),
-    ("Korean", "오늘은 중요한 내용을 먼저 설명하겠습니다."),
-    ("Mandarin with Sichuan accent", "这个步骤很简单，但是顺序一定要弄清楚。"),
-    ("English-Mandarin code-switching", "Please check 这个位置 first, then we start recording."),
+    ('Mandarin Chinese', '今天先把重点讲清楚，剩下的细节我们稍后再补。'),
+    ('English', 'Please check the camera before we start recording.'),
+    ('Cantonese', '今日我哋先讲清楚重点，其他细节迟啲再补。'),
+    ('French', 'Bonjour, je vais expliquer le point principal avec des mots simples.'),
+    ('German', 'Bitte stellen Sie das Mikrofon etwas näher an den Sprecher.'),
+    ('Spanish', 'Hoy vamos a revisar los detalles importantes paso a paso.'),
+    ('Japanese', '今日は大事な点を先に説明します。'),
+    ('Korean', '오늘은 중요한 내용을 먼저 설명하겠습니다.'),
+    ('Mandarin with Sichuan accent', '这个步骤很简单，但是顺序一定要弄清楚。'),
+    ('English-Mandarin code-switching', 'Please check 这个位置 first, then we start recording.'),
 ]
-
 TI_PREFIX = "Use the provided reference image as the visual starting point. Preserve the main subject, outfit, key props, background layout, and overall composition from the image, then animate it according to the following request: "
 FREE_SPEECH = "__FREE_SCENE_SPEECH__"
 AT3_METRIC = "AT3_Contextual_Speech_Appropriateness"
@@ -149,7 +148,8 @@ def pick(seq, idx):
 def scene(idx):
     role, outfit, place, shot, prop, anchors, action = pick(SCENES, idx)
     place_article = "an" if place[:1].lower() in {"a", "e", "i", "o", "u"} else "a"
-    visual = f"a {role} wearing {outfit} in {place_article} {place}, framed as a {shot}, with a {prop} and visible anchors including {anchors}."
+    shot_article = "an" if shot[:1].lower() in {"a", "e", "i", "o", "u"} else "a"
+    visual = f"a {role} wearing {outfit} in {place_article} {place}, framed as {shot_article} {shot}, with a {prop} and visible anchors including {anchors}."
     return {"role": role, "outfit": outfit, "place": place, "shot": shot, "prop": prop, "anchors": anchors, "action": action, "visual": visual}
 
 
@@ -298,27 +298,27 @@ def body(metric, fam, sc, idx, lang):
     if metric == "AV2_Speaker_Attribution_Turn_Taking":
         if fam == "split_screen_dialogue":
             visual2 = f"a split-screen view of two visible speakers in a {sc['place']}: the left panel shows a {sc['role']}, and the right panel shows a colleague, with both mouths clearly visible and {sc['anchors']} as matching background cues."
-            ln = "Left speaker says: I am on the left side.; Right speaker says: I answer from the right side."
+            ln = "Left speaker says: \u6211\u5728\u5de6\u8fb9\u3002; Right speaker says: \u6211\u4ece\u53f3\u8fb9\u56de\u7b54\u3002" if lang == "zh" else "Left speaker says: I am on the left side.; Right speaker says: I answer from the right side."
             body2 = "The clip tests split-screen dialogue; only the panel of the active speaker should show mouth motion, and the voices should not swap sides."
         elif fam == "group_discussion_order":
             visual2 = f"three visible speakers seated in a {sc['place']}, with a {sc['role']} on the left, a colleague in the center, and another colleague on the right; all mouths are visible, with {sc['anchors']} in the background."
-            ln = "Left speaker says: First, I introduce the topic.; Center speaker says: Second, I add one detail.; Right speaker says: Third, I close the point."
+            ln = "Left speaker says: \u7b2c\u4e00\uff0c\u6211\u4ecb\u7ecd\u4e3b\u9898\u3002; Center speaker says: \u7b2c\u4e8c\uff0c\u6211\u8865\u5145\u4e00\u4e2a\u7ec6\u8282\u3002; Right speaker says: \u7b2c\u4e09\uff0c\u6211\u6765\u603b\u7ed3\u3002" if lang == "zh" else "Left speaker says: First, I introduce the topic.; Center speaker says: Second, I add one detail.; Right speaker says: Third, I close the point."
             body2 = "The clip tests group discussion order; the three short turns should follow left, center, then right without voice or mouth-motion confusion."
         elif fam == "silent_listener_control":
             visual2 = f"two visible speakers in a {sc['place']}, the left speaker a {sc['role']} and the right person a silent listener, framed so both faces are visible, with {sc['anchors']} in the background."
-            ln = "Left speaker says: I will explain this part while you listen.; Right listener remains silent."
+            ln = "Left speaker says: \u6211\u6765\u89e3\u91ca\u8fd9\u4e00\u90e8\u5206\uff0c\u4f60\u5148\u542c\u3002; Right listener remains silent." if lang == "zh" else "Left speaker says: I will explain this part while you listen.; Right listener remains silent."
             body2 = "The clip tests silent-listener control; the listener should not speak or move their mouth while the active speaker talks."
         elif fam == "offscreen_vs_visible_speaker":
             visual2 = f"one visible {sc['role']} in a {sc['place']} with a second person implied off camera; the visible person's mouth is clear, with {sc['anchors']} in the background."
-            ln = "Offscreen speaker says: Are you ready to begin?; Visible speaker says: Yes, I am ready now."
+            ln = "Offscreen speaker says: \u51c6\u5907\u597d\u4e86\u5417\uff1f; Visible speaker says: \u662f\u7684\uff0c\u73b0\u5728\u53ef\u4ee5\u5f00\u59cb\u3002" if lang == "zh" else "Offscreen speaker says: Are you ready to begin?; Visible speaker says: Yes, I am ready now."
             body2 = "The clip tests offscreen versus visible speaker attribution; the first voice should not be assigned to the visible person's mouth, while the visible speaker should answer afterward."
         elif fam == "interruption_and_pause":
             visual2 = f"two visible speakers in a {sc['place']}, the left speaker a {sc['role']} and the right speaker a colleague, framed so both mouths are visible, with {sc['anchors']} in the background."
-            ln = "Left speaker says: I think the next step is simple.; Right speaker says: Wait, let me add one detail.; Left speaker says: Go ahead."
+            ln = "Left speaker says: \u6211\u89c9\u5f97\u4e0b\u4e00\u6b65\u5f88\u7b80\u5355\u3002; Right speaker says: \u7b49\u7b49\uff0c\u6211\u8865\u5145\u4e00\u4e2a\u7ec6\u8282\u3002; Left speaker says: \u4f60\u8bf4\u5427\u3002" if lang == "zh" else "Left speaker says: I think the next step is simple.; Right speaker says: Wait, let me add one detail.; Left speaker says: Go ahead."
             body2 = "The clip tests interruption and pause; mouth motion and voices should follow the interruption order without both speakers talking at once."
         else:
             visual2 = f"two visible speakers in a {sc['place']}, the left speaker a {sc['role']} and the right speaker a colleague, framed so both mouths are visible, with {sc['anchors']} in the background."
-            ln = "Left speaker says: We start with the first point.; Right speaker says: Then I will answer."
+            ln = "Left speaker says: \u6211\u5148\u8bf4\u660e\u7b2c\u4e00\u70b9\u3002; Right speaker says: \u7136\u540e\u6211\u6765\u56de\u7b54\u3002" if lang == "zh" else "Left speaker says: We start with the first point.; Right speaker says: Then I will answer."
             body2 = "The clip tests two-person turn-taking; only the active speaker should move their mouth and the voice should belong to the correct visible person."
         return visual2, body2, ln, "two-person or multi-person dialogue with clear turn boundaries and no voice swapping", no_text(), txt
     if metric == "AV3_Action_Sync":
@@ -528,7 +528,7 @@ def body(metric, fam, sc, idx, lang):
         }[fam]
         if fam == "dense_multispeaker_event":
             visual = f"two visible speakers in a {sc['place']}, speaker A a {sc['role']} near the {sc['prop']} and speaker B a colleague, framed so both mouths and the text cue area are visible, with {sc['anchors']} in the background."
-            dense_line = "Speaker A says: I will introduce the task first.; Speaker B says: I will answer after the label appears."
+            dense_line = "Speaker A says: \u6211\u5148\u4ecb\u7ecd\u8fd9\u4e2a\u4efb\u52a1\u3002; Speaker B says: \u6807\u7b7e\u51fa\u73b0\u540e\u6211\u518d\u56de\u7b54\u3002" if lang == "zh" else "Speaker A says: I will introduce the task first.; Speaker B says: I will answer after the label appears."
         if fam not in {"dense_camera_audio_script", "dense_multispeaker_event"}:
             dense_line = FREE_SPEECH
         if fam == "dense_offscreen_reaction":
@@ -552,7 +552,8 @@ def core(metric, sample, idx):
     sc = scene(idx)
     sample["prompt_family"] = family_alias(metric, sample["prompt_family"])
     visual, b, ln, aud, tc, vt = body(metric, sample["prompt_family"], sc, idx, sample.get("language", "en"))
-    return {"visual": visual, "body": b, "line": ln, "audio": aud, "text_clause": tc, "visible_text": vt, "prompt": fmt({"visual": visual, "body": b, "line": ln, "audio": aud, "text_clause": tc})}
+    target_language = pick(LANGS, idx)[0] if metric == "AT2_Language_Intelligibility" else None
+    return {"visual": visual, "body": b, "line": ln, "audio": aud, "text_clause": tc, "visible_text": vt, "target_language": target_language, "prompt": fmt({"visual": visual, "body": b, "line": ln, "audio": aud, "text_clause": tc})}
 
 
 def image_prompt(c):
@@ -623,6 +624,8 @@ def ltx_prompt(c, mode):
 
 
 def write_fields(s, c, mode):
+    if c.get("target_language"):
+        s["language"] = c["target_language"]
     base = c["prompt"]
     if mode == "ti2v":
         s["prompt"] = TI_PREFIX + base
