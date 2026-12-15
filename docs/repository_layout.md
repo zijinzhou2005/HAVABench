@@ -9,7 +9,7 @@ This repository should keep benchmark logic reproducible while avoiding accident
 - `data/prompts/`: metric prompt JSON files. Each sample owns its prompt, tags, questions, and relative `video_path` / `image_path`.
 - `data/videos/<model_name>/`: generated videos for each tested model. This is output data and should not be tracked.
 - `outputs/`: temporary API responses, generated images, evaluation outputs, and dry-run metadata. This should not be tracked.
-- `agents/`: agent-side work notes, ledgers, one-off helper scripts, and ignored local scratch/API playground files.
+- `agents/` (ignored): local-only work notes, scratch scripts, and API playground files. Not part of the public repository.
 - `docs/`: durable project documentation intended for users or future collaborators.
 
 ## Tracking Policy

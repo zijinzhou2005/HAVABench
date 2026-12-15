@@ -5,7 +5,7 @@ fi
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PYTHON_BIN="${PYTHON:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/mova/bin/python}"
+PYTHON_BIN="${PYTHON:-python3}"
 
 # Edit this block for normal use. You can also run: bash generate_video_sglang_mova.sh A2
 TARGET="${TARGET:-A1}"
@@ -14,9 +14,9 @@ if [[ "${1:-}" =~ ^[A-Z]+[0-9]+$ ]]; then
   shift
 fi
 
-export MOVA_ROOT="${MOVA_ROOT:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/MOVA}"
-export SGLANG_BIN="${SGLANG_BIN:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/mova/bin/sglang}"
-export MODEL_PATH="${MODEL_PATH:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/checkpoints/MOVA-720p}"
+export MOVA_ROOT="${MOVA_ROOT:-$ROOT/videogen/MOVA}"
+export SGLANG_BIN="${SGLANG_BIN:-sglang}"
+export MODEL_PATH="${MODEL_PATH:-$ROOT/checkpoints/MOVA-720p}"
 
 TARGET_GROUP="${TARGET%%[0-9]*}"
 PROMPT_JSON="${PROMPT_JSON:-}"

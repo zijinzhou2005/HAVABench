@@ -1,16 +1,20 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import platform
 import sys
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
 from eval_lib.common import (
     DEFAULT_EXPERT_CACHE_DIR,
+    DEFAULT_IMAGE_ROOT,
     DEFAULT_MLLM_MODEL,
     DEFAULT_OUTPUT_ROOT,
     DEFAULT_PROMPT_ROOT,
@@ -25,6 +29,7 @@ from eval_lib.common import (
     save_json,
 )
 from eval_lib.discovery import PromptSpec, discover_prompt_specs, load_samples, resolve_selected_specs
+from eval_lib.expert_evidence import build_expert_observation_bundle
 from eval_lib.expert_registry import build_expert_registry, run_registered_experts
 from eval_lib.experts.insightface_runtime import build_default_insightface_runtime
 from eval_lib.mllm_qwen import QwenOmniClient, QwenOmniConfig, run_qwen3_omni
@@ -52,6 +57,12 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         type=Path,
         default=DEFAULT_VIDEO_ROOT,
         help="Directory that contains evaluated video model folders. Default: data/videos",
+    )
+    parser.add_argument(
+        "--image-root",
+        type=Path,
+        default=DEFAULT_IMAGE_ROOT,
+        help="Directory that contains generated reference images. Default: data/image",
     )
     parser.add_argument(
         "--video-dir",
@@ -118,11 +129,12 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
     )
     parser.add_argument(
         "--mllm-api-format",
-        choices=("openai_chat", "judge_http"),
+        choices=("openai_chat", "gemini_native", "judge_http"),
         default=os.getenv("MLLM_API_FORMAT", os.getenv("QWEN_API_FORMAT", "openai_chat")),
         help=(
             "MLLM API format. Use openai_chat for vLLM/OpenAI-compatible "
-            "/v1/chat/completions, or judge_http for the legacy HAVABench /judge wrapper. "
+            "/v1/chat/completions, gemini_native for Gemini generateContent with inlineData, "
+            "or judge_http for the legacy HAVABench /judge wrapper. "
             "Default: $MLLM_API_FORMAT, $QWEN_API_FORMAT, or openai_chat"
         ),
     )
@@ -131,7 +143,8 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         default=os.getenv("MLLM_ENDPOINT_PATH", os.getenv("QWEN_ENDPOINT_PATH")),
         help=(
             "Endpoint path under --mllm-base-url. Default: /v1/chat/completions "
-            "for openai_chat, /judge for judge_http."
+            "for openai_chat, /v1beta/models/{model}:generateContent for gemini_native, "
+            "or /judge for judge_http."
         ),
     )
     parser.add_argument(
@@ -159,12 +172,62 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         help="Number of video frames requested from vLLM for video_url inputs. Default: 32",
     )
     parser.add_argument(
+        "--mllm-audio-as-image-url",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "Send audio data URLs in an image_url content block for compatible relays. "
+            "Keep disabled for native Qwen/vLLM audio_url inputs. Default: disabled"
+        ),
+    )
+    parser.add_argument(
+        "--mllm-chat-template-kwargs",
+        default=os.getenv("MLLM_CHAT_TEMPLATE_KWARGS", os.getenv("QWEN_CHAT_TEMPLATE_KWARGS")),
+        help=(
+            "Optional JSON object passed as chat_template_kwargs to OpenAI-compatible vLLM. "
+            "For Qwen3 thinking models, use '{\"enable_thinking\": false}' to request "
+            "non-thinking output. Default: $MLLM_CHAT_TEMPLATE_KWARGS or $QWEN_CHAT_TEMPLATE_KWARGS"
+        ),
+    )
+    parser.add_argument(
+        "--mllm-retry-unparsed",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "Retry one MLLM request if any question is missing/unparsed or the request errors. "
+            "Default: disabled"
+        ),
+    )
+    parser.add_argument(
+        "--mllm-retry-chat-template-kwargs",
+        default=os.getenv("MLLM_RETRY_CHAT_TEMPLATE_KWARGS", '{"enable_thinking": false}'),
+        help=(
+            "JSON chat_template_kwargs used only for --mllm-retry-unparsed fallback requests. "
+            "Default disables Qwen thinking: '{\"enable_thinking\": false}'"
+        ),
+    )
+    parser.add_argument(
+        "--mllm-retry-max-tokens",
+        type=int,
+        default=int(os.getenv("MLLM_RETRY_MAX_TOKENS", "1024")),
+        help="Max tokens for --mllm-retry-unparsed fallback requests. Default: 1024",
+    )
+    parser.add_argument(
         "--mllm-workers",
         type=int,
         default=int(os.getenv("MLLM_WORKERS", os.getenv("QWEN_WORKERS", "0"))),
         help=(
             "Concurrent MLLM requests. 0 means one worker per configured endpoint. "
             "Default: $MLLM_WORKERS, $QWEN_WORKERS, or 0"
+        ),
+    )
+    parser.add_argument(
+        "--mllm-expert-evidence-mode",
+        choices=("none", "observations"),
+        default="none",
+        help=(
+            "Optionally provide score-free specialist observations to the MLLM after "
+            "the expert stage. Requires --run-expert and --run-mllm. Default: none"
         ),
     )
     parser.add_argument(
@@ -189,6 +252,149 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         type=Path,
         default=Path(os.getenv("HAVA_EXPERT_CACHE_DIR", str(DEFAULT_EXPERT_CACHE_DIR))),
         help="Local directory for local expert repos and weights. Default: models/expert_model",
+    )
+    parser.add_argument(
+        "--run-nisqa",
+        action=argparse.BooleanOptionalAction,
+        default=os.getenv("HAVA_RUN_NISQA", "0") == "1",
+        help=(
+            "Run optional NISQA and NISQA-TTS A1 audio experts in addition to DNSMOS. "
+            "Default: disabled unless HAVA_RUN_NISQA=1"
+        ),
+    )
+    parser.add_argument(
+        "--nisqa-python-bin",
+        default=os.getenv("NISQA_PYTHON_BIN", sys.executable),
+        help="Python executable for NISQA run_predict.py. Default: current Python or $NISQA_PYTHON_BIN",
+    )
+    parser.add_argument(
+        "--nisqa-repo-dir",
+        type=Path,
+        default=Path(os.getenv("NISQA_REPO_DIR")) if os.getenv("NISQA_REPO_DIR") else None,
+        help=(
+            "Local NISQA repo directory containing run_predict.py. If unset and "
+            "--auto-download-experts is enabled, cached/downloaded assets under "
+            "--expert-asset-dir are used."
+        ),
+    )
+    parser.add_argument(
+        "--nisqa-quality-model",
+        type=Path,
+        default=Path(os.getenv("NISQA_MODEL_PATH")) if os.getenv("NISQA_MODEL_PATH") else None,
+        help="Path to NISQA quality model weights, typically weights/nisqa.tar.",
+    )
+    parser.add_argument(
+        "--nisqa-tts-model",
+        type=Path,
+        default=Path(os.getenv("NISQA_TTS_MODEL_PATH")) if os.getenv("NISQA_TTS_MODEL_PATH") else None,
+        help="Path to NISQA-TTS model weights, typically weights/nisqa_tts.tar.",
+    )
+    parser.add_argument(
+        "--nisqa-repo-ref",
+        default=os.getenv("NISQA_REPO_REF", "master"),
+        help="NISQA GitHub ref used when auto-downloading assets. Default: master",
+    )
+    parser.add_argument(
+        "--nisqa-batch-size",
+        type=int,
+        default=int(os.getenv("NISQA_BATCH_SIZE", "1")),
+        help="Batch size passed to NISQA run_predict.py. Default: 1",
+    )
+    parser.add_argument(
+        "--nisqa-num-workers",
+        type=int,
+        default=int(os.getenv("NISQA_NUM_WORKERS", "0")),
+        help="Worker count passed to NISQA run_predict.py. Default: 0",
+    )
+    parser.add_argument(
+        "--run-whisper-asr",
+        action=argparse.BooleanOptionalAction,
+        default=os.getenv("HAVA_RUN_WHISPER_ASR", "1") != "0",
+        help=(
+            "Run registered Whisper ASR auxiliary experts such as AT2 language "
+            "intelligibility. Default: enabled unless HAVA_RUN_WHISPER_ASR=0"
+        ),
+    )
+    parser.add_argument(
+        "--whisper-bin",
+        default=os.getenv("WHISPER_BIN"),
+        help="Whisper CLI executable for ASR experts. Default: $WHISPER_BIN or PATH lookup.",
+    )
+    parser.add_argument(
+        "--whisper-model",
+        default=os.getenv("WHISPER_MODEL", "tiny"),
+        help="Whisper model name for ASR experts. Default: tiny.",
+    )
+    parser.add_argument(
+        "--whisper-model-dir",
+        type=Path,
+        default=Path(os.getenv("WHISPER_MODEL_DIR")) if os.getenv("WHISPER_MODEL_DIR") else None,
+        help="Whisper model cache directory. Default: <expert-asset-dir>/whisper.",
+    )
+    parser.add_argument(
+        "--whisper-device",
+        default=os.getenv("WHISPER_DEVICE", "cpu"),
+        help="Whisper device for ASR experts. Default: cpu.",
+    )
+    parser.add_argument(
+        "--whisper-overwrite",
+        action=argparse.BooleanOptionalAction,
+        default=os.getenv("WHISPER_OVERWRITE", "0") == "1",
+        help="Overwrite cached Whisper ASR JSON outputs. Default: disabled.",
+    )
+    parser.add_argument(
+        "--whisper-timeout-sec",
+        type=int,
+        default=int(os.getenv("WHISPER_TIMEOUT_SEC", "300")),
+        help="Per-sample Whisper CLI timeout in seconds. Default: 300.",
+    )
+    parser.add_argument(
+        "--a2-timbre-sample-rate",
+        type=int,
+        default=int(os.getenv("A2_TIMBRE_SAMPLE_RATE", "16000")),
+        help="Sample rate used by the A2 acoustic timbre proxy. Default: 16000.",
+    )
+    parser.add_argument(
+        "--a2-timbre-max-duration-sec",
+        type=float,
+        default=float(os.getenv("A2_TIMBRE_MAX_DURATION_SEC", "20")),
+        help="Maximum audio duration analyzed by the A2 acoustic timbre proxy. Default: 20 seconds.",
+    )
+    parser.add_argument(
+        "--a2-timbre-hop-length",
+        type=int,
+        default=int(os.getenv("A2_TIMBRE_HOP_LENGTH", "256")),
+        help="STFT/onset hop length used by the A2 acoustic timbre proxy. Default: 256.",
+    )
+    parser.add_argument(
+        "--a2-clap-model-dir",
+        type=Path,
+        default=Path(os.getenv("A2_CLAP_MODEL_DIR", "")) if os.getenv("A2_CLAP_MODEL_DIR") else None,
+        help="Local HuggingFace-compatible CLAP/AudioCLAP model directory for A2 semantic timbre scoring. Default: <expert-asset-dir>/a2_clap.",
+    )
+    parser.add_argument(
+        "--a2-clap-device",
+        default=os.getenv("A2_CLAP_DEVICE", "cpu"),
+        help="Device for A2 semantic CLAP scoring. Default: cpu.",
+    )
+    parser.add_argument(
+        "--a2-clap-sample-rate",
+        type=int,
+        default=int(os.getenv("A2_CLAP_SAMPLE_RATE", "48000")),
+        help="Sample rate used by the A2 semantic CLAP expert. Default: 48000.",
+    )
+    parser.add_argument(
+        "--a2-clap-max-duration-sec",
+        type=float,
+        default=float(os.getenv("A2_CLAP_MAX_DURATION_SEC", "20")),
+        help="Maximum audio duration analyzed by the A2 semantic CLAP expert. Default: 20 seconds.",
+    )
+    parser.add_argument(
+        "--no-run-a2-clap",
+        dest="run_a2_clap",
+        action="store_false",
+        default=os.getenv("RUN_A2_CLAP", "1") not in {"0", "false", "False"},
+        help="Disable the optional A2 semantic CLAP expert even if A2 is evaluated.",
     )
     parser.add_argument(
         "--insightface-model-pack",
@@ -220,78 +426,436 @@ def build_parser(prompt_root: Path, prompt_specs: list[PromptSpec]) -> argparse.
         help="Minimum valid tracked face frames required to score V1_Visual_Temporal_Consistency. Default: 3",
     )
     parser.add_argument(
-        "--asr-model",
-        default=os.getenv("HAVA_ASR_MODEL", "small"),
-        help="OpenAI Whisper model used by ASR expert diagnostics. Default: small",
-    )
-    parser.add_argument(
-        "--asr-device",
-        default=os.getenv("HAVA_ASR_DEVICE", "cuda"),
-        help="Device for ASR expert diagnostics. Use cuda or cpu. Default: cuda",
-    )
-    parser.add_argument(
-        "--asr-fp16",
-        action=argparse.BooleanOptionalAction,
-        default=os.getenv("HAVA_ASR_FP16", "1") != "0",
-        help="Use fp16 for Whisper ASR when supported. Default: enabled",
-    )
-    parser.add_argument(
-        "--run-nisqa",
-        action=argparse.BooleanOptionalAction,
-        default=os.getenv("HAVA_RUN_NISQA", "0") == "1",
-        help="Also run NISQA/NISQA-TTS for A1 when assets are available. Default: disabled",
-    )
-    parser.add_argument(
-        "--nisqa-python-bin",
-        default=os.getenv("NISQA_PYTHON_BIN", sys.executable),
-        help="Python binary used to execute NISQA run_predict.py. Default: current Python",
-    )
-    parser.add_argument(
-        "--nisqa-repo-dir",
-        type=Path,
-        default=Path(os.getenv("NISQA_REPO_DIR", "")) if os.getenv("NISQA_REPO_DIR") else None,
-        help="Local NISQA repo directory. If omitted and --run-nisqa is enabled, auto-download may be used.",
-    )
-    parser.add_argument(
-        "--nisqa-quality-model-path",
-        type=Path,
-        default=Path(os.getenv("NISQA_QUALITY_MODEL_PATH", "")) if os.getenv("NISQA_QUALITY_MODEL_PATH") else None,
-        help="Path to NISQA quality model, usually weights/nisqa.tar.",
-    )
-    parser.add_argument(
-        "--nisqa-tts-model-path",
-        type=Path,
-        default=Path(os.getenv("NISQA_TTS_MODEL_PATH", "")) if os.getenv("NISQA_TTS_MODEL_PATH") else None,
-        help="Path to NISQA-TTS model, usually weights/nisqa_tts.tar.",
-    )
-    parser.add_argument(
-        "--nisqa-auto-download",
-        action=argparse.BooleanOptionalAction,
-        default=os.getenv("NISQA_AUTO_DOWNLOAD", "1") != "0",
-        help="Auto-download NISQA repo/weights when --run-nisqa is enabled. Default: enabled",
-    )
-    parser.add_argument(
-        "--ocr-lang",
-        default=os.getenv("HAVA_OCR_LANG", "ch"),
-        help="PaddleOCR language pack for visible-text diagnostics. Default: ch",
-    )
-    parser.add_argument(
-        "--ocr-gpu",
-        action=argparse.BooleanOptionalAction,
-        default=os.getenv("HAVA_OCR_GPU", "1") != "0",
-        help="Use GPU for PaddleOCR when available. Default: enabled",
-    )
-    parser.add_argument(
-        "--ocr-max-frames",
+        "--v2-lowlevel-sample-frames",
         type=int,
-        default=int(os.getenv("HAVA_OCR_MAX_FRAMES", "12")),
-        help="Maximum sampled frames per video for OCR. Default: 12",
+        default=int(os.getenv("V2_LOWLEVEL_SAMPLE_FRAMES", "32")),
+        help="Sampled frames for V2 low-level visual artifact proxy. Default: 32",
     )
     parser.add_argument(
-        "--ocr-min-confidence",
+        "--v2-lowlevel-resize-width",
+        type=int,
+        default=int(os.getenv("V2_LOWLEVEL_RESIZE_WIDTH", "256")),
+        help="Resize sampled frames to this width for V2 low-level visual proxy. Default: 256",
+    )
+    parser.add_argument(
+        "--vt2-motion-sample-frames",
+        type=int,
+        default=int(os.getenv("VT2_MOTION_SAMPLE_FRAMES", "32")),
+        help="Sampled frames for VT2 low-level scene-motion proxy. Default: 32",
+    )
+    parser.add_argument(
+        "--vt2-motion-resize-width",
+        type=int,
+        default=int(os.getenv("VT2_MOTION_RESIZE_WIDTH", "256")),
+        help="Resize sampled frames/reference image to this width for VT2 scene-motion proxy. Default: 256",
+    )
+    parser.add_argument(
+        "--v3-motion-sample-frames",
+        type=int,
+        default=int(os.getenv("V3_MOTION_SAMPLE_FRAMES", "48")),
+        help="Sampled frames for V3 low-level motion-continuity proxy. Default: 48",
+    )
+    parser.add_argument(
+        "--v3-motion-resize-width",
+        type=int,
+        default=int(os.getenv("V3_MOTION_RESIZE_WIDTH", "256")),
+        help="Resize sampled frames to this width for V3 motion-continuity proxy. Default: 256",
+    )
+    parser.add_argument(
+        "--avt5-ui-sample-frames",
+        type=int,
+        default=int(os.getenv("AVT5_UI_SAMPLE_FRAMES", "32")),
+        help="Sampled frames for AVT5 low-level UI-layout proxy. Default: 32",
+    )
+    parser.add_argument(
+        "--no-run-avt5-ui-layout-proxy",
+        dest="run_avt5_ui_layout_proxy",
+        action="store_false",
+        default=os.getenv("RUN_AVT5_UI_LAYOUT_PROXY", "1") not in {"0", "false", "False"},
+        help="Disable the AVT5 low-level UI-layout proxy even if AVT5 is evaluated.",
+    )
+    parser.add_argument(
+        "--avt5-ui-resize-width",
+        type=int,
+        default=int(os.getenv("AVT5_UI_RESIZE_WIDTH", "320")),
+        help="Resize sampled frames to this width for AVT5 low-level UI-layout proxy. Default: 320",
+    )
+    parser.add_argument(
+        "--avt5-ui-semantic-external-command",
+        default=os.getenv("AVT5_UI_SEMANTIC_EXTERNAL_COMMAND", ""),
+        help=(
+            "External local AVT5 semantic UI parser command. It may use placeholders such as "
+            "{video}, {audio}, {image}, {sample_json}, and {model_dir}; stdout must contain JSON with a numeric score."
+        ),
+    )
+    parser.add_argument(
+        "--avt5-ui-semantic-external-model-dir",
+        type=Path,
+        default=Path(os.getenv("AVT5_UI_SEMANTIC_EXTERNAL_MODEL_DIR", "")) if os.getenv("AVT5_UI_SEMANTIC_EXTERNAL_MODEL_DIR") else None,
+        help="Local UI/layout parser model directory for AVT5 external semantic scorer. Default: <expert-asset-dir>/avt5_ui_semantic.",
+    )
+    parser.add_argument(
+        "--avt5-ui-semantic-external-score-field",
+        default=os.getenv("AVT5_UI_SEMANTIC_EXTERNAL_SCORE_FIELD", ""),
+        help="Optional dotted JSON field to read from the external AVT5 semantic UI scorer output. Default: auto-detect common score fields.",
+    )
+    parser.add_argument(
+        "--avt5-ui-semantic-external-timeout-sec",
+        type=int,
+        default=int(os.getenv("AVT5_UI_SEMANTIC_EXTERNAL_TIMEOUT_SEC", "300")),
+        help="Per-sample timeout for the AVT5 external semantic UI scorer. Default: 300.",
+    )
+    parser.add_argument(
+        "--avt5-ui-semantic-external-cwd",
+        type=Path,
+        default=Path(os.getenv("AVT5_UI_SEMANTIC_EXTERNAL_CWD", "")) if os.getenv("AVT5_UI_SEMANTIC_EXTERNAL_CWD") else None,
+        help="Optional working directory for the AVT5 external semantic UI scorer.",
+    )
+    parser.add_argument(
+        "--no-avt5-ui-semantic-external-require-model-dir",
+        dest="avt5_ui_semantic_external_require_model_dir",
+        action="store_false",
+        default=os.getenv("AVT5_UI_SEMANTIC_EXTERNAL_REQUIRE_MODEL_DIR", "1") not in {"0", "false", "False"},
+        help="Allow the AVT5 external semantic UI command to run without an existing model directory.",
+    )
+    parser.add_argument(
+        "--no-run-avt5-ui-semantic-external",
+        dest="run_avt5_ui_semantic_external",
+        action="store_false",
+        default=os.getenv("RUN_AVT5_UI_SEMANTIC_EXTERNAL", "1") not in {"0", "false", "False"},
+        help="Disable the optional AVT5 external semantic UI expert even if AVT5 is evaluated.",
+    )
+    parser.add_argument(
+        "--visible-text-ocr-engine",
+        default=os.getenv("VISIBLE_TEXT_OCR_ENGINE", "auto"),
+        help=(
+            "OCR engine for AVT1/AVT5 exact visible-text expert. "
+            "Supported: auto, tesseract, pytesseract, easyocr, paddleocr. Default: auto"
+        ),
+    )
+    parser.add_argument(
+        "--no-run-visible-text-ocr",
+        dest="run_visible_text_ocr",
+        action="store_false",
+        default=os.getenv("RUN_VISIBLE_TEXT_OCR", "1") not in {"0", "false", "False"},
+        help="Disable the AVT visible-text OCR expert even if AVT1/AVT5 is evaluated.",
+    )
+    parser.add_argument(
+        "--visible-text-ocr-bin",
+        default=os.getenv("VISIBLE_TEXT_OCR_BIN"),
+        help=(
+            "Path/name of tesseract binary for AVT1/AVT5 exact visible-text expert. "
+            "Used by tesseract and pytesseract. Default: auto-detect tesseract"
+        ),
+    )
+    parser.add_argument(
+        "--visible-text-ocr-langs",
+        default=os.getenv("VISIBLE_TEXT_OCR_LANGS", "eng+chi_sim"),
+        help="Tesseract language list for AVT1/AVT5 exact visible-text expert. Default: eng+chi_sim",
+    )
+    parser.add_argument(
+        "--visible-text-ocr-psm",
+        default=os.getenv("VISIBLE_TEXT_OCR_PSM", "6"),
+        help="Tesseract page segmentation mode for AVT1/AVT5 exact visible-text expert. Default: 6",
+    )
+    parser.add_argument(
+        "--visible-text-ocr-sample-frames",
+        type=int,
+        default=int(os.getenv("VISIBLE_TEXT_OCR_SAMPLE_FRAMES", "16")),
+        help="Sampled frames for AVT1/AVT5 exact visible-text OCR expert. Default: 16",
+    )
+    parser.add_argument(
+        "--visible-text-ocr-resize-width",
+        type=int,
+        default=int(os.getenv("VISIBLE_TEXT_OCR_RESIZE_WIDTH", "960")),
+        help="Resize sampled frames to this width for AVT1/AVT5 exact visible-text OCR expert. Default: 960",
+    )
+    parser.add_argument(
+        "--visible-text-ocr-timeout-sec",
+        type=int,
+        default=int(os.getenv("VISIBLE_TEXT_OCR_TIMEOUT_SEC", "20")),
+        help="Per-frame OCR timeout for AVT1/AVT5 exact visible-text expert. Default: 20",
+    )
+    parser.add_argument(
+        "--av1-lipsync-sample-frames",
+        type=int,
+        default=int(os.getenv("AV1_LIPSYNC_SAMPLE_FRAMES", "48")),
+        help="Sampled frames for AV1 audio-mouth lip-sync proxy. Default: 48",
+    )
+    parser.add_argument(
+        "--av1-lipsync-resize-width",
+        type=int,
+        default=int(os.getenv("AV1_LIPSYNC_RESIZE_WIDTH", "320")),
+        help="Resize sampled frames to this width for AV1 lip-sync proxy. Default: 320",
+    )
+    parser.add_argument(
+        "--av1-lipsync-audio-window-sec",
         type=float,
-        default=float(os.getenv("HAVA_OCR_MIN_CONF", "0.35")),
-        help="Minimum OCR confidence kept for text matching. Default: 0.35",
+        default=float(os.getenv("AV1_LIPSYNC_AUDIO_WINDOW_SEC", "0.12")),
+        help="Audio RMS window in seconds for AV1 lip-sync proxy. Default: 0.12",
+    )
+    parser.add_argument(
+        "--av1-lipsync-max-lag-sec",
+        type=float,
+        default=float(os.getenv("AV1_LIPSYNC_MAX_LAG_SEC", "0.45")),
+        help="Maximum audio-mouth lag searched by AV1 lip-sync proxy. Default: 0.45",
+    )
+    parser.add_argument(
+        "--av1-lipsync-external-command",
+        default=os.getenv("AV1_LIPSYNC_EXTERNAL_COMMAND", ""),
+        help=(
+            "External local AV1 lip-sync scorer command. It may use placeholders such as "
+            "{video}, {audio}, {sample_json}, and {model_dir}; stdout must contain JSON with a numeric score."
+        ),
+    )
+    parser.add_argument(
+        "--av1-lipsync-external-model-dir",
+        type=Path,
+        default=Path(os.getenv("AV1_LIPSYNC_EXTERNAL_MODEL_DIR", "")) if os.getenv("AV1_LIPSYNC_EXTERNAL_MODEL_DIR") else None,
+        help="Local SyncNet/TalkNet/AV-HuBERT-style model directory for AV1 external scorer. Default: <expert-asset-dir>/av1_lipsync.",
+    )
+    parser.add_argument(
+        "--av1-lipsync-external-score-field",
+        default=os.getenv("AV1_LIPSYNC_EXTERNAL_SCORE_FIELD", ""),
+        help="Optional dotted JSON field to read from the external AV1 scorer output. Default: auto-detect common score fields.",
+    )
+    parser.add_argument(
+        "--av1-lipsync-external-timeout-sec",
+        type=int,
+        default=int(os.getenv("AV1_LIPSYNC_EXTERNAL_TIMEOUT_SEC", "300")),
+        help="Per-sample timeout for the AV1 external lip-sync scorer. Default: 300.",
+    )
+    parser.add_argument(
+        "--av1-lipsync-external-cwd",
+        type=Path,
+        default=Path(os.getenv("AV1_LIPSYNC_EXTERNAL_CWD", "")) if os.getenv("AV1_LIPSYNC_EXTERNAL_CWD") else None,
+        help="Optional working directory for the AV1 external lip-sync scorer.",
+    )
+    parser.add_argument(
+        "--no-av1-lipsync-external-require-model-dir",
+        dest="av1_lipsync_external_require_model_dir",
+        action="store_false",
+        default=os.getenv("AV1_LIPSYNC_EXTERNAL_REQUIRE_MODEL_DIR", "1") not in {"0", "false", "False"},
+        help="Allow the AV1 external command to run without an existing model directory.",
+    )
+    parser.add_argument(
+        "--no-run-av1-lipsync-external",
+        dest="run_av1_lipsync_external",
+        action="store_false",
+        default=os.getenv("RUN_AV1_LIPSYNC_EXTERNAL", "1") not in {"0", "false", "False"},
+        help="Disable the optional AV1 external lip-sync expert even if AV1 is evaluated.",
+    )
+    parser.add_argument(
+        "--av2-active-sample-frames",
+        type=int,
+        default=int(os.getenv("AV2_ACTIVE_SAMPLE_FRAMES", "48")),
+        help="Sampled frames for AV2 active-speaker gross proxy. Default: 48",
+    )
+    parser.add_argument(
+        "--no-run-av2-active-speaker-proxy",
+        dest="run_av2_active_speaker_proxy",
+        action="store_false",
+        default=os.getenv("RUN_AV2_ACTIVE_SPEAKER_PROXY", "1") not in {"0", "false", "False"},
+        help="Disable the AV2 active-speaker proxy even if AV2 is evaluated.",
+    )
+    parser.add_argument(
+        "--av2-active-resize-width",
+        type=int,
+        default=int(os.getenv("AV2_ACTIVE_RESIZE_WIDTH", "320")),
+        help="Resize sampled frames to this width for AV2 active-speaker proxy. Default: 320",
+    )
+    parser.add_argument(
+        "--av2-active-audio-window-sec",
+        type=float,
+        default=float(os.getenv("AV2_ACTIVE_AUDIO_WINDOW_SEC", "0.12")),
+        help="Audio RMS window in seconds for AV2 active-speaker proxy. Default: 0.12",
+    )
+    parser.add_argument(
+        "--av2-active-max-faces",
+        type=int,
+        default=int(os.getenv("AV2_ACTIVE_MAX_FACES", "4")),
+        help="Maximum visible faces tracked by AV2 active-speaker proxy. Default: 4",
+    )
+    parser.add_argument(
+        "--av2-active-speaker-external-command",
+        default=os.getenv("AV2_ACTIVE_SPEAKER_EXTERNAL_COMMAND", ""),
+        help=(
+            "External local AV2 active-speaker localization scorer command. It may use placeholders such as "
+            "{video}, {audio}, {sample_json}, and {model_dir}; stdout must contain JSON with a numeric score."
+        ),
+    )
+    parser.add_argument(
+        "--av2-active-speaker-external-model-dir",
+        type=Path,
+        default=Path(os.getenv("AV2_ACTIVE_SPEAKER_EXTERNAL_MODEL_DIR", "")) if os.getenv("AV2_ACTIVE_SPEAKER_EXTERNAL_MODEL_DIR") else None,
+        help="Local TalkNet/AVA-active-speaker/ASD-style model directory for AV2 external active-speaker scorer. Default: <expert-asset-dir>/av2_active_speaker.",
+    )
+    parser.add_argument(
+        "--av2-active-speaker-external-score-field",
+        default=os.getenv("AV2_ACTIVE_SPEAKER_EXTERNAL_SCORE_FIELD", ""),
+        help="Optional dotted JSON field to read from the external AV2 active-speaker scorer output. Default: auto-detect common score fields.",
+    )
+    parser.add_argument(
+        "--av2-active-speaker-external-timeout-sec",
+        type=int,
+        default=int(os.getenv("AV2_ACTIVE_SPEAKER_EXTERNAL_TIMEOUT_SEC", "300")),
+        help="Per-sample timeout for the AV2 external active-speaker scorer. Default: 300.",
+    )
+    parser.add_argument(
+        "--av2-active-speaker-external-cwd",
+        type=Path,
+        default=Path(os.getenv("AV2_ACTIVE_SPEAKER_EXTERNAL_CWD", "")) if os.getenv("AV2_ACTIVE_SPEAKER_EXTERNAL_CWD") else None,
+        help="Optional working directory for the AV2 external active-speaker scorer.",
+    )
+    parser.add_argument(
+        "--no-av2-active-speaker-external-require-model-dir",
+        dest="av2_active_speaker_external_require_model_dir",
+        action="store_false",
+        default=os.getenv("AV2_ACTIVE_SPEAKER_EXTERNAL_REQUIRE_MODEL_DIR", "1") not in {"0", "false", "False"},
+        help="Allow the AV2 external active-speaker command to run without an existing model directory.",
+    )
+    parser.add_argument(
+        "--no-run-av2-active-speaker-external",
+        dest="run_av2_active_speaker_external",
+        action="store_false",
+        default=os.getenv("RUN_AV2_ACTIVE_SPEAKER_EXTERNAL", "1") not in {"0", "false", "False"},
+        help="Disable the optional AV2 external active-speaker localization expert even if AV2 is evaluated.",
+    )
+    parser.add_argument(
+        "--av2-diarization-pipeline-dir",
+        type=Path,
+        default=Path(os.getenv("AV2_DIARIZATION_PIPELINE_DIR", "")) if os.getenv("AV2_DIARIZATION_PIPELINE_DIR") else None,
+        help="Local pyannote-compatible diarization pipeline directory for AV2 optional diarization. Default: <expert-asset-dir>/av2_diarization.",
+    )
+    parser.add_argument(
+        "--av2-diarization-device",
+        default=os.getenv("AV2_DIARIZATION_DEVICE", "cpu"),
+        help="Device for AV2 optional diarization. Default: cpu.",
+    )
+    parser.add_argument(
+        "--av2-diarization-min-speakers",
+        type=int,
+        default=int(os.getenv("AV2_DIARIZATION_MIN_SPEAKERS", "1")),
+        help="Minimum speakers passed to the AV2 diarization pipeline. Default: 1.",
+    )
+    parser.add_argument(
+        "--av2-diarization-max-speakers",
+        type=int,
+        default=int(os.getenv("AV2_DIARIZATION_MAX_SPEAKERS", "4")),
+        help="Maximum speakers passed to the AV2 diarization pipeline. Default: 4.",
+    )
+    parser.add_argument(
+        "--no-run-av2-diarization",
+        dest="run_av2_diarization",
+        action="store_false",
+        default=os.getenv("RUN_AV2_DIARIZATION", "1") not in {"0", "false", "False"},
+        help="Disable the optional AV2 diarization expert even if AV2 is evaluated.",
+    )
+    parser.add_argument(
+        "--av2-voice-binding-external-command",
+        default=os.getenv("AV2_VOICE_BINDING_EXTERNAL_COMMAND", ""),
+        help=(
+            "External local AV2 voice-person binding scorer command. It may use placeholders such as "
+            "{video}, {audio}, {sample_json}, and {model_dir}; stdout must contain JSON with a numeric score."
+        ),
+    )
+    parser.add_argument(
+        "--av2-voice-binding-external-model-dir",
+        type=Path,
+        default=Path(os.getenv("AV2_VOICE_BINDING_EXTERNAL_MODEL_DIR", "")) if os.getenv("AV2_VOICE_BINDING_EXTERNAL_MODEL_DIR") else None,
+        help="Local speaker/face/active-speaker binding model directory for AV2 external scorer. Default: <expert-asset-dir>/av2_voice_binding.",
+    )
+    parser.add_argument(
+        "--av2-voice-binding-external-score-field",
+        default=os.getenv("AV2_VOICE_BINDING_EXTERNAL_SCORE_FIELD", ""),
+        help="Optional dotted JSON field to read from the external AV2 voice-binding scorer output. Default: auto-detect common score fields.",
+    )
+    parser.add_argument(
+        "--av2-voice-binding-external-timeout-sec",
+        type=int,
+        default=int(os.getenv("AV2_VOICE_BINDING_EXTERNAL_TIMEOUT_SEC", "300")),
+        help="Per-sample timeout for the AV2 external voice-binding scorer. Default: 300.",
+    )
+    parser.add_argument(
+        "--av2-voice-binding-external-cwd",
+        type=Path,
+        default=Path(os.getenv("AV2_VOICE_BINDING_EXTERNAL_CWD", "")) if os.getenv("AV2_VOICE_BINDING_EXTERNAL_CWD") else None,
+        help="Optional working directory for the AV2 external voice-binding scorer.",
+    )
+    parser.add_argument(
+        "--no-av2-voice-binding-external-require-model-dir",
+        dest="av2_voice_binding_external_require_model_dir",
+        action="store_false",
+        default=os.getenv("AV2_VOICE_BINDING_EXTERNAL_REQUIRE_MODEL_DIR", "1") not in {"0", "false", "False"},
+        help="Allow the AV2 external command to run without an existing model directory.",
+    )
+    parser.add_argument(
+        "--no-run-av2-voice-binding-external",
+        dest="run_av2_voice_binding_external",
+        action="store_false",
+        default=os.getenv("RUN_AV2_VOICE_BINDING_EXTERNAL", "1") not in {"0", "false", "False"},
+        help="Disable the optional AV2 external voice-person binding expert even if AV2 is evaluated.",
+    )
+    parser.add_argument(
+        "--av3-action-sample-frames",
+        type=int,
+        default=int(os.getenv("AV3_ACTION_SAMPLE_FRAMES", "64")),
+        help="Sampled frames for AV3 action-sync proxy. Default: 64",
+    )
+    parser.add_argument(
+        "--no-run-av3-action-sync-proxy",
+        dest="run_av3_action_sync_proxy",
+        action="store_false",
+        default=os.getenv("RUN_AV3_ACTION_SYNC_PROXY", "1") not in {"0", "false", "False"},
+        help="Disable the AV3 action-sync onset proxy even if AV3 is evaluated.",
+    )
+    parser.add_argument(
+        "--av3-action-resize-width",
+        type=int,
+        default=int(os.getenv("AV3_ACTION_RESIZE_WIDTH", "320")),
+        help="Resize sampled frames to this width for AV3 action-sync proxy. Default: 320",
+    )
+    parser.add_argument(
+        "--av3-action-audio-window-sec",
+        type=float,
+        default=float(os.getenv("AV3_ACTION_AUDIO_WINDOW_SEC", "0.10")),
+        help="Audio RMS window in seconds for AV3 action-sync proxy. Default: 0.10",
+    )
+    parser.add_argument(
+        "--av3-action-max-lag-sec",
+        type=float,
+        default=float(os.getenv("AV3_ACTION_MAX_LAG_SEC", "0.65")),
+        help="Maximum audio-visual lag searched by AV3 action-sync proxy. Default: 0.65",
+    )
+    parser.add_argument(
+        "--av3-event-clap-model-dir",
+        type=Path,
+        default=Path(os.getenv("AV3_EVENT_CLAP_MODEL_DIR", "")) if os.getenv("AV3_EVENT_CLAP_MODEL_DIR") else None,
+        help="Local CLAP/AudioCLAP model directory for AV3 semantic audio-event route. Default: <expert-asset-dir>/av3_event_clap, falling back to <expert-asset-dir>/a2_clap.",
+    )
+    parser.add_argument(
+        "--av3-event-clap-device",
+        default=os.getenv("AV3_EVENT_CLAP_DEVICE", "cpu"),
+        help="Device for AV3 semantic audio-event CLAP route. Default: cpu.",
+    )
+    parser.add_argument(
+        "--av3-event-clap-sample-rate",
+        type=int,
+        default=int(os.getenv("AV3_EVENT_CLAP_SAMPLE_RATE", "48000")),
+        help="Audio sample rate for AV3 semantic audio-event CLAP route. Default: 48000.",
+    )
+    parser.add_argument(
+        "--av3-event-clap-max-duration-sec",
+        type=float,
+        default=float(os.getenv("AV3_EVENT_CLAP_MAX_DURATION_SEC", "20.0")),
+        help="Max audio duration for AV3 semantic audio-event CLAP route. Default: 20.0.",
+    )
+    parser.add_argument(
+        "--no-run-av3-event-clap",
+        dest="run_av3_event_clap",
+        action="store_false",
+        default=os.getenv("RUN_AV3_EVENT_CLAP", "1") not in {"0", "false", "False"},
+        help="Disable the optional AV3 semantic audio-event CLAP route even if AV3 is evaluated.",
     )
     parser.add_argument(
         "--strict-missing-video",
@@ -355,6 +919,11 @@ def parse_args() -> argparse.Namespace:
     args.prompt_specs = prompt_specs
     if not args.target_tokens:
         args.target_tokens = ["all"]
+    if args.mllm_expert_evidence_mode != "none" and not (args.run_expert and args.run_mllm):
+        parser.error(
+            "--mllm-expert-evidence-mode observations requires both "
+            "--run-expert and --run-mllm."
+        )
     return args
 
 
@@ -401,6 +970,8 @@ def build_judge_label(args: argparse.Namespace) -> str:
         labels.append("expert")
     if args.run_mllm:
         labels.append(f"mllm_{sanitize_name(args.mllm_model)}")
+        if args.mllm_expert_evidence_mode != "none":
+            labels.append(f"expert_evidence_{args.mllm_expert_evidence_mode}")
     if not labels:
         labels.append("metadata_only")
     return "__".join(labels)
@@ -443,12 +1014,35 @@ def get_mllm_base_urls(args: argparse.Namespace) -> list[str]:
     else:
         urls = split_csv_values(env_values)
     if urls:
-        return urls
-    return split_csv_values([args.mllm_base_url])
+        return dedupe_preserve_order(urls)
+    return dedupe_preserve_order(split_csv_values([args.mllm_base_url]))
+
+
+def dedupe_preserve_order(values: list[str]) -> list[str]:
+    seen: set[str] = set()
+    result: list[str] = []
+    for value in values:
+        if value in seen:
+            continue
+        seen.add(value)
+        result.append(value)
+    return result
 
 
 def get_mllm_api_key() -> str | None:
     return os.getenv("MLLM_API_KEY") or os.getenv("QWEN_API_KEY")
+
+
+def parse_mllm_chat_template_kwargs(raw_value: str | None) -> dict | None:
+    if raw_value is None or not raw_value.strip():
+        return None
+    try:
+        parsed = json.loads(raw_value)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"--mllm-chat-template-kwargs must be a JSON object: {exc}") from exc
+    if not isinstance(parsed, dict):
+        raise ValueError("--mllm-chat-template-kwargs must parse to a JSON object.")
+    return parsed
 
 
 def build_mllm_clients(args: argparse.Namespace) -> list[QwenOmniClient]:
@@ -461,6 +1055,7 @@ def build_mllm_clients(args: argparse.Namespace) -> list[QwenOmniClient]:
             "Set --mllm-base-url, --mllm-base-urls, $MLLM_BASE_URLS, or $QWEN_BASE_URLS."
         )
     api_key = get_mllm_api_key()
+    chat_template_kwargs = parse_mllm_chat_template_kwargs(args.mllm_chat_template_kwargs)
     return [
         QwenOmniClient(
             QwenOmniConfig(
@@ -473,9 +1068,27 @@ def build_mllm_clients(args: argparse.Namespace) -> list[QwenOmniClient]:
                 max_tokens=args.mllm_max_tokens,
                 temperature=args.mllm_temperature,
                 video_num_frames=args.mllm_video_num_frames,
+                chat_template_kwargs=chat_template_kwargs,
+                audio_as_image_url=args.mllm_audio_as_image_url,
             )
         )
         for base_url in base_urls
+    ]
+
+
+def build_mllm_retry_clients(args: argparse.Namespace, clients: list[QwenOmniClient]) -> list[QwenOmniClient]:
+    if not args.run_mllm or not args.mllm_retry_unparsed or not clients:
+        return []
+    retry_chat_template_kwargs = parse_mllm_chat_template_kwargs(args.mllm_retry_chat_template_kwargs)
+    return [
+        QwenOmniClient(
+            replace(
+                client.config,
+                max_tokens=args.mllm_retry_max_tokens,
+                chat_template_kwargs=retry_chat_template_kwargs,
+            )
+        )
+        for client in clients
     ]
 
 
@@ -507,30 +1120,140 @@ def build_expert_runtime(args: argparse.Namespace, result_dir: Path, tmp_audio_d
     return {
         "result_dir": result_dir,
         "tmp_audio_dir": tmp_audio_dir,
-        "insightface": insightface_runtime,
-        "asr": {
-            "backend": "whisper",
-            "model_name": args.asr_model,
-            "device": args.asr_device,
-            "fp16": args.asr_fp16,
+        "expert_asset_dir": args.expert_asset_dir,
+        "dnsmos": {
+            "cache_dir": args.expert_asset_dir / "dnsmos",
         },
         "nisqa": {
             "enabled": args.run_nisqa,
             "python_bin": args.nisqa_python_bin,
-            "repo_dir": str(args.nisqa_repo_dir) if args.nisqa_repo_dir else "",
-            "quality_model_path": (
-                str(args.nisqa_quality_model_path) if args.nisqa_quality_model_path else ""
-            ),
-            "tts_model_path": str(args.nisqa_tts_model_path) if args.nisqa_tts_model_path else "",
-            "auto_download": args.nisqa_auto_download,
+            "repo_dir": args.nisqa_repo_dir,
+            "quality_model_path": args.nisqa_quality_model,
+            "tts_model_path": args.nisqa_tts_model,
+            "repo_ref": args.nisqa_repo_ref,
+            "batch_size": args.nisqa_batch_size,
+            "num_workers": args.nisqa_num_workers,
             "cache_dir": args.expert_asset_dir,
+            "auto_download": args.auto_download_experts,
         },
-        "ocr": {
-            "backend": "paddleocr",
-            "lang": args.ocr_lang,
-            "use_gpu": args.ocr_gpu,
-            "max_frames": args.ocr_max_frames,
-            "min_confidence": args.ocr_min_confidence,
+        "whisper_asr": {
+            "enabled": args.run_whisper_asr,
+            "bin": args.whisper_bin,
+            "model": args.whisper_model,
+            "model_dir": args.whisper_model_dir or args.expert_asset_dir / "whisper",
+            "device": args.whisper_device,
+            "overwrite": args.whisper_overwrite,
+            "timeout_sec": args.whisper_timeout_sec,
+        },
+        "a2_timbre_acoustic": {
+            "sample_rate": args.a2_timbre_sample_rate,
+            "max_duration_sec": args.a2_timbre_max_duration_sec,
+            "hop_length": args.a2_timbre_hop_length,
+        },
+        "a2_timbre_clap": {
+            "enabled": args.run_a2_clap,
+            "model_dir": args.a2_clap_model_dir or args.expert_asset_dir / "a2_clap",
+            "device": args.a2_clap_device,
+            "sample_rate": args.a2_clap_sample_rate,
+            "max_duration_sec": args.a2_clap_max_duration_sec,
+        },
+        "insightface": insightface_runtime,
+        "v2_lowlevel_visual": {
+            "sample_frames": args.v2_lowlevel_sample_frames,
+            "resize_width": args.v2_lowlevel_resize_width,
+        },
+        "vt2_scene_motion": {
+            "sample_frames": args.vt2_motion_sample_frames,
+            "resize_width": args.vt2_motion_resize_width,
+        },
+        "v3_motion_continuity": {
+            "sample_frames": args.v3_motion_sample_frames,
+            "resize_width": args.v3_motion_resize_width,
+        },
+        "avt5_ui_layout": {
+            "enabled": args.run_avt5_ui_layout_proxy,
+            "sample_frames": args.avt5_ui_sample_frames,
+            "resize_width": args.avt5_ui_resize_width,
+        },
+        "avt5_ui_semantic_external": {
+            "enabled": args.run_avt5_ui_semantic_external,
+            "command": args.avt5_ui_semantic_external_command,
+            "model_dir": args.avt5_ui_semantic_external_model_dir or args.expert_asset_dir / "avt5_ui_semantic",
+            "score_field": args.avt5_ui_semantic_external_score_field,
+            "timeout_sec": args.avt5_ui_semantic_external_timeout_sec,
+            "cwd": args.avt5_ui_semantic_external_cwd,
+            "require_model_dir": args.avt5_ui_semantic_external_require_model_dir,
+        },
+        "visible_text_ocr": {
+            "enabled": args.run_visible_text_ocr,
+            "engine": args.visible_text_ocr_engine,
+            "bin": args.visible_text_ocr_bin,
+            "langs": args.visible_text_ocr_langs,
+            "psm": args.visible_text_ocr_psm,
+            "sample_frames": args.visible_text_ocr_sample_frames,
+            "resize_width": args.visible_text_ocr_resize_width,
+            "timeout_sec": args.visible_text_ocr_timeout_sec,
+        },
+        "av1_lipsync_proxy": {
+            "sample_frames": args.av1_lipsync_sample_frames,
+            "resize_width": args.av1_lipsync_resize_width,
+            "audio_window_sec": args.av1_lipsync_audio_window_sec,
+            "max_lag_sec": args.av1_lipsync_max_lag_sec,
+        },
+        "av1_lipsync_external": {
+            "enabled": args.run_av1_lipsync_external,
+            "command": args.av1_lipsync_external_command,
+            "model_dir": args.av1_lipsync_external_model_dir or args.expert_asset_dir / "av1_lipsync",
+            "score_field": args.av1_lipsync_external_score_field,
+            "timeout_sec": args.av1_lipsync_external_timeout_sec,
+            "cwd": args.av1_lipsync_external_cwd,
+            "require_model_dir": args.av1_lipsync_external_require_model_dir,
+        },
+        "av2_active_speaker_proxy": {
+            "enabled": args.run_av2_active_speaker_proxy,
+            "sample_frames": args.av2_active_sample_frames,
+            "resize_width": args.av2_active_resize_width,
+            "audio_window_sec": args.av2_active_audio_window_sec,
+            "max_faces": args.av2_active_max_faces,
+        },
+        "av2_active_speaker_external": {
+            "enabled": args.run_av2_active_speaker_external,
+            "command": args.av2_active_speaker_external_command,
+            "model_dir": args.av2_active_speaker_external_model_dir or args.expert_asset_dir / "av2_active_speaker",
+            "score_field": args.av2_active_speaker_external_score_field,
+            "timeout_sec": args.av2_active_speaker_external_timeout_sec,
+            "cwd": args.av2_active_speaker_external_cwd,
+            "require_model_dir": args.av2_active_speaker_external_require_model_dir,
+        },
+        "av2_diarization": {
+            "enabled": args.run_av2_diarization,
+            "pipeline_dir": args.av2_diarization_pipeline_dir or args.expert_asset_dir / "av2_diarization",
+            "device": args.av2_diarization_device,
+            "min_speakers": args.av2_diarization_min_speakers,
+            "max_speakers": args.av2_diarization_max_speakers,
+        },
+        "av2_voice_binding_external": {
+            "enabled": args.run_av2_voice_binding_external,
+            "command": args.av2_voice_binding_external_command,
+            "model_dir": args.av2_voice_binding_external_model_dir or args.expert_asset_dir / "av2_voice_binding",
+            "score_field": args.av2_voice_binding_external_score_field,
+            "timeout_sec": args.av2_voice_binding_external_timeout_sec,
+            "cwd": args.av2_voice_binding_external_cwd,
+            "require_model_dir": args.av2_voice_binding_external_require_model_dir,
+        },
+        "av3_action_sync_proxy": {
+            "enabled": args.run_av3_action_sync_proxy,
+            "sample_frames": args.av3_action_sample_frames,
+            "resize_width": args.av3_action_resize_width,
+            "audio_window_sec": args.av3_action_audio_window_sec,
+            "max_lag_sec": args.av3_action_max_lag_sec,
+        },
+        "av3_event_clap": {
+            "enabled": args.run_av3_event_clap,
+            "model_dir": args.av3_event_clap_model_dir,
+            "device": args.av3_event_clap_device,
+            "sample_rate": args.av3_event_clap_sample_rate,
+            "max_duration_sec": args.av3_event_clap_max_duration_sec,
         },
     }
 
@@ -538,9 +1261,15 @@ def build_expert_runtime(args: argparse.Namespace, result_dir: Path, tmp_audio_d
 def build_initial_result(sample: dict, sample_key: str, video_path: Path) -> dict:
     return {
         "id": sample["id"],
+        "sample_id": sample.get("sample_id"),
         "sample_key": sample_key,
         "metric": sample["metric"],
         "dimension": sample["dimension"],
+        "prompt_family": sample.get("prompt_family"),
+        "prompt_variant": sample.get("prompt_variant"),
+        "language": sample.get("language"),
+        "generation_mode": sample.get("generation_mode"),
+        "shared_media_id": sample.get("shared_media_id"),
         "prompt": sample.get("prompt"),
         "declared_video_path": sample.get("video_path"),
         "video_name": sample.get("video_name"),
@@ -557,6 +1286,7 @@ def prepare_metric_records(
     metric_samples: list[dict],
     video_base_dir: Path,
     tmp_audio_dir: Path | None,
+    image_root: Path,
     needs_audio_dir: bool,
     prepare_media: bool,
     strict_missing_video: bool,
@@ -590,10 +1320,16 @@ def prepare_metric_records(
             sample=sample,
             video_path=video_path,
             tmp_audio_dir=tmp_audio_dir if needs_audio_dir else None,
+            image_root=image_root,
         )
         record["media"] = prepared_media
         if prepared_media.audio_path is not None:
             one_result["audio_path"] = str(prepared_media.audio_path)
+        if prepared_media.video_path is not None:
+            one_result["judge_video_path"] = str(prepared_media.video_path)
+            one_result["judge_video_audio_stripped"] = prepared_media.video_audio_stripped
+        if prepared_media.image_path is not None:
+            one_result["reference_image_path"] = str(prepared_media.image_path)
         records.append(record)
 
     return records
@@ -628,17 +1364,50 @@ def run_mllm_stage(
     *,
     records: list[dict],
     clients: list[QwenOmniClient],
+    retry_clients: list[QwenOmniClient] | None = None,
     workers: int,
+    expert_evidence_mode: str = "none",
 ) -> None:
     mllm_records = ready_records(records)
     if not clients or not mllm_records:
         return
 
     max_workers = max(1, min(workers, len(mllm_records)))
+    retry_clients = retry_clients or []
 
     def evaluate_one(index: int, record: dict) -> tuple[dict, dict]:
         client = clients[index % len(clients)]
-        return record, run_qwen3_omni(client, record["sample"], record["media"])
+        judge_sample = record["sample"]
+        if expert_evidence_mode == "observations":
+            evidence = build_expert_observation_bundle(record["result"].get("expert"))
+            if evidence:
+                judge_sample = dict(judge_sample)
+                judge_sample["expert_evidence"] = evidence
+        mllm_result = run_qwen3_omni(client, judge_sample, record["media"])
+        if retry_clients and mllm_needs_retry(mllm_result):
+            retry_client = retry_clients[index % len(retry_clients)]
+            retry_result = run_qwen3_omni(retry_client, judge_sample, record["media"])
+            if not mllm_needs_retry(retry_result):
+                retry_result["retry_history"] = [
+                    {
+                        "reason": "initial_mllm_unparsed_or_error",
+                        "previous_status": mllm_result.get("status"),
+                        "previous_unparsed_questions": count_mllm_unparsed_questions(mllm_result),
+                        "previous_endpoint": mllm_result.get("endpoint"),
+                    }
+                ]
+                retry_result["retry_applied"] = True
+                return record, retry_result
+            mllm_result["retry_history"] = [
+                {
+                    "reason": "initial_mllm_unparsed_or_error",
+                    "retry_status": retry_result.get("status"),
+                    "retry_unparsed_questions": count_mllm_unparsed_questions(retry_result),
+                    "retry_endpoint": retry_result.get("endpoint"),
+                }
+            ]
+            mllm_result["retry_applied"] = False
+        return record, mllm_result
 
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         futures = {
@@ -649,6 +1418,35 @@ def run_mllm_stage(
             record, mllm_result = future.result()
             record["result"]["mllm"] = mllm_result
             print(f"[MLLM] {record['sample_key']} status={mllm_result.get('status')}")
+
+
+def mllm_needs_retry(result: dict) -> bool:
+    if result.get("status") != "ok":
+        return True
+    questions = result.get("questions")
+    if not isinstance(questions, list) or not questions:
+        return True
+    return any(
+        not isinstance(item, dict)
+        or item.get("status") != "ok"
+        or item.get("choice") not in {"A", "B", "C"}
+        or item.get("score") is None
+        for item in questions
+    )
+
+
+def count_mllm_unparsed_questions(result: dict) -> int:
+    questions = result.get("questions")
+    if not isinstance(questions, list):
+        return 0
+    return sum(
+        1
+        for item in questions
+        if not isinstance(item, dict)
+        or item.get("status") != "ok"
+        or item.get("choice") not in {"A", "B", "C"}
+        or item.get("score") is None
+    )
 
 
 def save_records(records: list[dict], result_dir: Path, save_per_sample: bool) -> list[dict]:
@@ -669,6 +1467,7 @@ def main() -> None:
 
     expert_registry = build_expert_registry()
     mllm_clients = build_mllm_clients(args)
+    mllm_retry_clients = build_mllm_retry_clients(args, mllm_clients)
     mllm_workers = resolve_mllm_workers(args, len(mllm_clients))
 
     video_base_dir = resolve_video_base_dir(args.video_dir, args.video_root, args.video_model_name)
@@ -689,6 +1488,7 @@ def main() -> None:
     )
     run_started_local = datetime.now().astimezone()
     run_started_utc = run_started_local.astimezone(timezone.utc)
+    run_start_perf = time.perf_counter()
 
     ensure_dir(result_dir)
     if needs_audio_dir:
@@ -699,6 +1499,7 @@ def main() -> None:
             "video_model_name": args.video_model_name,
             "prompt_root": str(args.prompt_root),
             "video_base_dir": str(video_base_dir),
+            "image_root": str(args.image_root),
             "selected_targets": [normalize_target(token) for token in args.target_tokens],
             "selected_ids": args.ids,
             "limit": args.limit,
@@ -734,8 +1535,24 @@ def main() -> None:
                     "max_tokens": args.mllm_max_tokens,
                     "temperature": args.mllm_temperature,
                     "video_num_frames": args.mllm_video_num_frames,
+                    "audio_as_image_url": args.mllm_audio_as_image_url,
+                    "chat_template_kwargs": parse_mllm_chat_template_kwargs(args.mllm_chat_template_kwargs),
+                    "retry_unparsed": bool(mllm_retry_clients),
+                    "retry_max_tokens": args.mllm_retry_max_tokens if mllm_retry_clients else None,
+                    "retry_chat_template_kwargs": (
+                        parse_mllm_chat_template_kwargs(args.mllm_retry_chat_template_kwargs)
+                        if mllm_retry_clients
+                        else None
+                    ),
+                    "retry_policy": (
+                        "Retry only samples with request errors or missing/unparsed question choices."
+                        if mllm_retry_clients
+                        else None
+                    ),
                     "api_key_env": "MLLM_API_KEY or QWEN_API_KEY",
                     "question_batching": "All judge questions for one sample are sent in one request.",
+                    "reference_images": "For VT/AVT samples, if image_path exists under image_root, it is attached before the generated video.",
+                    "expert_evidence_mode": args.mllm_expert_evidence_mode,
                 }
                 if args.run_mllm
                 else {"enabled": False}
@@ -757,6 +1574,11 @@ def main() -> None:
             f"[Config] mllm_endpoints={len(mllm_clients)} workers={mllm_workers} "
             "(one sample request contains all judge questions)"
         )
+        if mllm_retry_clients:
+            print(
+                "[Config] mllm_retry_unparsed=enabled "
+                f"retry_max_tokens={args.mllm_retry_max_tokens}"
+            )
 
     samples_by_metric: dict[str, list[dict]] = defaultdict(list)
     for sample in samples:
@@ -769,6 +1591,7 @@ def main() -> None:
             metric_samples=metric_samples,
             video_base_dir=video_base_dir,
             tmp_audio_dir=tmp_audio_dir if needs_audio_dir else None,
+            image_root=args.image_root,
             needs_audio_dir=needs_audio_dir,
             prepare_media=args.run_expert or bool(mllm_clients),
             strict_missing_video=args.strict_missing_video,
@@ -787,13 +1610,25 @@ def main() -> None:
             run_mllm_stage(
                 records=records,
                 clients=mllm_clients,
+                retry_clients=mllm_retry_clients,
                 workers=mllm_workers,
+                expert_evidence_mode=args.mllm_expert_evidence_mode,
             )
 
         all_results.extend(save_records(records, result_dir, args.save_per_sample))
 
     save_json(all_results, result_dir / "all_results.json")
-    save_json(summarize_results(all_results, selected_specs), result_dir / "summary.json")
+    summary = summarize_results(all_results, selected_specs)
+    run_finished_local = datetime.now().astimezone()
+    run_finished_utc = run_finished_local.astimezone(timezone.utc)
+    summary["run_timing"] = {
+        "run_started_at_local": run_started_local.isoformat(),
+        "run_started_at_utc": run_started_utc.isoformat(),
+        "run_finished_at_local": run_finished_local.isoformat(),
+        "run_finished_at_utc": run_finished_utc.isoformat(),
+        "elapsed_seconds": time.perf_counter() - run_start_perf,
+    }
+    save_json(summary, result_dir / "summary.json")
 
     print(f"[Finished] results saved to: {result_dir}")
 

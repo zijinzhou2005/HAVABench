@@ -8,12 +8,11 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 PYTHON_BIN="${PYTHON:-python3}"
 
-if [[ -f "$ROOT/.env.local" ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  source "$ROOT/.env.local"
-  set +a
-fi
+# shellcheck source=gemini_env.sh
+source "$ROOT/scripts/gemini_env.sh"
+
+# shellcheck source=runtime_dirs.sh
+source "$ROOT/scripts/runtime_dirs.sh"
 
 PARALLEL_WORKERS="${PARALLEL_WORKERS:-1}"
 

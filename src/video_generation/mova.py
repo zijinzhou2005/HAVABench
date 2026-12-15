@@ -16,7 +16,10 @@ from PIL import Image
 
 DEFAULT_PROMPT_JSON = Path("data/prompts/A/A1_Speech_Naturalness.json")
 DEFAULT_MOVA_DIR = Path(
-    os.getenv("MOVA_DIR", "/inspire/hdd/project/qproject-fundationmodel/public/zijin/MOVA")
+    os.getenv(
+        "MOVA_DIR",
+        str(Path(__file__).resolve().parents[2] / "videogen" / "MOVA"),
+    )
 )
 DEFAULT_VIDEO_MODEL_NAME = "mova720"
 DEFAULT_WHITE_REF_PATH = Path("data/image/_mova_white_ref.png")
@@ -213,6 +216,8 @@ def run_job(args: argparse.Namespace, job: dict[str, Any]) -> int:
     log_path = log_root / f"{sample_name}.log"
 
     env = os.environ.copy()
+    python_bin = Path(sys.executable).resolve()
+    env["PATH"] = f"{python_bin.parent}:{env.get('PATH', '')}"
     env.setdefault("CUDA_VISIBLE_DEVICES", args.cuda_visible_devices)
     env["CP_SIZE"] = str(args.cp_size)
     env["CKPT_PATH"] = str(resolve_from_repo(args.ckpt_path))
@@ -299,7 +304,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
 
-    parser.add_argument("--ckpt-path", type=Path, default=Path("/inspire/hdd/project/qproject-fundationmodel/public/zijin/checkpoints/MOVA-720p"))
+    parser.add_argument(
+        "--ckpt-path",
+        type=Path,
+        default=Path(
+            os.getenv(
+                "MOVA_DIR",
+                str(Path(__file__).resolve().parents[2] / "videogen" / "MOVA"),
+            )
+        )
+        / "checkpoints"
+        / "MOVA-720p",
+    )
     parser.add_argument("--height", type=int, default=720)
     parser.add_argument("--width", type=int, default=1280)
     parser.add_argument("--num-frames", type=int, default=193)
@@ -309,7 +325,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--sigma-shift", type=float, default=5.0)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--seed-step", type=int, default=1)
-    parser.add_argument("--attn-type", default="fa")
+    parser.add_argument("--attn-type", default="torch_flash")
     parser.add_argument("--offload", choices=("none", "cpu", "group"), default="none")
     parser.add_argument("--remove-video-dit", action="store_true")
     parser.add_argument("--cp-size", type=int, default=1)

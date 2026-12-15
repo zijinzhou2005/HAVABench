@@ -7,22 +7,18 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-if [[ -f "$ROOT/.env.local" ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  source "$ROOT/.env.local"
-  set +a
-fi
+# shellcheck source=gemini_env.sh
+source "$ROOT/scripts/gemini_env.sh"
 
 PYTHON_BIN="${PYTHON:-python3}"
-GEMINI_BASE_URL="${GEMINI_BASE_URL:-https://apicz.boyuerichdata.com/v1}"
+GEMINI_BASE_URL="${GEMINI_BASE_URL:-https://api.boyuerichdata.opensphereai.com/v1}"
 GEMINI_MLLM_MODEL="${GEMINI_MLLM_MODEL:-gemini-3.1-pro-preview}"
 GEMINI_ENDPOINT_PATH="${GEMINI_ENDPOINT_PATH:-/v1/chat/completions}"
 DEFAULT_VIDEO_MODEL_NAME="${DEFAULT_VIDEO_MODEL_NAME:-ltx23}"
 DEFAULT_TARGET="${DEFAULT_TARGET:-A1_Speech_Naturalness}"
 DEFAULT_WORKERS="${DEFAULT_WORKERS:-1}"
 DEFAULT_TIMEOUT_SEC="${DEFAULT_TIMEOUT_SEC:-300}"
-DEFAULT_MAX_TOKENS="${DEFAULT_MAX_TOKENS:-2048}"
+DEFAULT_MAX_TOKENS="${DEFAULT_MAX_TOKENS:-4096}"
 DEFAULT_TEMPERATURE="${DEFAULT_TEMPERATURE:-0}"
 DEFAULT_VIDEO_NUM_FRAMES="${DEFAULT_VIDEO_NUM_FRAMES:-32}"
 
@@ -40,7 +36,7 @@ Options:
   --ids IDS                     Sample ids/ranges, e.g. 1 or 1,3-5.
   --limit N                     Evaluate at most N samples.
   --model NAME                  Gemini model name. Default: gemini-3.1-pro-preview.
-  --base-url URL                OpenAI-compatible base URL. Default: https://apicz.boyuerichdata.com/v1.
+  --base-url URL                OpenAI-compatible base URL. Default: the reviewed HTTPS relay.
   --endpoint-path PATH          Endpoint path. Default: /v1/chat/completions.
   --workers N                   Concurrent API requests. Default: 1.
   --timeout-sec N               Per-request timeout. Default: 300.
@@ -135,6 +131,7 @@ args=(
   --mllm-max-tokens "$MAX_TOKENS"
   --mllm-temperature "$TEMPERATURE"
   --mllm-video-num-frames "$VIDEO_NUM_FRAMES"
+  --mllm-audio-as-image-url
 )
 
 if [[ -n "$IDS" ]]; then

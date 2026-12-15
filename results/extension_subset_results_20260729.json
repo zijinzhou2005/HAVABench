@@ -1,0 +1,43 @@
+{
+  "schema": "havabench_extension_subset_paper_export_v1",
+  "full_suite_models": [
+    "ltx23",
+    "magi",
+    "nava",
+    "ovi"
+  ],
+  "full_suite_videos": 5312,
+  "subset_models": {
+    "mova": {
+      "label": "MOVA",
+      "available": true,
+      "videos": 280,
+      "samples_per_metric": 14,
+      "macro": 44.2857142
+    },
+    "wan27": {
+      "label": "Wan 2.7",
+      "available": true,
+      "videos": 120,
+      "samples_per_metric": 6,
+      "macro": 60.41666675
+    },
+    "seedance20_standard": {
+      "label": "Seedance 2.0",
+      "available": true,
+      "videos": 120,
+      "samples_per_metric": 6,
+      "macro": 79.1666666
+    },
+    "veo31_fast": {
+      "label": "Veo 3.1 Fast",
+      "available": true,
+      "videos": 120,
+      "samples_per_metric": 6,
+      "macro": 73.33333335
+    }
+  },
+  "main_table": "paper/aaai2027/sec/generated_main_results_table.tex",
+  "subset_table": "paper/aaai2027/sec/generated_extension_subset_table.tex",
+  "narrative": "paper/aaai2027/sec/generated_extension_results_narrative.tex"
+}

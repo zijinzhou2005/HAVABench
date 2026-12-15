@@ -5,7 +5,7 @@ fi
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PYTHON_BIN="${PYTHON:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/mova/bin/python}"
+PYTHON_BIN="${PYTHON:-python3}"
 
 # Editable defaults. For normal use, change TARGET only: A1, A2, AV1, VT2, etc.
 TARGET="${TARGET:-A1}"
@@ -14,9 +14,9 @@ if [[ "${1:-}" =~ ^[A-Z]+[0-9]+$ ]]; then
   shift
 fi
 
-MOVA_ROOT="${MOVA_ROOT:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/MOVA}"
-SGLANG_BIN="${SGLANG_BIN:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/mova/bin/sglang}"
-MODEL_PATH="${MODEL_PATH:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/checkpoints/MOVA-720p}"
+MOVA_ROOT="${MOVA_ROOT:-$ROOT/videogen/MOVA}"
+SGLANG_BIN="${SGLANG_BIN:-sglang}"
+MODEL_PATH="${MODEL_PATH:-$ROOT/videogen/MOVA/checkpoints/MOVA-720p}"
 
 TARGET_GROUP="${TARGET%%[0-9]*}"
 PROMPT_JSON="${PROMPT_JSON:-}"

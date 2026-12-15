@@ -11,12 +11,17 @@ import time
 from pathlib import Path
 from typing import Any
 
+from video_generation.generation_receipt import (
+    remove_generation_receipt,
+    write_generation_receipt,
+)
+
 
 DEFAULT_PROMPT_JSON = Path("data/prompts/A/A1_Speech_Naturalness.json")
 DEFAULT_DAVINCI_DIR = Path(
     os.getenv(
         "DAVINCI_MAGIHUMAN_DIR",
-        "/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/daVinci-MagiHuman/daVinci-MagiHuman",
+        str(Path(__file__).resolve().parents[2] / "videogen" / "daVinci-MagiHuman" / "daVinci-MagiHuman"),
     )
 )
 DEFAULT_VIDEO_MODEL_NAME = "daVinci-MagiHuman"
@@ -168,6 +173,7 @@ def build_jobs(args: argparse.Namespace) -> list[dict[str, Any]]:
                 "sample_id": sample.get("sample_id"),
                 "mode": mode,
                 "prompt": prompt,
+                "prompt_field": args.prompt_field,
                 "image_path": str(image_path) if image_path else None,
                 "target_path": str(target_path),
                 "save_path_prefix": str(save_prefix),
@@ -372,7 +378,20 @@ def run_worker(args: argparse.Namespace) -> int:
                 raise FileNotFoundError(f"Expected generated video was not found: {generated}")
             if target_path.exists() and job.get("overwrite", False):
                 target_path.unlink()
+            if job.get("overwrite", False):
+                remove_generation_receipt(target_path)
             shutil.move(str(generated), str(target_path))
+            write_generation_receipt(
+                media_path=target_path,
+                job=job,
+                model="magi",
+                generator_config={
+                    "seconds": job["seconds"],
+                    "br_width": job["br_width"],
+                    "br_height": job["br_height"],
+                    "seed": job["seed"],
+                },
+            )
             print_rank_last(f"[Saved] #{job['id']:03d} {target_path}")
         barrier()
     return 0

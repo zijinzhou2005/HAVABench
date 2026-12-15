@@ -6,6 +6,8 @@ import json
 import mimetypes
 import os
 import re
+import socket
+import ssl
 import subprocess
 import tempfile
 import urllib.error
@@ -13,7 +15,7 @@ import urllib.request
 from pathlib import Path
 
 
-DEFAULT_BASE_URL = "https://apicz.boyuerichdata.com/v1"
+DEFAULT_BASE_URL = "https://api.boyuerichdata.opensphereai.com/v1"
 DEFAULT_MODEL = "gemini-3.1-pro-preview"
 DEFAULT_ENDPOINT_PATH = "/v1/chat/completions"
 DEFAULT_PROMPT = """Inspect the uploaded video itself, not the filename or any prior prompt.
@@ -54,9 +56,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--num-frames", type=int, default=int(os.getenv("GEMINI_VIDEO_NUM_FRAMES", "16")))
     parser.add_argument("--sampled-frames", type=int, default=int(os.getenv("GEMINI_SAMPLED_FRAMES", "6")))
     parser.add_argument("--timeout-sec", type=int, default=int(os.getenv("GEMINI_TIMEOUT_SEC", "180")))
-    parser.add_argument("--max-tokens", type=int, default=int(os.getenv("GEMINI_MAX_TOKENS", "1024")))
+    parser.add_argument("--max-tokens", type=int, default=int(os.getenv("GEMINI_MAX_TOKENS", "4096")))
     parser.add_argument("--temperature", type=float, default=float(os.getenv("GEMINI_TEMPERATURE", "0")))
     parser.add_argument("--output-json", type=Path, help="Optional path for the full response and parsed text.")
+    parser.add_argument("--no-fail", action="store_true", help="Print structured error JSON and exit 0 on smoke-test failure.")
     return parser.parse_args()
 
 
@@ -191,7 +194,33 @@ def post_json(url: str, payload: dict, api_key: str, timeout_sec: int) -> dict:
         raise RuntimeError(f"HTTP {exc.code}: {body}") from exc
     except urllib.error.URLError as exc:
         raise RuntimeError(f"Failed to reach Gemini endpoint: {exc}") from exc
+    except (TimeoutError, socket.timeout, ssl.SSLError) as exc:
+        raise RuntimeError(f"Failed to reach Gemini endpoint: {exc}") from exc
     return json.loads(body)
+
+
+def classify_error(message: str) -> str:
+    lowered = message.lower()
+    if "no available channel" in lowered or "无可用渠道" in message or "distributor" in lowered:
+        return "provider_channel_unavailable"
+    if "http 403" in lowered and "no access to model" in lowered:
+        return "model_access_denied"
+    if "http 401" in lowered or "http 403" in lowered:
+        return "auth_or_access_error"
+    if "http 429" in lowered:
+        return "quota_or_rate_limited"
+    if "timed out" in lowered or "timeout" in lowered:
+        return "network_or_provider_timeout"
+    if "failed to reach" in lowered:
+        return "network_error"
+    return "error"
+
+
+def write_and_print_result(result: dict, output_json: Path | None) -> None:
+    if output_json:
+        output_json.parent.mkdir(parents=True, exist_ok=True)
+        output_json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 def extract_text(response: dict) -> str:
@@ -243,16 +272,37 @@ def main() -> int:
         raise SystemExit(f"Missing API key. Set {args.api_key_env} or MLLM_API_KEY.")
 
     url = endpoint_url(args.base_url, args.endpoint_path)
-    with tempfile.TemporaryDirectory(prefix="gemini_video_frames_") as tmp:
-        frame_paths = None
-        if args.input_mode == "sampled-frames":
-            frame_paths = sample_video_frames(args.video_path, args.sampled_frames, Path(tmp))
-        payload = build_payload(args, frame_paths)
-        response = post_json(url, payload, api_key, args.timeout_sec)
+    try:
+        with tempfile.TemporaryDirectory(prefix="gemini_video_frames_") as tmp:
+            frame_paths = None
+            if args.input_mode == "sampled-frames":
+                frame_paths = sample_video_frames(args.video_path, args.sampled_frames, Path(tmp))
+            payload = build_payload(args, frame_paths)
+            response = post_json(url, payload, api_key, args.timeout_sec)
+    except Exception as exc:  # noqa: BLE001 - smoke test should preserve provider/network detail.
+        message = str(exc)
+        result = {
+            "status": classify_error(message),
+            "ok": False,
+            "endpoint": url,
+            "model": args.model,
+            "video_path": str(args.video_path),
+            "video_size_bytes": args.video_path.stat().st_size,
+            "input_mode": args.input_mode,
+            "num_frames_requested": args.num_frames,
+            "sampled_frames": args.sampled_frames if args.input_mode == "sampled-frames" else None,
+            "error": message,
+        }
+        write_and_print_result(result, args.output_json)
+        return 0 if args.no_fail else 1
+
     raw_text = extract_text(response)
     parsed = parse_json_text(raw_text)
+    finish_reason = extract_finish_reason(response)
+    ok = bool(raw_text)
     result = {
-        "status": "ok",
+        "status": "ok" if ok else "empty_text_response",
+        "ok": ok,
         "endpoint": url,
         "model": response.get("model") or args.model,
         "video_path": str(args.video_path),
@@ -260,17 +310,17 @@ def main() -> int:
         "input_mode": args.input_mode,
         "num_frames_requested": args.num_frames,
         "sampled_frames": args.sampled_frames if args.input_mode == "sampled-frames" else None,
-        "finish_reason": extract_finish_reason(response),
+        "finish_reason": finish_reason,
         "raw_text": raw_text,
         "parsed": parsed,
+        "advice": (
+            None
+            if ok
+            else "The provider returned no text. If finish_reason is length, retry with a larger --max-tokens value before batch judging."
+        ),
     }
-
-    if args.output_json:
-        args.output_json.parent.mkdir(parents=True, exist_ok=True)
-        args.output_json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-
-    print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 0
+    write_and_print_result(result, args.output_json)
+    return 0 if ok or args.no_fail else 1
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ from typing import Any
 import requests
 
 
-DEFAULT_BASE_URL = "https://apicz.boyuerichdata.com/v1"
+DEFAULT_BASE_URL = "https://api.boyuerichdata.opensphereai.com/v1"
 DEFAULT_MODEL = "gemini-3.1-flash-image-preview"
 DATA_URI_RE = re.compile(
     r"data:(image/[A-Za-z0-9.+-]+);base64,([A-Za-z0-9+/=\s]+)",

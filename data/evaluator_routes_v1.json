@@ -1,0 +1,245 @@
+{
+  "schema": "havabench_metric_evaluator_routes_v1",
+  "date": "2026-07-28",
+  "principles": {
+    "human_labels": "reference_not_absolute_ground_truth",
+    "fusion": "no_unconditional_scalar_averaging",
+    "missing_required_event": "generation_failure_C",
+    "corrupt_or_unreadable_media": "exclude_not_score",
+    "specialist_role": "may_be_primary_and_final_when_the_metric_is_objective",
+    "mllm_baseline": "Qwen3-Omni"
+  },
+  "freeze": {
+    "status": "frozen_for_formal_evaluation",
+    "date": "2026-07-28",
+    "grading": {
+      "A": "all core requirements and hard gates pass with no meaningful metric-scoped defect",
+      "B": "all core requirements are present but a secondary detail or recoverable local defect is partial",
+      "C": "any core requirement or hard gate fails"
+    },
+    "formal_media_gate": "A sample is reportable only when its generation receipt matches the exact model-specific prompt SHA-256 and media SHA-256.",
+    "current_media_blocker": "80 refined prompts across four formal open generators require 320 regenerated videos"
+  },
+  "routes": {
+    "A1_Speech_Naturalness": {
+      "policy_function": "eval_lib.speech_naturalness_judge.score_speech_naturalness_policy",
+      "input": "audio_only",
+      "primary": "Qwen3-Omni blind speech-condition and naturalness extraction",
+      "specialists": ["DNSMOS", "NISQA", "NISQA-TTS", "multilingual ASR"],
+      "decision": "scope-gated speech presence, intelligibility, continuity, prosody, and artifact policy",
+      "hard_gates": ["required speech missing", "unintelligible speech", "voice collapse", "severe audio artifact"],
+      "mllm_role": "primary perceptual evidence",
+      "status": "frozen_human_tie_not_binding",
+      "evidence": "Qwen3-Omni matched three stable-reference rows; the only conflict is an original A/B/C tie, and MOSS-Audio did not improve the route"
+    },
+    "A2_Timbre_Correctness": {
+      "policy_function": "eval_lib.audio_timbre_judge.score_family_specific_timbre_evidence",
+      "input": "audio_only",
+      "primary": "blind audio identity report with prompt-family-specific comparison",
+      "specialists": ["CLAP target-source retrieval", "acoustic event and speech-leakage checks"],
+      "decision": "family-specific presence, identity, stability, realism, and leakage policy",
+      "hard_gates": ["target source missing", "wrong source family", "required ordered material event missing", "speech leakage when forbidden"],
+      "mllm_role": "blind source identity extraction, not a free scalar",
+      "status": "frozen_human_disputes_recorded",
+      "evidence": "candidate catches both unanimous Qwen false positives; two non-unanimous human rows remain disputed"
+    },
+    "AT1_Text_Recall": {
+      "policy_function": "eval_lib.speech_content_judge.score_text_recall_evidence",
+      "input": "audio_only",
+      "primary": "dual multilingual ASR plus deterministic content matching",
+      "specialists": ["Whisper-large-v3-turbo", "Qwen3-ASR"],
+      "decision": "keywords, names, digits, dates, order, and normalized edit-distance gates",
+      "hard_gates": ["missing speech", "wrong language", "missing required high-risk token or ordered step"],
+      "mllm_role": "explanation only",
+      "status": "frozen",
+      "evidence": "Whisper matched 4/4 selected human-reference labels"
+    },
+    "AT2_Language_Intelligibility": {
+      "policy_function": "eval_lib.speech_content_judge.score_language_intelligibility_evidence",
+      "input": "audio_only",
+      "primary": "dual multilingual ASR language identification and recoverability",
+      "specialists": ["Whisper-large-v3-turbo", "Qwen3-ASR", "audio quality diagnostics"],
+      "decision": "target-language, real-word recoverability, pronunciation stability, and code-switch policy",
+      "hard_gates": ["missing speech", "wrong language or variety", "both ASR systems fail to recover usable speech"],
+      "mllm_role": "accent, prosody, and style evidence only",
+      "status": "frozen_human_ties_not_binding",
+      "evidence": "Whisper matched 4/4 author labels, but three rows were original A/B/C ties"
+    },
+    "AT3_Contextual_Speech_Appropriateness": {
+      "policy_function": "eval_lib.contextual_speech_judge.score_contextual_speech_evidence",
+      "input": "audio_only",
+      "primary": "ASR transcript followed by text-semantic role and scenario comparison",
+      "specialists": ["Whisper-large-v3-turbo", "Qwen3-ASR", "language identification"],
+      "decision": "scenario task, concrete information, relevance, completeness, and forbidden-content policy",
+      "hard_gates": ["missing speech", "wrong language", "prompt or instruction leakage", "unrelated or empty speech"],
+      "mllm_role": "text-semantic comparison and optional prosody evidence",
+      "status": "frozen_media_verified",
+      "evidence": "deterministic language and leakage gates resolve all four development conflicts without fixed score bias; the formal regeneration audit verifies current prompt and media receipts"
+    },
+    "AV1_Lip_Sync": {
+      "policy_function": "eval_lib.lip_sync_judge.score_lip_sync_policy",
+      "input": "audio_video",
+      "primary": "per-face-track SyncNet timing evidence over VAD speech intervals",
+      "specialists": ["SyncNet", "VAD", "face detection and tracking", "ASR timestamps"],
+      "decision": "track-level offset, local stability, and valid-coverage policy with domain-aware confidence",
+      "hard_gates": ["required visible speaker missing", "speech interval missing", "no valid mouth track", "sustained offset outside tolerance"],
+      "mllm_role": "diagnostic explanation only",
+      "status": "frozen_media_verified",
+      "evidence": "controlled shifts recover introduced offsets with 0.029 s mean absolute error; domain-dependent confidence is diagnostic rather than a universal threshold, and the revised-prompt media pass is receipt-verified"
+    },
+    "AV2_Speaker_Attribution_Turn_Taking": {
+      "policy_function": "eval_lib.speaker_attribution_judge.score_speaker_attribution_policy",
+      "input": "audio_video",
+      "primary": "per-required-turn active-speaker localization and temporal binding",
+      "specialists": ["Light-ASD", "ASR timestamps", "speaker diarization", "face detection and tracking"],
+      "decision": "required-person, active-speaker, voice-person binding, order, and silent-listener hard gates",
+      "hard_gates": ["required person or turn missing", "active speaker localization failed", "wrong voice-person binding", "turn order failed", "silent listener appears to speak"],
+      "mllm_role": "role and identity binding only when specialist tracks are ambiguous",
+      "status": "frozen",
+      "evidence": "four human samples support per-turn hard gates; a single averaged ASD scalar is rejected"
+    },
+    "AV3_Action_Sync": {
+      "policy_function": "eval_lib.action_sync_judge.score_action_sync_policy",
+      "input": "audio_video",
+      "primary": "visual event timestamps plus target-specific audio event timestamps",
+      "specialists": ["Qwen3.5 visual event extraction", "temporal CLAP", "audio onset and peak detector"],
+      "decision": "prompt-family-specific temporal matching and source/order gates",
+      "hard_gates": ["requested visible action missing", "requested sound missing", "wrong source binding", "onset misalignment", "event order failed"],
+      "mllm_role": "visual event extraction, not final scalar scoring",
+      "status": "frozen_media_verified",
+      "evidence": "visual action gate matched 4/4; temporal controls recover 0.2/0.4/0.8 s shifts and reject silence and wrong source; the revised-prompt media pass is receipt-verified"
+    },
+    "AVT1_In_Video_Text_Consistency": {
+      "policy_function": "eval_lib.visible_text_judge.score_visible_text_consistency_policy",
+      "input": "audio_video",
+      "primary": "full-resolution multi-frame text verification",
+      "specialists": ["high-resolution Qwen3.5 text transcription", "OCR positive evidence", "ASR"],
+      "decision": "required-string accuracy, readability, stability, placement, and speech-text consistency",
+      "hard_gates": ["required text absent or wrong", "required text unreadable", "speech-visible-text contradiction"],
+      "mllm_role": "high-resolution transcription and cross-modal comparison",
+      "status": "frozen",
+      "evidence": "saved high-resolution root reports recover all four selected rows after the parser fix: required text is correctly accepted for AVT1_048 and AVT1_042 and rejected for AVT1_011 and AVT1_034; OCR negatives still require corroboration"
+    },
+    "AVT2_Format_Fidelity": {
+      "policy_function": "eval_lib.format_fidelity_judge.score_format_fidelity_policy",
+      "input": "audio_video",
+      "primary": "two-stage blind format observation and target comparison",
+      "specialists": ["Qwen3.5 visual format extraction", "ASR", "OCR when exact text is required"],
+      "decision": "format identity, required roles, visual grammar, ordered flow, and audio-script support",
+      "hard_gates": ["wrong or generic format", "essential role or segment missing", "required format text missing", "required audio support missing"],
+      "mllm_role": "primary structured semantic evidence",
+      "status": "frozen",
+      "evidence": "two-stage Qwen3.5 matched 4/4 selected human-reference labels"
+    },
+    "AVT3_Fictional_Rare_Scene_Coherence": {
+      "policy_function": "eval_lib.rare_scene_judge.score_rare_scene_policy",
+      "input": "audio_video",
+      "primary": "premise-first blind visual and audio evidence comparison",
+      "specialists": ["Qwen3.5 rare-premise extraction", "ASR", "audio-event evidence"],
+      "decision": "rare premise, required agents and anchors, internal logic, audio role, and temporal stability",
+      "hard_gates": ["rare premise absent or ordinary", "required agent or anchor missing", "internal logic collapse", "required audio role missing"],
+      "mllm_role": "primary structured semantic evidence",
+      "status": "frozen",
+      "evidence": "saved-evidence recovery resolves AVT3_037 as C through missing holographic-host, floating-anchor, and audio-role gates; the other reference-A conflict visibly lacks the requested robot and is a human-reference dispute"
+    },
+    "AVT4_Dense_Prompt_Compliance": {
+      "policy_function": "eval_lib.dense_prompt_judge.score_dense_atomic_compliance",
+      "input": "audio_video",
+      "primary": "atomic visual, audio, and text requirement checklist",
+      "specialists": ["Qwen3.5 visual extraction", "ASR", "high-resolution text verification", "OCR positive evidence"],
+      "decision": "essential-item hard gates followed by secondary-detail grading",
+      "hard_gates": ["any essential subject, object, relation, action, order, camera, audio, or exact-text item fails"],
+      "mllm_role": "atomic evidence extraction, not question-score averaging",
+      "status": "frozen",
+      "evidence": "high-resolution saved-evidence recovery restores LAB NOTES and DO NOT TOUCH positives; LIVE Q&A is confirmed by direct full-resolution frame audit while ASR still triggers the decisive missing-audio gate, resolving all four selected rows"
+    },
+    "AVT5_UI_Screen_Layout_Reconstruction": {
+      "policy_function": "eval_lib.ui_layout_judge.score_ui_layout_policy",
+      "input": "audio_video",
+      "primary": "high-resolution UI-family and region inventory",
+      "specialists": ["Qwen3.5 UI extraction", "OCR positive evidence", "low-level layout diagnostics"],
+      "decision": "UI type, essential regions, required text, dynamic elements, and temporal stability",
+      "hard_gates": ["wrong or absent UI type", "essential region missing", "required UI text missing", "layout collapse"],
+      "mllm_role": "primary high-resolution UI semantics",
+      "status": "frozen",
+      "evidence": "high-resolution text recovery plus UI-family scope filtering resolves all four selected rows; AVT5_064 is B because the reporter UI and SYNC ON are present despite garbled secondary controls"
+    },
+    "V1_Visual_Temporal_Consistency": {
+      "policy_function": "eval_lib.visual_temporal_consistency_judge.score_visual_temporal_policy",
+      "input": "muted_video",
+      "primary": "multi-window temporal inventory with qualified track evidence",
+      "specialists": ["Qwen3.5 temporal extraction", "InsightFace on valid visible-face tracks"],
+      "decision": "identity, clothing and body, scene anchors, prop persistence, and reappearance checks",
+      "hard_gates": ["confirmed identity substitution", "persistent subject or prop disappearance", "scene-anchor collapse"],
+      "mllm_role": "primary whole-scene temporal evidence",
+      "status": "frozen_scope_filtered",
+      "evidence": "manual conflict audit resolves all four development rows after excluding out-of-scope text and hand-quality defects, treating transient recoverable ghosting as B, and requiring multi-cue evidence for identity substitution"
+    },
+    "V2_Structural_Integrity_Artifacts": {
+      "policy_function": "eval_lib.structural_artifact_judge.score_structural_artifact_policy",
+      "input": "muted_video",
+      "primary": "structured defect extraction followed by deterministic in-scope taxonomy",
+      "specialists": ["Qwen3.5 local-region extraction", "low-level artifact diagnostics"],
+      "decision": "anatomy, object structure, contact, fusion, penetration, duplication, detachment, and visibility policy",
+      "hard_gates": ["confirmed severe in-scope structural defect", "required target region never visible"],
+      "mllm_role": "candidate defect extraction only",
+      "status": "frozen",
+      "evidence": "scope-filtered replay matches 4/4; free-form visual judging was rejected for out-of-scope hallucinations"
+    },
+    "V3_Motion_Continuity": {
+      "policy_function": "eval_lib.motion_continuity_judge.score_motion_continuity_policy",
+      "input": "muted_video",
+      "primary": "phase-based action trace and defect scan",
+      "specialists": ["Qwen3.5 temporal extraction", "optical flow, freeze, jump, and loop diagnostics"],
+      "decision": "start, intermediate phases, completion, trajectory, contact, and discontinuity policy",
+      "hard_gates": ["core action phase missing", "object teleport or disappearance", "broken contact", "persistent freeze or loop"],
+      "mllm_role": "primary motion-phase evidence",
+      "status": "frozen_phase_scoped",
+      "evidence": "phase-based route matches the selected development rows after excluding text defects and reserving C for missing phases or persistent discontinuity; V3_004 is B rather than the original over-strict C"
+    },
+    "VT1_Subject_Scene_Grounding": {
+      "policy_function": "eval_lib.subject_scene_grounding_judge.score_subject_scene_grounding_policy",
+      "input": "muted_video",
+      "primary": "atomic subject and scene-anchor comparison",
+      "specialists": ["Qwen3.5 visual extraction", "conditional object detection"],
+      "decision": "role, outfit, prop, concrete scene anchors, framing, and non-generic realization",
+      "hard_gates": ["essential subject or scene anchor missing or wrong"],
+      "mllm_role": "primary structured visual evidence",
+      "status": "frozen_scope_filtered",
+      "evidence": "all selected rows are resolved after restricting the metric to subject, role, prop, and concrete scene anchors; unrelated text overlays are not scored in VT1"
+    },
+    "VT2_Scene_Motion_Ability_TI2V": {
+      "policy_function": "eval_lib.scene_motion_judge.score_scene_motion_policy",
+      "input": "muted_video_with_reference",
+      "primary": "reference-aware subject-motion trace",
+      "specialists": ["Qwen3.5 reference comparison", "subject-versus-camera optical flow"],
+      "decision": "reference preservation, true motion activation, requested action phases, quality, and anchors",
+      "hard_gates": ["reference subject collapse", "no real subject motion", "requested action incomplete", "physically broken motion"],
+      "mllm_role": "primary reference-aware semantic evidence",
+      "status": "frozen",
+      "evidence": "reference-aware route resolves all selected rows within the stated severity policy; VT2_047 remains a defensible B because motion is complete but visibly stiff and briefly deformed"
+    },
+    "VT3_Prompt_Following": {
+      "policy_function": "eval_lib.prompt_following_judge.score_prompt_following_policy",
+      "input": "muted_video",
+      "primary": "Qwen3-Omni prompt-scoped atomic checklist",
+      "specialists": ["conditional object detection only for explicit named items"],
+      "decision": "subject, scene, object, relation, action, order, and explicit forbidden-item gates",
+      "hard_gates": ["any core prompt item missing, wrong, reordered, or generically substituted"],
+      "mllm_role": "primary structured semantic evidence",
+      "status": "frozen_scope_filtered",
+      "evidence": "Qwen3-Omni plus prompt-scoped atomic filtering resolves the selected rows; VT3_056 is A because short hand blur is outside prompt-following scope"
+    },
+    "VT4_Camera_Control": {
+      "policy_function": "eval_lib.camera_control_judge.score_camera_control_policy",
+      "input": "muted_video",
+      "primary": "time-resolved camera trace with scene-motion separation",
+      "specialists": ["Qwen3.5 camera extraction", "homography, parallax, and optical-flow diagnostics"],
+      "decision": "requested operation, direction, target, order, transition, and camera-versus-subject evidence",
+      "hard_gates": ["requested operation absent or wrong", "wrong direction or target", "required operation order failed", "subject motion substituted for camera motion"],
+      "mllm_role": "primary camera semantics",
+      "status": "frozen_human_reference_disputed",
+      "evidence": "Qwen3.5 matches 3/4; manual eight-frame audit supports its C on the unanimous-human-A conflict because the pan direction is reversed"
+    }
+  }
+}

@@ -11,10 +11,15 @@ import time
 from pathlib import Path
 from typing import Any
 
+from video_generation.generation_receipt import (
+    remove_generation_receipt,
+    write_generation_receipt,
+)
+
 
 DEFAULT_PROMPT_JSON = Path("data/prompts/A/A1_Speech_Naturalness.json")
 DEFAULT_LTX_DIR = Path(
-    os.getenv("LTX_DIR", "/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/LTX-2")
+    os.getenv("LTX_DIR", str(Path(__file__).resolve().parents[2] / "videogen" / "LTX-2"))
 )
 DEFAULT_VIDEO_MODEL_NAME = "ltx23"
 DEFAULT_PIPELINE_MODULE = "ltx_pipelines.ti2vid_two_stages"
@@ -157,6 +162,7 @@ def build_jobs(args: argparse.Namespace) -> list[dict[str, Any]]:
                 "sample_id": sample.get("sample_id"),
                 "mode": mode,
                 "prompt": prompt,
+                "prompt_field": args.prompt_field,
                 "image_path": str(image_path) if image_path else None,
                 "target_path": str(target_path),
                 "raw_output_path": str(temp_path) if temp_path else str(target_path),
@@ -386,6 +392,7 @@ def run_job(
         for path in {target_path, raw_output_path}:
             if path.exists():
                 path.unlink()
+        remove_generation_receipt(target_path)
 
     env = build_ltx_env(args, job)
     if args.runner == "shell":
@@ -422,6 +429,15 @@ def run_job(
     if last_error is not None:
         raise last_error
 
+    write_generation_receipt(
+        media_path=target_path,
+        job=job,
+        model="ltx23",
+        generator_config={
+            "runner": args.runner,
+            "crop_to_1080": args.crop_to_1080,
+        },
+    )
     print(f"[Saved] #{job['id']:03d} {target_path}")
 
 

@@ -130,7 +130,7 @@ Hard reuse should only be added after checking that the reused video still activ
 
 Active code-routed experts are deliberately narrow:
 
-- A1: DNSMOS through the speech-quality runner; ASR confidence or WER/CER can be added later as an auxiliary word-level intelligibility diagnostic.
+- A1: DNSMOS through the speech-quality runner by default; optional `--run-nisqa` adds NISQA-TTS naturalness and NISQA artifact-freeness to form an audio-only composite. ASR confidence or WER/CER can be added later as an auxiliary word-level intelligibility diagnostic.
 - V1: InsightFace/ArcFace face-consistency diagnostic. The full V1 score remains MLLM-dominant because background and object consistency are not covered by face embeddings.
 
 Recommended future additions, only if dependencies are stable:

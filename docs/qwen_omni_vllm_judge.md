@@ -10,15 +10,21 @@ Reasoning:
 - `Qwen/Qwen3-Omni-30B-A3B-Instruct` is the local checkpoint currently cached for HAVABench judging.
 - `Qwen/Qwen3-Omni-30B-A3B-Thinking` can still be tested later by overriding `MODEL` if you download it separately.
 
-## Start vLLM
+## Download Weights and Start vLLM
 
 ```bash
-cd /home/chatgpt9/repos/Benchmark/HAVABench
+cd /path/to/HAVABench
+
+# Download Qwen3-Omni-30B-A3B-Instruct plus expert assets
+bash scripts/download_models.sh
 
 # Single GPU / smaller context
 bash scripts/serve_qwen3_omni_vllm.sh
 
-# Example multi-GPU run
+# Example data-parallel run (prints MLLM_BASE_URLS / MLLM_MODEL to export)
+PARALLEL_WORKERS=8 bash scripts/serve_qwen3_omni_vllm.sh
+
+# Example tensor-parallel run
 TENSOR_PARALLEL_SIZE=4 MAX_MODEL_LEN=65536 bash scripts/serve_qwen3_omni_vllm.sh
 ```
 
@@ -73,12 +79,17 @@ Default MLLM media routing:
 
 ## Fallbacks
 
-To test the Thinking checkpoint later, download it first and override the model explicitly:
+To use the Thinking checkpoint, download it first and override the model
+explicitly:
 
 ```bash
-MODEL=Qwen/Qwen3-Omni-30B-A3B-Thinking \
-SERVED_MODEL_NAME=qwen3-omni-30b-a3b-thinking \
-bash scripts/serve_qwen3_omni_vllm.sh
+bash scripts/download_models.sh --qwen-only --variant thinking
+QWEN_MODEL_VARIANT=thinking bash scripts/serve_qwen3_omni_vllm.sh
 ```
 
-Then pass the same model name to `src/evaluate.py`.
+Then pass the same model name to the judge commands:
+
+```bash
+MLLM_MODEL=qwen3-omni-30b-a3b-thinking \
+bash scripts/run_metric_eval.sh V1 <video_model>
+```

@@ -1,0 +1,117 @@
+{
+  "schema": "havabench_paper_formal_metric_routes_v1",
+  "formal_run_root": "outputs/formal_metric_routes_20260728/20260728_frozen_routes_retry1",
+  "route_version": "v1-frozen-20260728",
+  "metrics": 20,
+  "models": [
+    "ltx23",
+    "magi",
+    "nava",
+    "ovi"
+  ],
+  "result_cells": 80,
+  "videos_evaluated": 5312,
+  "human_labels": "development_reference_only_not_used_in_formal_scoring",
+  "aggregation": "A=100, B=50, C=0; arithmetic mean within metric/model",
+  "dimension_means": {
+    "A": {
+      "ltx23": 70.8333335,
+      "magi": 47.7430555,
+      "nava": 38.136573999999996,
+      "ovi": 47.685185000000004
+    },
+    "V": {
+      "ltx23": 61.66666633333333,
+      "magi": 91.66666666666667,
+      "nava": 81.04166666666666,
+      "ovi": 88.888889
+    },
+    "AV": {
+      "ltx23": 29.470029333333336,
+      "magi": 38.333333333333336,
+      "nava": 42.178362666666665,
+      "ovi": 29.69663733333333
+    },
+    "AT": {
+      "ltx23": 31.944444333333333,
+      "magi": 31.018518666666665,
+      "nava": 12.5,
+      "ovi": 19.907407666666668
+    },
+    "VT": {
+      "ltx23": 43.4375,
+      "magi": 83.75,
+      "nava": 69.58333350000001,
+      "ovi": 77.39583325
+    },
+    "AVT": {
+      "ltx23": 24.956349,
+      "magi": 20.8253966,
+      "nava": 18.2936508,
+      "ovi": 30.7023808
+    }
+  },
+  "ablation_all_80": {
+    "qwen3_omni_baseline": {
+      "coverage": 1.0,
+      "accuracy": 0.4375,
+      "macro_f1": 0.40376180836707154,
+      "weighted_kappa": 0.21609076843733888,
+      "spearman": 0.30840743851577357,
+      "mae_100": 42.5
+    },
+    "specialist_only_applicable": {
+      "coverage": 0.2,
+      "accuracy": 0.9375,
+      "macro_f1": 0.9393939393939394,
+      "weighted_kappa": 0.9523809523809523,
+      "spearman": 0.9545454545454546,
+      "mae_100": 3.125
+    },
+    "expert_evidence_prompted_qwen": {
+      "coverage": 1.0,
+      "accuracy": 0.4375,
+      "macro_f1": 0.4120479473975154,
+      "weighted_kappa": 0.24709355969736113,
+      "spearman": 0.30344932997404084,
+      "mae_100": 40.0
+    },
+    "naive_equal_score_fusion": {
+      "coverage": 1.0,
+      "accuracy": 0.3875,
+      "macro_f1": 0.35762632208801487,
+      "weighted_kappa": 0.18678526048284638,
+      "spearman": 0.2601598918166456,
+      "mae_100": 43.75
+    },
+    "frozen_metric_specific_route": {
+      "coverage": 1.0,
+      "accuracy": 0.9125,
+      "macro_f1": 0.894472555062933,
+      "weighted_kappa": 0.8623359862335986,
+      "spearman": 0.8816303988485532,
+      "mae_100": 6.25
+    }
+  },
+  "sources": {
+    "formal_manifest": {
+      "path": "outputs/formal_metric_routes_20260728/20260728_frozen_routes_retry1/compiled/manifest.json",
+      "sha256": "1d76a3e293c7919c4a8f534b54c6c62e423be37d77273bb29b2ac50072a5da04"
+    },
+    "formal_matrix": {
+      "path": "outputs/formal_metric_routes_20260728/20260728_frozen_routes_retry1/compiled/formal_results_20x4.csv",
+      "sha256": "79db1fbf0594d02ffdf78173c0a8493737db0208f4c1bcec400b3f625e961f84"
+    },
+    "route_registry": {
+      "path": "data/evaluator_routes_v1.json",
+      "sha256": "d84942845abef86cb2683579ab4e95f7060242a59ce75fb4dfb84bac5e96eac1"
+    }
+  },
+  "outputs": {
+    "csv": "paper/aaai2027/results/formal_metric_route_results_20x4_20260728.csv",
+    "main_table": "paper/aaai2027/sec/generated_main_results_table.tex",
+    "detailed_table": "paper/aaai2027/sec/generated_detailed_results_table.tex",
+    "ablation_table": "paper/aaai2027/sec/generated_evaluator_ablation_table.tex",
+    "provenance_table": "paper/aaai2027/sec/generated_result_provenance.tex"
+  }
+}

@@ -1,0 +1,5 @@
+model,rel_total,C_total,C_gate,C_nogate,notC
+ltx23,1000,589,554,35,411
+magi,1000,510,474,36,490
+nava,1000,587,537,50,413
+ovi,1000,507,444,63,493

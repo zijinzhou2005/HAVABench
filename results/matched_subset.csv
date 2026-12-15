@@ -1,0 +1,5 @@
+subset_model,prompts_per_metric,self,magi,ovi,nava,ltx23
+MOVA,14,44.3,52.0,46.6,41.2,39.1
+Wan 2.7,6,60.4,52.9,48.3,44.6,39.6
+Seedance 2.0,6,79.2,55.4,46.7,38.3,40.0
+Veo 3.1 Fast,6,73.3,55.4,47.1,37.5,38.8

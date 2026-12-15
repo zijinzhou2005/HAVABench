@@ -224,6 +224,9 @@ def run_nisqa_predict(
     config: NISQARuntimeConfig,
     output_dir: Path,
 ) -> tuple[dict[str, str], Path]:
+    wav_path = wav_path.expanduser().resolve()
+    model_path = model_path.expanduser().resolve()
+    output_dir = output_dir.expanduser().resolve()
     cmd = [
         config.python_bin,
         str(config.repo_dir / "run_predict.py"),

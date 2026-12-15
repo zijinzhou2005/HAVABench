@@ -2,6 +2,7 @@
 VABench/
 VBench/
 models/
+tools/tectonic/
 
 # Generated model artifacts and benchmark outputs.
 data/image/
@@ -11,6 +12,8 @@ outputs/
 # Local editor / agent state.
 .vscode/settings.json
 .codex
+HAVABench_RESULTS.pdf
+HAVABench_PAPER.pdf
 agents/
 agents/local/
 
@@ -41,3 +44,27 @@ scripts/*
 __pycache__/
 *.py[cod]
 .cache/
+
+# Local benchmark artifacts and submission files.
+paper/
+human_label/
+inputs/
+envs/
+gemin_API_xingtu/
+.venv*/
+core.*
+cgt-*.mp4
+*.mp4
+INSPIRE.md
+HAVABench_*.pdf
+HAVABench_*.zip
+HAVABench_arXiv*/
+HAVABench_arXiv_submission_info.txt
+&1
+
+HAVABench_*.tex
+*HAVABench_A_Fine_Grained*.pdf
+
+# Local-only internal notes/config placeholders.
+AGENTS.md
+pyproject.toml

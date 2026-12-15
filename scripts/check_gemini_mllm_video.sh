@@ -7,20 +7,16 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-if [[ -f "$ROOT/.env.local" ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  source "$ROOT/.env.local"
-  set +a
-fi
+# shellcheck source=gemini_env.sh
+source "$ROOT/scripts/gemini_env.sh"
 
 VIDEO_PATH="${1:-data/videos/ltx23/A/A1_Speech_Naturalness/A1_001.mp4}"
-GEMINI_BASE_URL="${GEMINI_BASE_URL:-https://apicz.boyuerichdata.com/v1}"
+GEMINI_BASE_URL="${GEMINI_BASE_URL:-https://api.boyuerichdata.opensphereai.com/v1}"
 GEMINI_MLLM_MODEL="${GEMINI_MLLM_MODEL:-gemini-3.1-pro-preview}"
 GEMINI_ENDPOINT_PATH="${GEMINI_ENDPOINT_PATH:-/v1/chat/completions}"
 GEMINI_VIDEO_NUM_FRAMES="${GEMINI_VIDEO_NUM_FRAMES:-8}"
 GEMINI_TIMEOUT_SEC="${GEMINI_TIMEOUT_SEC:-180}"
-GEMINI_MAX_TOKENS="${GEMINI_MAX_TOKENS:-512}"
+GEMINI_MAX_TOKENS="${GEMINI_MAX_TOKENS:-4096}"
 
 if [[ -z "${GEMINI_API_KEY:-}" && -z "${MLLM_API_KEY:-}" ]]; then
   echo "Missing API key. Set GEMINI_API_KEY in .env.local or export MLLM_API_KEY." >&2
@@ -70,12 +66,15 @@ sample = {
 
 client = QwenOmniClient(
     QwenOmniConfig(
-        base_url=os.environ.get("GEMINI_BASE_URL", "https://apicz.boyuerichdata.com/v1"),
+        base_url=os.environ.get(
+            "GEMINI_BASE_URL",
+            "https://api.boyuerichdata.opensphereai.com/v1",
+        ),
         model=os.environ.get("GEMINI_MLLM_MODEL", "gemini-3.1-pro-preview"),
         endpoint_path=os.environ.get("GEMINI_ENDPOINT_PATH", "/v1/chat/completions"),
         timeout_sec=int(os.environ.get("GEMINI_TIMEOUT_SEC", "180")),
         api_key=os.environ.get("MLLM_API_KEY"),
-        max_tokens=int(os.environ.get("GEMINI_MAX_TOKENS", "512")),
+        max_tokens=int(os.environ.get("GEMINI_MAX_TOKENS", "4096")),
         temperature=0.0,
         video_num_frames=int(os.environ.get("GEMINI_VIDEO_NUM_FRAMES", "8")),
     )

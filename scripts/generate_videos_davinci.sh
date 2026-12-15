@@ -2,12 +2,14 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck source=runtime_dirs.sh
+source "$ROOT/scripts/runtime_dirs.sh"
 export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 PYTHON_BIN="${PYTHON:-python3}"
 
 # Editable defaults. Command-line arguments still override these values.
 PROMPT_JSON="${PROMPT_JSON:-data/prompts/A/A1_Speech_Naturalness.json}"
-DAVINCI_DIR="${DAVINCI_MAGIHUMAN_DIR:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/daVinci-MagiHuman/daVinci-MagiHuman}"
+DAVINCI_DIR="${DAVINCI_MAGIHUMAN_DIR:-$ROOT/videogen/daVinci-MagiHuman/daVinci-MagiHuman}"
 OUTPUT_ROOT="${OUTPUT_ROOT:-data/videos/magi}"
 IMAGE_ROOT="${IMAGE_ROOT:-data/image}"
 PROMPT_FIELD="${PROMPT_FIELD:-prompt_magi}"

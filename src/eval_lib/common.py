@@ -8,6 +8,7 @@ from pathlib import Path
 SUPPORTED_DIMENSIONS = ("A", "V", "AV", "AT", "VT", "AVT")
 DEFAULT_PROMPT_ROOT = Path("data/prompts")
 DEFAULT_VIDEO_ROOT = Path("data/videos")
+DEFAULT_IMAGE_ROOT = Path("data/image")
 DEFAULT_OUTPUT_ROOT = Path("outputs")
 DEFAULT_EXPERT_CACHE_DIR = Path("models/expert_model")
 DEFAULT_VIDEO_MODEL_NAME = "seed"

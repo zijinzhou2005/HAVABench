@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -12,6 +13,11 @@ DEFAULT_INSIGHTFACE_MIN_VALID_FRAMES = 3
 
 
 def build_default_insightface_runtime(cache_dir: Path) -> dict:
+    providers = [
+        provider.strip()
+        for provider in os.getenv("INSIGHTFACE_PROVIDERS", "CPUExecutionProvider").split(",")
+        if provider.strip()
+    ]
     return {
         "root_dir": cache_dir / "insightface",
         "model_pack": DEFAULT_INSIGHTFACE_MODEL_PACK,
@@ -19,7 +25,7 @@ def build_default_insightface_runtime(cache_dir: Path) -> dict:
         "det_thresh": DEFAULT_INSIGHTFACE_DET_THRESH,
         "max_sampled_frames": DEFAULT_INSIGHTFACE_MAX_SAMPLED_FRAMES,
         "min_valid_frames": DEFAULT_INSIGHTFACE_MIN_VALID_FRAMES,
-        "providers": ["CUDAExecutionProvider", "CPUExecutionProvider"],
+        "providers": providers or ["CPUExecutionProvider"],
     }
 
 

@@ -8,10 +8,15 @@ import time
 from pathlib import Path
 from typing import Any
 
+from video_generation.generation_receipt import (
+    remove_generation_receipt,
+    write_generation_receipt,
+)
+
 
 DEFAULT_PROMPT_JSON = Path("data/prompts/A/A1_Speech_Naturalness.json")
 DEFAULT_OVI_DIR = Path(
-    os.getenv("OVI_DIR", "/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/Ovi")
+    os.getenv("OVI_DIR", str(Path(__file__).resolve().parents[2] / "videogen" / "Ovi"))
 )
 DEFAULT_VIDEO_MODEL_NAME = "ovi"
 
@@ -148,6 +153,7 @@ def build_jobs(args: argparse.Namespace) -> list[dict[str, Any]]:
                 "sample_id": sample.get("sample_id"),
                 "mode": mode,
                 "prompt": prompt,
+                "prompt_field": args.prompt_field,
                 "image_path": str(image_path) if image_path else None,
                 "target_path": str(target_path),
                 "seed": args.seed + (sample_id - 1) * args.seed_step,
@@ -225,6 +231,7 @@ def run_job(args: argparse.Namespace, engine: Any, job: dict[str, Any]) -> None:
         return
     if args.overwrite:
         target_path.unlink(missing_ok=True)
+        remove_generation_receipt(target_path)
 
     video_frame_height_width = [args.height, args.width] if job["mode"] == "t2v" else None
     print(
@@ -249,6 +256,18 @@ def run_job(args: argparse.Namespace, engine: Any, job: dict[str, Any]) -> None:
     save_video(str(target_path), generated_video, generated_audio, fps=args.fps, sample_rate=args.sample_rate)
     if generated_image is not None and args.save_generated_image:
         generated_image.save(target_path.with_suffix(".png"))
+    write_generation_receipt(
+        media_path=target_path,
+        job=job,
+        model="ovi",
+        generator_config={
+            "height": args.height,
+            "width": args.width,
+            "fps": args.fps,
+            "sample_steps": args.sample_steps,
+            "seed": job["seed"],
+        },
+    )
     elapsed = time.time() - start
     print(f"[Saved] #{job['id']:03d} {target_path} ({elapsed:.1f}s)")
 

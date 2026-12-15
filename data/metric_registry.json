@@ -133,7 +133,9 @@
         "continuity_and_artifacts"
       ],
       "expert_models": [
-        "DNSMOS"
+        "DNSMOS",
+        "NISQA",
+        "NISQA-TTS"
       ],
       "global_embedding_alignment": false,
       "metric_id": "A1_Speech_Naturalness",
@@ -327,7 +329,9 @@
         "target_region_visibility",
         "structure_only_boundary"
       ],
-      "expert_models": [],
+      "expert_models": [
+        "OpenCV/skimage low-level artifact proxy (auxiliary)"
+      ],
       "global_embedding_alignment": false,
       "metric_id": "V2_Structural_Integrity_Artifacts",
       "legacy_metric_ids": [
@@ -382,7 +386,9 @@
         "human_scale_speed_plausibility",
         "motion_only_boundary"
       ],
-      "expert_models": [],
+      "expert_models": [
+        "OpenCV/skimage optical-flow motion-continuity proxy (auxiliary)"
+      ],
       "global_embedding_alignment": false,
       "metric_id": "V3_Motion_Continuity",
       "legacy_metric_ids": [
@@ -437,7 +443,9 @@
         "local_syllable_and_pause_alignment",
         "mouth_visibility_under_condition"
       ],
-      "expert_models": [],
+      "expert_models": [
+        "OpenCV/soundfile audio-mouth motion lip-sync proxy (auxiliary)"
+      ],
       "global_embedding_alignment": false,
       "metric_id": "AV1_Lip_Sync",
       "legacy_metric_ids": [
@@ -488,7 +496,9 @@
         "turn_order_and_silence_match",
         "layout_judgeability_under_condition"
       ],
-      "expert_models": [],
+      "expert_models": [
+        "OpenCV/soundfile active-speaker gross proxy (auxiliary)"
+      ],
       "global_embedding_alignment": false,
       "metric_id": "AV2_Speaker_Attribution_Turn_Taking",
       "legacy_metric_ids": [
@@ -548,7 +558,9 @@
         "ordered_sound_sequence",
         "offscreen_cue_to_human_reaction"
       ],
-      "expert_models": [],
+      "expert_models": [
+        "OpenCV/soundfile audio-visual event-onset proxy (auxiliary)"
+      ],
       "global_embedding_alignment": false,
       "metric_id": "AV3_Action_Sync",
       "legacy_metric_ids": [
@@ -568,7 +580,12 @@
         "instruction_fidelity"
       ],
       "prompt_families": [
-        "recall_prompt"
+        "single_keyword_or_name_recall",
+        "short_list_recall",
+        "single_sentence_recall",
+        "number_date_name_recall",
+        "ordered_steps_recall",
+        "compact_brief_recall"
       ],
       "pool_type": "dedicated_pool_required",
       "used_tag_types": [
@@ -656,7 +673,9 @@
         "pronunciation_tone_stress_intonation",
         "stability_under_style_or_tempo"
       ],
-      "expert_models": [],
+      "expert_models": [
+        "OpenAI Whisper ASR text-match auxiliary"
+      ],
       "global_embedding_alignment": false,
       "metric_id": "AT2_Language_Intelligibility",
       "legacy_metric_ids": [
@@ -826,7 +845,9 @@
         "scene_background_coherence_or_required_evolution",
         "reference_subject_anchor_preservation"
       ],
-      "expert_models": [],
+      "expert_models": [
+        "OpenCV/skimage low-level scene-motion proxy (auxiliary)"
+      ],
       "global_embedding_alignment": false,
       "metric_id": "VT2_Scene_Motion_Ability_TI2V",
       "legacy_metric_ids": [
@@ -1252,7 +1273,9 @@
         "screen_text_dynamic_stability",
         "ui_action_sync_layout_stability"
       ],
-      "expert_models": [],
+      "expert_models": [
+        "OpenCV low-level UI-layout proxy (auxiliary; no OCR)"
+      ],
       "global_embedding_alignment": false,
       "metric_id": "AVT5_UI_Screen_Layout_Reconstruction",
       "legacy_metric_ids": [

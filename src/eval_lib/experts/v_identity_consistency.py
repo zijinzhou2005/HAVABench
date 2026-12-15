@@ -67,7 +67,7 @@ def evaluate(sample: dict, media: PreparedMedia, runtime: dict) -> dict:
 
     if len(observations) < min_valid_frames:
         return {
-            "status": "error",
+            "status": "unjudgeable_no_eligible_face_track",
             "reason": "insufficient_valid_face_track",
             "input_modality": "video_only",
             "diagnostics": build_track_diagnostics(track, observations),
@@ -97,6 +97,16 @@ def evaluate(sample: dict, media: PreparedMedia, runtime: dict) -> dict:
             "coverage_100": coverage_100,
         },
         IDENTITY_WEIGHTS,
+    )
+    calibration = build_calibration_metadata(
+        sample=sample,
+        final_score_100=final_score_100,
+        sampled_frames=sampled_frames,
+        valid_track_frames=len(observations),
+        coverage=coverage,
+        reference_mean=reference_mean,
+        reference_p10=reference_p10,
+        adjacent_mean=adjacent_mean,
     )
 
     return {
@@ -131,8 +141,12 @@ def evaluate(sample: dict, media: PreparedMedia, runtime: dict) -> dict:
             "coverage_100": coverage_100,
             "final_score_100": final_score_100,
         },
+        "calibration": calibration,
         "paper_report": {
             "v_visual_temporal_face_consistency_100": final_score_100,
+            "v_visual_temporal_face_consistency_proxy_100": final_score_100,
+            "v_visual_temporal_face_consistency_proxy_reliability": calibration["reliability_level"],
+            "v_visual_temporal_face_consistency_proxy_recommended_use": calibration["recommended_use"],
         },
         "diagnostics": {
             "sampled_frame_indices": track["frame_indices"],
@@ -141,6 +155,72 @@ def evaluate(sample: dict, media: PreparedMedia, runtime: dict) -> dict:
         },
     }
 
+
+
+def build_calibration_metadata(
+    *,
+    sample: dict,
+    final_score_100: float,
+    sampled_frames: int,
+    valid_track_frames: int,
+    coverage: float,
+    reference_mean: float,
+    reference_p10: float,
+    adjacent_mean: float,
+) -> dict:
+    prompt_family = str(sample.get("prompt_family") or "")
+    flags: list[str] = []
+    if coverage < 0.50:
+        flags.append("low_face_track_coverage")
+    elif coverage < 0.75:
+        flags.append("moderate_face_track_coverage")
+    if valid_track_frames < 8:
+        flags.append("few_valid_face_frames")
+    if reference_mean - reference_p10 > 0.35:
+        flags.append("large_reference_tail_drop")
+    if reference_p10 < 0.15:
+        flags.append("very_low_worst_case_similarity")
+    if prompt_family in {"occlusion_reappearance_consistency", "viewpoint_reappearance_consistency"}:
+        flags.append("pose_or_occlusion_sensitive_family")
+
+    needs_confirmation = bool(
+        flags
+        and (
+            final_score_100 < 75.0
+            or "low_face_track_coverage" in flags
+            or "pose_or_occlusion_sensitive_family" in flags
+        )
+    )
+    if coverage < 0.50 or valid_track_frames < 8:
+        reliability_level = "low"
+    elif needs_confirmation:
+        reliability_level = "medium"
+    else:
+        reliability_level = "high"
+
+    if reliability_level == "high":
+        recommended_use = "use_as_auxiliary"
+    else:
+        recommended_use = "requires_visual_confirmation"
+
+    return {
+        "metric_role": "auxiliary_face_track_proxy_not_final_metric_score",
+        "recommended_use": recommended_use,
+        "reliability_level": reliability_level,
+        "calibration_flags": flags,
+        "prompt_family": prompt_family,
+        "sampled_frames": sampled_frames,
+        "valid_track_frames": valid_track_frames,
+        "coverage": coverage,
+        "reference_mean_cosine": reference_mean,
+        "reference_p10_cosine": reference_p10,
+        "adjacent_mean_cosine": adjacent_mean,
+        "final_score_100": final_score_100,
+        "interpretation": (
+            "Low or medium reliability cases should be checked with a visual/Gemini audit before treating "
+            "the face-track score as evidence of V1 identity drift, especially for viewpoint or occlusion prompts."
+        ),
+    }
 
 def collect_primary_face_track(video_path: Path, analysis_app, max_sampled_frames: int) -> dict:
     import cv2
@@ -242,7 +322,10 @@ def select_primary_face(
     best_score = -1.0
 
     for face in faces:
-        bbox = tuple(float(value) for value in face.bbox.tolist())
+        bbox_values = np.asarray(face.bbox, dtype=np.float32).reshape(-1)
+        if bbox_values.shape[0] < 4:
+            continue
+        bbox = tuple(float(value) for value in bbox_values[:4])
         embedding = normalize_embedding(np.asarray(face.embedding, dtype=np.float32))
         det_score = float(face.det_score)
         area_ratio = compute_area_ratio(bbox, frame_width, frame_height)
@@ -284,7 +367,7 @@ def build_reference_embedding(observations: list[FaceTrackObservation]) -> tuple
     stacked = np.stack([np.asarray(observation.embedding, dtype=np.float32) for observation in selected], axis=0)
     averaged = stacked.mean(axis=0)
     normalized = normalize_embedding(averaged)
-    return tuple(normalized.tolist())
+    return tuple(float(value) for value in normalized)
 
 
 def normalize_embedding(embedding) -> tuple[float, ...]:

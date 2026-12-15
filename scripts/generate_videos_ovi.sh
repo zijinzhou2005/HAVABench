@@ -5,9 +5,11 @@ fi
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-OVI_DIR="${OVI_DIR:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/videogen/Ovi}"
+# shellcheck source=runtime_dirs.sh
+source "$ROOT/scripts/runtime_dirs.sh"
+OVI_DIR="${OVI_DIR:-$ROOT/videogen/Ovi}"
 export PYTHONPATH="$ROOT/src:$OVI_DIR${PYTHONPATH:+:$PYTHONPATH}"
-PYTHON_BIN="${PYTHON:-/inspire/hdd/project/qproject-fundationmodel/public/zijin/miniconda3/envs/ovi/bin/python}"
+PYTHON_BIN="${PYTHON:-python3}"
 
 # Editable defaults. Command-line arguments still override these values.
 PROMPT_JSON="${PROMPT_JSON:-data/prompts/A/A1_Speech_Naturalness.json}"
