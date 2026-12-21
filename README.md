@@ -26,6 +26,8 @@ modality-isolated, premise-gated route that releases a per-decision trace.
   tables; evaluated on four open-source generators plus MOVA and proprietary
   model-compatible subsets.
 
+![HAVABench metric taxonomy](docs/figures/fig1_metric_taxonomy.png)
+
 ## What HAVABench evaluates
 
 | Dim. | Metric | What the metric checks |
@@ -69,6 +71,8 @@ modality-isolated, premise-gated route that releases a per-decision trace.
   20-metric macro is a summary, and aggregations that are not stable
   (e.g. ordering within the top-2 or bottom-2 sets) are reported as sets.
 
+![Expert-supervised evaluator search](docs/figures/fig2_autoresearch.png)
+
 ## Quick start
 
 ```bash
@@ -97,13 +101,38 @@ serving, media layout, metric-to-evaluator map, expert-only mode) and
   `label_distributions.csv`, `premise_relation.csv`, `matched_subset.csv`:
   audit and analysis tables.
 
-| Generator | 20-metric macro |
-| --- | --- |
-| MagiHuman | 50.9 |
-| Ovi | 48.7 |
-| NAVA | 42.7 |
-| LTX-Video 2.3 | 40.5 |
-| MOVA (14 prompts/metric subset) | 44.3 |
+![Metric-level generator profiles](docs/figures/fig0_model_profiles.png)
+
+Main results (joint score, 0–100; A/B/C → 100/50/0). The four open-source
+models use the full 1,328-prompt suite; `*` marks model-compatible subsets
+(MOVA: 14 prompts/metric; proprietary systems: 6 prompts/metric), which are
+diagnostic rather than paired full-suite rankings.
+
+| Dim. | Metric | MagiHuman | Ovi | NAVA | LTX-Video 2.3 | MOVA* | Seedance 2.0* | Veo 3.1 Fast* | Wan 2.7* |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A | A1 Speech Naturalness | 36.1 | 32.9 | 23.1 | 54.2 | 71.4 | 83.3 | 50.0 | 58.3 |
+| A | A2 Timbre Correctness | 59.4 | 62.5 | 53.1 | 87.5 | 92.9 | 100.0 | 100.0 | 83.3 |
+| V | V1 Temporal Consistency | 100.0 | 97.9 | 93.8 | 95.8 | 89.3 | 100.0 | 100.0 | 100.0 |
+| V | V2 Structural Integrity | 95.8 | 91.7 | 85.8 | 18.3 | 57.1 | 100.0 | 100.0 | 100.0 |
+| V | V3 Motion Continuity | 79.2 | 77.1 | 63.5 | 70.8 | 28.6 | 83.3 | 100.0 | 100.0 |
+| AV | AV1 Lip Sync | 94.2 | 75.0 | 91.7 | 69.2 | 100.0 | 83.3 | 100.0 | 100.0 |
+| AV | AV2 Speaker Attribution | 8.3 | 11.5 | 25.0 | 9.4 | 10.7 | 58.3 | 25.0 | 41.7 |
+| AV | AV3 Action-Sound Sync | 12.5 | 2.6 | 9.9 | 9.9 | 7.1 | 0.0 | 16.7 | 16.7 |
+| AT | AT1 Text Recall | 54.2 | 30.6 | 23.6 | 31.9 | 42.9 | 33.3 | 41.7 | 50.0 |
+| AT | AT2 Language Intelligibility | 38.9 | 29.2 | 13.9 | 63.9 | 21.4 | 75.0 | 50.0 | 16.7 |
+| AT | AT3 Contextual Speech | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 75.0 | 83.3 | 0.0 |
+| VT | VT1 Subject/Scene Grounding | 86.7 | 75.0 | 51.7 | 20.8 | 32.1 | 100.0 | 100.0 | 83.3 |
+| VT | VT2 TI2V Scene Motion | 95.0 | 100.0 | 94.2 | 76.7 | 85.7 | 100.0 | 100.0 | 100.0 |
+| VT | VT3 Prompt Following | 78.3 | 70.0 | 53.3 | 24.2 | 46.4 | 100.0 | 91.7 | 66.7 |
+| VT | VT4 Camera Control | 75.0 | 64.6 | 79.2 | 52.1 | 46.4 | 100.0 | 100.0 | 100.0 |
+| AVT | AVT1 In-Video Text | 32.1 | 50.6 | 23.8 | 42.3 | 57.1 | 100.0 | 50.0 | 66.7 |
+| AVT | AVT2 Format Fidelity | 13.2 | 20.1 | 13.9 | 20.8 | 14.3 | 91.7 | 100.0 | 16.7 |
+| AVT | AVT3 Rare-Scene Coherence | 0.7 | 13.2 | 3.5 | 3.5 | 14.3 | 91.7 | 83.3 | 16.7 |
+| AVT | AVT4 Dense Prompt Compliance | 28.3 | 23.8 | 14.6 | 18.3 | 17.9 | 58.3 | 25.0 | 41.7 |
+| AVT | AVT5 UI/Screen Layout | 29.8 | 45.8 | 35.7 | 39.9 | 50.0 | 50.0 | 50.0 | 50.0 |
+| | **20-metric macro** | **50.9** | **48.7** | **42.7** | **40.5** | **44.3** | **79.2** | **73.3** | **60.4** |
+
+![Qualitative failure cases](docs/figures/fig3_failure_cases.png)
 
 The released result tables cover these open-source generators (bring your own
 checkpoints; this repository does not redistribute them):
