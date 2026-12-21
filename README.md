@@ -6,29 +6,70 @@
 [![ModelScope Dataset](https://img.shields.io/badge/ModelScope-Dataset-orange.svg)](https://modelscope.cn/datasets/zijin2005/HAVABench)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Accepted at **AAAI 2027**. This repository provides the HAVABench prompt suite,
-metric registry, frozen evaluator routes, evaluation code, local expert
-runtimes, model-serving scripts, and released result tables.
+Accepted at **AAAI 2027**.
 
-## Overview
+HAVABench is a **failure-driven, metric-first diagnostic benchmark** for
+human-centric joint audio-video generation. Instead of compressing evaluation
+into a single scalar or a few broad dimensions, it defines 20 fine-grained
+metrics from recurring generation failures, and evaluates each one with a
+modality-isolated, premise-gated route that releases a per-decision trace.
 
-HAVABench is a failure-driven, metric-first diagnostic benchmark for
-human-centric joint audio-video generation:
+- **1,328 prompts** (664 T2V + 664 TI2V) across **6 dimensions** and
+  **20 metrics**.
+- **Modality-isolated evaluation**: audio metrics see audio only, video metrics
+  see muted video, cross-modal metrics see only the required modalities.
+- **Premise gates**: a missing person, action, sound, text or format is scored
+  `C` rather than partial credit, so omission cannot be rewarded.
+- **A/B/C labels** (100/50/0 for reporting) backed by deterministic
+  per-sample traces (premise status -> relation -> gate -> label).
+- Released prompts, metric registry, frozen evaluator routes, and result
+  tables; evaluated on four open-source generators plus MOVA and proprietary
+  model-compatible subsets.
 
-- **6 modality-hierarchical dimensions**: Audio (A), Video (V), Audio-Video
-  alignment (AV), Audio-Text alignment (AT), Video-Text alignment (VT), and
-  Audio-Video-Text joint consistency (AVT).
-- **20 fine-grained metrics** covering 1,328 prompts (664 T2V + 664 TI2V).
-- **A/B/C labels** (mapped to 100/50/0 for reporting) with explicit premise
-  gates and deterministic decision traces.
-- **Modality-isolated evaluation**: audio metrics receive audio only, video
-  metrics receive muted video, and cross-modal metrics receive only the
-  required modalities.
+## What HAVABench evaluates
 
-## Quick Start (from scratch)
+| Dim. | Metric | What the metric checks |
+| --- | --- | --- |
+| A | A1 Speech Naturalness | Speech stays intelligible and human-like in articulation, prosody, pacing, and continuity, without severe acoustic artifacts. |
+| A | A2 Timbre Correctness | Requested voice, instrument, animal, or material source has the right identity, stays stable, and is not replaced by competing audio. |
+| V | V1 Temporal Consistency | Identity, clothing, props, lighting, and scene anchors persist through pose changes and occlusion. |
+| V | V2 Structural Integrity | Faces, hands, bodies, objects, and contact regions remain plausible without melting, tearing, or local corruption. |
+| V | V3 Motion Continuity | The requested action completes through smooth transitions without freezing, looping, jumping, or teleporting. |
+| AV | AV1 Lip Sync | Mouth motion starts, pauses, and ends with speech at global and local time scales, including side views and partial occlusion. |
+| AV | AV2 Speaker Attribution | Each voice belongs to the correct visible person; turns, interruptions, pauses, and silent-listener behavior occur in order. |
+| AV | AV3 Action–Sound Sync | Requested actions and sounds exist, share the right source, and match in onset, count, order, rhythm, and duration. |
+| AT | AT1 Text Recall | Generated speech reproduces required words, names, numbers, and ordered instructions exactly. |
+| AT | AT2 Language Intelligibility | Speech uses the requested language or accent and remains understandable under rate, emotion, and background changes. |
+| AT | AT3 Contextual Speech | Unconstrained speech contains concrete scenario-relevant content and avoids filler, repetition, or prompt reading. |
+| VT | VT1 Subject/Scene Grounding | Requested person, role, appearance, props, actions, and setting are visibly realized rather than replaced by a generic scene. |
+| VT | VT2 TI2V Scene Motion | A reference image is preserved while the requested subject and scene motion occurs, stays continuous, and reaches its end state. |
+| VT | VT3 Prompt Following | All required entities, attributes, actions, spatial relations, and temporal order are visibly executed. |
+| VT | VT4 Camera Control | The requested camera path, direction, timing, framing, and endpoint are followed while subjects remain coherent. |
+| AVT | AVT1 In-Video Text | Required text is present, exact, readable, correctly placed, temporally stable, and consistent with action and speech. |
+| AVT | AVT2 Format Fidelity | The output preserves the requested program identity, layout, shot sequence, pacing, and style. |
+| AVT | AVT3 Rare-Scene Coherence | An uncommon or fictional premise is actually realized and stays internally consistent across setting, action, sound, and speech. |
+| AVT | AVT4 Dense Prompt Compliance | All atomic visual, speech, sound, text, camera, and timeline constraints are jointly satisfied in order. |
+| AVT | AVT5 UI/Screen Layout | Requested interface type, regions, controls, overlays, labels, and human–screen interaction are recognizable and stable. |
 
-At a glance — one Python environment, one model download, one vLLM judge
-server, then evaluate:
+## Evaluation design
+
+- **Evaluator routes** combine `Qwen3-Omni` (audio and general multimodal
+  evidence), `Qwen3.5` (high-resolution visual and temporal evidence), and
+  narrow specialists (ASR, OCR, lip-sync, active-speaker, face identity,
+  speech quality, audio-event models). Specialists act as gates or structured
+  evidence rather than being averaged into a single scalar.
+- **Frozen route registry**: `data/evaluator_routes_v1.json` specifies, per
+  metric, the evidence extractors, decision policy, and hard gates.
+- **Per-decision traces**: every evaluated sample records its premise status,
+  evidence, gate outcome, fallback, and final label.
+- **Human audit**: an 80-video, three-annotator audit (four prompts per metric,
+  60/20 split) supports evaluator development; both splits are
+  development-internal and no external generalization is claimed.
+- **Results**: per-metric profiles are the primary output; the equal-weight
+  20-metric macro is a summary, and aggregations that are not stable
+  (e.g. ordering within the top-2 or bottom-2 sets) are reported as sets.
+
+## Quick start
 
 ```bash
 conda create -n havabench python=3.10 -y && conda activate havabench
@@ -40,230 +81,15 @@ modelscope download --dataset zijinzhou2005/HAVABench \
 bash scripts/run_metric_eval.sh V1 my_model     # evaluate a metric
 ```
 
-### 1. Environment
+See [docs/quickstart.md](docs/quickstart.md) for the full setup (model links,
+serving, media layout, metric-to-evaluator map, expert-only mode) and
+[ENVIRONMENT.md](ENVIRONMENT.md) for environment details.
 
-Requirements:
+## Released results
 
-- Linux, Python **3.10**
-- `ffmpeg` available in `PATH`
-- An NVIDIA GPU for local vLLM judging. `Qwen3-Omni-30B-A3B` is large; use a
-  GPU with enough memory (or tensor parallelism) and reserve disk space for the
-  weights.
+`results/` contains the result tables behind the paper:
 
-```bash
-conda create -n havabench python=3.10 -y
-conda activate havabench
-python -m pip install -U pip
-python -m pip install vllm
-python -m pip install -r requirements.txt
-```
-
-Install `vllm` first, then `requirements.txt`; this keeps the `numpy` /
-`numba` stack compatible with vLLM. See [ENVIRONMENT.md](ENVIRONMENT.md) for
-the non-vLLM expert-only setup and details.
-
-### 2. Download model weights
-
-```bash
-# Qwen3-Omni-30B-A3B-Instruct + InsightFace + DNSMOS + CLAP
-bash scripts/download_models.sh
-
-# Optional: also pre-download an OpenAI Whisper model for the AT1/AT2 ASR expert
-# (requires: python -m pip install openai-whisper)
-bash scripts/download_models.sh --experts-only --whisper-model tiny
-
-# Verify downloaded assets
-bash scripts/download_models.sh --check
-```
-
-What the script downloads:
-
-| Asset | Default location | Used by |
-| --- | --- | --- |
-| [`Qwen/Qwen3-Omni-30B-A3B-Instruct`](https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct) | `models/MLLM/huggingface/hub/` | MLLM judge for all metrics |
-| [InsightFace `buffalo_l`](https://github.com/deepinsight/insightface/tree/master/model_zoo) | `models/expert_model/insightface/models/buffalo_l/` | V1 face-consistency expert |
-| [DNSMOS ONNX models](https://github.com/microsoft/DNS-Challenge/tree/master/DNSMOS) | `models/expert_model/dnsmos/` | A1 speech-quality expert |
-| [CLAP `laion/clap-htsat-unfused`](https://huggingface.co/laion/clap-htsat-unfused) | `models/expert_model/a2_clap/` | A2 / AV3 audio-semantic experts |
-
-Optional experts (linked to their upstream projects):
-[OpenAI Whisper](https://github.com/openai/whisper) (`--whisper-model`),
-[NISQA](https://github.com/gabrielmittag/NISQA) (`--run-nisqa`).
-
-Useful options:
-
-- `--variant thinking` or `--variant both` for
-  [`Qwen3-Omni-30B-A3B-Thinking`](https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Thinking).
-- `--qwen-only` / `--experts-only` to split downloads.
-- `HF_ENDPOINT=https://hf-mirror.com bash scripts/download_models.sh` to use a
-  Hugging Face mirror.
-
-### 3. Start the judge server
-
-```bash
-# Single GPU endpoint on http://127.0.0.1:8901
-bash scripts/serve_qwen3_omni_vllm.sh
-
-# Optional smoke test (in another shell)
-bash scripts/check_qwen_omni_vllm.sh --base-url http://127.0.0.1:8901 \
-  --model qwen3-omni-30b-a3b-instruct
-```
-
-For multi-GPU data-parallel serving:
-
-```bash
-PARALLEL_WORKERS=8 bash scripts/serve_qwen3_omni_vllm.sh
-# The script prints the MLLM_BASE_URLS and MLLM_MODEL values to export.
-```
-
-For a single-GPU run, the default endpoint `http://127.0.0.1:8901` and default
-model name `qwen3-omni-30b-a3b-instruct` are used automatically by the
-evaluation commands below.
-
-### 4. Prepare benchmark media
-
-The prompt JSON files under `data/prompts/` are included in this repository.
-Generated videos, reference images, and model checkpoints are large and are not
-tracked in git.
-
-Video layout expected by the evaluators:
-
-```text
-data/videos/<video_model_name>/<sample.video_path>
-```
-
-For example, for a model folder named `my_model`:
-
-```text
-data/videos/my_model/A/A1_Speech_Naturalness/A1_001.mp4
-data/videos/my_model/V/V1_Visual_Temporal_Consistency/V1_001.mp4
-data/videos/my_model/AVT/AVT4_Dense_Prompt_Compliance/AVT4_001.mp4
-```
-
-The relative path comes from the `video_path` field of each sample in
-`data/prompts/<dim>/<MetricId>.json`.
-
-TI2V samples also reference a reference image at `image_path`, looked up under
-`data/image/`:
-
-```text
-data/image/VT/VT2_Scene_Motion_Ability_TI2V/VT2_001.png
-```
-
-The 664 reference images are hosted on ModelScope; download them into
-`data/image/`:
-
-```bash
-python -m pip install modelscope
-modelscope download --dataset zijin2005/HAVABench \
-  --include "image/*" --local_dir data
-```
-
-Or pass `--image-root` to the evaluator. If you only evaluate your own
-generated videos, the judge routes that do not require a reference image work
-without them.
-
-### 5. Evaluate any metric
-
-A unified entry point selects the appropriate Qwen3-Omni judge for a metric:
-
-```bash
-# Evaluate one metric for one video model folder
-bash scripts/run_metric_eval.sh V1 my_model
-
-# Useful options
-bash scripts/run_metric_eval.sh AVT4 my_model --limit 2
-bash scripts/run_metric_eval.sh A1 my_model --video-root /path/to/videos --ids 1,2
-bash scripts/run_metric_eval.sh VT3 my_model --base-urls http://127.0.0.1:8901
-```
-
-Run `bash scripts/run_metric_eval.sh --help` for all options. Results are
-written under `outputs/metric_eval/` by default:
-
-- Specialized / two-stage judges: `<output>/<metric>/<timestamp>/samples.csv`,
-  `aggregate_*.csv`, `summary.json`, and `per_sample/*.json`.
-- Generic Qwen judge for A1/AT1/AT2/AT3: `outputs/metric_eval/<video_model>/...`
-  with `all_results.json`, `summary.json`, and `per_sample/*.json`.
-
-#### Metric-to-evaluator map
-
-| Metric | Short | `run_metric_eval.sh` evaluator | Output score |
-| --- | --- | --- | --- |
-| A1 Speech Naturalness | `A1` | `src/evaluate.py` Q1–Q4 judge (+ optional DNSMOS expert) | per-question diagnostic summary; expert scores separate |
-| A2 Timbre Correctness | `A2` | specialized two-stage Qwen judge | deterministic 0–100 score |
-| AT1 Text Recall | `AT1` | `src/evaluate.py` Q1–Q4 judge (+ optional Whisper ASR expert) | per-question / ASR expert scores |
-| AT2 Language Intelligibility | `AT2` | `src/evaluate.py` Q1–Q5 judge (+ optional Whisper ASR expert) | per-question / ASR expert scores |
-| AT3 Contextual Speech | `AT3` | `src/evaluate.py` Q1–Q5 judge | per-question diagnostic summary |
-| AV1 Lip Sync | `AV1` | specialized two-stage Qwen judge | deterministic 0–100 score |
-| AV2 Speaker Attribution | `AV2` | specialized two-stage Qwen judge | deterministic 0–100 score |
-| AV3 Action Sync | `AV3` | specialized two-stage Qwen judge | deterministic 0–100 score |
-| AVT1 In-Video Text | `AVT1` | two-stage visible-text Qwen judge | deterministic 0–100 score |
-| AVT2 Format Fidelity | `AVT2` | two-stage format-fidelity Qwen judge | deterministic 0–100 score |
-| AVT3 Rare-Scene Coherence | `AVT3` | two-stage rare-scene Qwen judge | deterministic 0–100 score |
-| AVT4 Dense Prompt Compliance | `AVT4` | two-stage dense-prompt Qwen judge | deterministic 0–100 score |
-| AVT5 UI/Screen Layout | `AVT5` | two-stage UI-layout Qwen judge | deterministic 0–100 score |
-| V1 Temporal Consistency | `V1` | specialized two-stage Qwen judge (+ InsightFace expert) | deterministic 0–100 score |
-| V2 Structural Integrity | `V2` | specialized two-stage Qwen judge | deterministic 0–100 score |
-| V3 Motion Continuity | `V3` | specialized two-stage Qwen judge | deterministic 0–100 score |
-| VT1 Subject/Scene Grounding | `VT1` | specialized two-stage Qwen judge | deterministic 0–100 score |
-| VT2 TI2V Scene Motion | `VT2` | specialized two-stage Qwen judge (+ reference image) | deterministic 0–100 score |
-| VT3 Prompt Following | `VT3` | specialized two-stage Qwen judge | deterministic 0–100 score |
-| VT4 Camera Control | `VT4` | specialized two-stage Qwen judge | deterministic 0–100 score |
-
-For A1/AT1/AT2/AT3, add `--with-experts` to also run local experts
-(DNSMOS for A1; Whisper ASR when the `whisper` CLI is installed). Expert
-outputs are stored separately from MLLM outputs and are never blindly averaged
-into a single scalar.
-
-#### Running batches and the original reportable suite
-
-```bash
-# Broad Qwen3-Omni reportable targets + AVT two-stage routes
-bash scripts/run_qwenomni_reportable_suite.sh \
-  --video-models ltx23,magi,nava,ovi \
-  --output-root outputs/qwenomni_suite
-```
-
-The repository also includes the lower-level entry points used by the unified
-runner:
-
-```bash
-python src/evaluate.py --target A1_Speech_Naturalness --video-model-name my_model \
-  --run-mllm --mllm-model qwen3-omni-30b-a3b-instruct \
-  --mllm-base-urls http://127.0.0.1:8901
-
-bash scripts/run_qwen_specialized_metric_judge.sh --metrics V1 --video-models my_model
-bash scripts/run_qwen_dense_prompt_judge.sh --video-models my_model
-```
-
-### 6. Expert-only evaluation
-
-The main Python evaluator can run registered local experts without an MLLM:
-
-```bash
-python src/evaluate.py \
-  --target A1_Speech_Naturalness \
-  --video-model-name my_model \
-  --run-expert \
-  --no-run-mllm
-
-python src/evaluate.py \
-  --target V1_Visual_Temporal_Consistency \
-  --video-model-name my_model \
-  --run-expert \
-  --no-run-mllm
-```
-
-Expert assets are looked up under `models/expert_model/` by default and can be
-redirected with `--expert-asset-dir` or `HAVA_EXPERT_CACHE_DIR`.
-`--auto-download-experts` (default on) only covers assets with implemented
-downloaders (currently NISQA); the download script pre-fetches the other public
-assets.
-
-## Relationship to the Released Paper Results
-
-`results/` contains the released result tables behind the paper:
-
-- `formal_metric_route_results_20x4_20260728.csv` (+ manifest): 20 metrics × 4
+- `formal_metric_route_results_20x4_20260728.csv` (+ manifest): 20 metrics x 4
   open-source models under the frozen routes.
 - `extension_subset_results_20260729.json`: MOVA and proprietary
   model-compatible extension subsets.
@@ -271,7 +97,13 @@ assets.
   `label_distributions.csv`, `premise_relation.csv`, `matched_subset.csv`:
   audit and analysis tables.
 
-### Evaluated generators
+| Generator | 20-metric macro |
+| --- | --- |
+| MagiHuman | 50.9 |
+| Ovi | 48.7 |
+| NAVA | 42.7 |
+| LTX-Video 2.3 | 40.5 |
+| MOVA (14 prompts/metric subset) | 44.3 |
 
 The released result tables cover these open-source generators (bring your own
 checkpoints; this repository does not redistribute them):
@@ -284,16 +116,14 @@ checkpoints; this repository does not redistribute them):
 | Ovi | https://arxiv.org/abs/2510.01284 |
 | MOVA | https://arxiv.org/abs/2602.08794 |
 
-The frozen route registry is `data/evaluator_routes_v1.json`. The paper's
-frozen routes combine Qwen3-Omni perception with specialist evidence from
-additional extractors/models (including Qwen3.5-35B-A3B, Qwen3-ASR-1.7B, and
-local specialist detectors such as SyncNet/Light-ASD for some metrics). The
-public quick-start above uses the included Qwen3-Omni judges and local experts;
-it is not a bit-exact reimplementation of every paper-side specialist
-extractor. Per-metric definitions, policies, and hard gates are fully
-specified in `data/metric_registry.json` and `data/evaluator_routes_v1.json`.
+The paper's frozen routes use Qwen3-Omni, Qwen3.5-35B-A3B, Qwen3-ASR-1.7B and
+local specialist detectors such as SyncNet/Light-ASD for some metrics. The
+public quick start uses the included Qwen3-Omni judges and local experts; it is
+not a bit-exact reimplementation of every paper-side specialist extractor.
+Per-metric definitions, policies, and hard gates are specified in
+`data/metric_registry.json` and `data/evaluator_routes_v1.json`.
 
-## Repository Layout
+## Repository layout
 
 ```text
 HAVABench/
@@ -305,7 +135,7 @@ HAVABench/
 ├── src/
 │   ├── evaluate.py                     # main evaluation entry point
 │   ├── eval_lib/                       # judges, policies, experts, media utilities
-│   ├── eval_tools/                     # specialized Qwen/Gemini judge CLIs
+│   ├── eval_tools/                     # specialized Qwen judge CLIs
 │   ├── prompt_tools/                   # prompt maintenance tools
 │   ├── video_generation/               # generator wrappers (bring your own checkpoints)
 │   └── image_generation/               # reference-image helpers
@@ -316,7 +146,7 @@ HAVABench/
 │   ├── run_qwen*_judge.sh              # specialized Qwen judge entry points
 │   └── runtime_dirs.sh
 ├── tests/                              # unit tests (pytest)
-├── docs/                               # detailed workflow notes
+├── docs/                               # quickstart and workflow notes
 ├── results/                            # released result tables
 ├── ENVIRONMENT.md
 ├── requirements.txt / requirements-legacy-expert.txt
@@ -326,7 +156,7 @@ HAVABench/
 Some older scripts under `scripts/` are research/experiment entry points kept
 for reproducibility (video generation wrappers expect external checkpoints under
 `videogen/` and model-specific environments). The public evaluation workflow is
-the Quick Start above; use `PYTHON_BIN`, `HF_HOME`, `HAVA_EXPERT_CACHE_DIR`,
+the quick start above; use `PYTHON_BIN`, `HF_HOME`, `HAVA_EXPERT_CACHE_DIR`,
 `LTX_DIR`, `OVI_DIR`, `MOVA_DIR`, `NAVA_DIR`, or `DAVINCI_MAGIHUMAN_DIR`
 environment variables to override local paths.
 
@@ -340,7 +170,7 @@ Some legacy research tests automatically skip when optional artifacts are
 absent. Tests that import heavy optional dependencies require the matching
 environment (the vLLM / `requirements.txt` stack).
 
-## Data Availability
+## Data availability
 
 Prompt JSON files, metric definitions, evaluator routes, and result tables are
 tracked in this repository. Model checkpoints and evaluation outputs are not
