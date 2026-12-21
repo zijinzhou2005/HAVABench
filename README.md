@@ -9,10 +9,16 @@
 Accepted at **AAAI 2027**.
 
 HAVABench is a **failure-driven, metric-first diagnostic benchmark** for
-human-centric joint audio-video generation. Instead of compressing evaluation
-into a single scalar or a few broad dimensions, it defines 20 fine-grained
-metrics from recurring generation failures, and evaluates each one with a
-modality-isolated, premise-gated route that releases a per-decision trace.
+**human-centric joint audio-video generation**. It answers *which specific
+capability failed* in a generated clip — not just whether it looks or sounds
+good overall. Instead of collapsing evaluation into a single scalar or a few
+broad dimensions, it defines **20 fine-grained metrics** from recurring
+generation failures and evaluates each one with a **modality-isolated,
+premise-gated route** that releases a **per-decision trace**.
+
+It is intended for **model developers** diagnosing concrete failure modes in
+audio-video generators, and for **evaluator researchers** who need auditable,
+reproducible measurements.
 
 - **1,328 prompts** (664 T2V + 664 TI2V) across **6 dimensions** and
   **20 metrics**.
@@ -22,13 +28,18 @@ modality-isolated, premise-gated route that releases a per-decision trace.
   `C` rather than partial credit, so omission cannot be rewarded.
 - **A/B/C labels** (100/50/0 for reporting) backed by deterministic
   per-sample traces (premise status -> relation -> gate -> label).
-- Released prompts, metric registry, frozen evaluator routes, and result
-  tables; evaluated on four open-source generators plus MOVA and proprietary
-  model-compatible subsets.
+- **Released routes, tools and results**: prompts, metric registry, frozen
+  evaluator routes and result tables, evaluated on four open-source generators
+  plus MOVA and proprietary model-compatible subsets.
 
 ![HAVABench metric taxonomy](docs/figures/fig1_metric_taxonomy.png)
 
 ## What HAVABench evaluates
+
+Each of the **20 metrics** targets one concrete capability and observable
+failure mode. The table below gives the short definition; the full definition
+(observable evidence, permitted modalities, gates) is in
+`data/metric_registry.json`.
 
 | Dim. | Metric | What the metric checks |
 | --- | --- | --- |
