@@ -2,6 +2,9 @@
 
 **HAVABench: A Fine-Grained Benchmark for Human-Centric Joint Audio-Video Generation**
 
+[Code](https://github.com/zijinzhou2005/HAVABench) ·
+[Reference images (ModelScope)](https://modelscope.cn/datasets/zijin2005/HAVABench)
+
 Accepted at **AAAI 2027**. This repository provides the HAVABench prompt suite,
 metric registry, frozen evaluator routes, evaluation code, local expert
 runtimes, model-serving scripts, and released result tables.
@@ -127,8 +130,16 @@ TI2V samples also reference a reference image at `image_path`, looked up under
 data/image/VT/VT2_Scene_Motion_Ability_TI2V/VT2_001.png
 ```
 
-The official reference images are not stored in git; place the released images
-under `data/image/` (or pass `--image-root`). If you only evaluate your own
+The 664 reference images are hosted on ModelScope; download them into
+`data/image/`:
+
+```bash
+python -m pip install modelscope
+modelscope download --dataset zijin2005/HAVABench \
+  --include "image/*" --local_dir data
+```
+
+Or pass `--image-root` to the evaluator. If you only evaluate your own
 generated videos, the judge routes that do not require a reference image work
 without them.
 
