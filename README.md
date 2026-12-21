@@ -293,18 +293,23 @@ environment variables to override local paths.
 python -m pytest tests
 ```
 
-Some legacy research tests automatically skip when optional internal artifacts
-are absent. Tests that import heavy optional dependencies require the matching
-environment (`requirements.txt`).
+Some legacy research tests automatically skip when optional artifacts are
+absent. Tests that import heavy optional dependencies require the matching
+environment (the vLLM / `requirements.txt` stack).
 
 ## Data Availability
 
 Prompt JSON files, metric definitions, evaluator routes, and result tables are
 tracked in this repository. Generated videos, reference images, model
 checkpoints, and evaluation outputs are not tracked (`data/videos/`,
-`data/image/`, `outputs/`, `models/` are ignored). The full benchmark media
-release should be hosted separately (for example on Hugging Face Datasets or a
-project page) because of its size.
+`data/image/`, `outputs/`, `models/` are ignored). The benchmark media are
+hosted separately because of their size:
+
+- ModelScope dataset: `https://modelscope.cn/datasets/REPLACE_WITH_ORG/HAVABench`
+- Layout: `videos/<model>/...` and `image/...`, mirroring `data/videos/` and
+  `data/image/`. The release contains 1,328 videos for each of the four
+  open-source models (`ltx23`, `magi`, `nava`, `ovi`), the 280-video MOVA
+  subset (`mova720_selected280`), and the 664 reference images.
 
 ## License
 

@@ -8,7 +8,7 @@ Tracked in this repository:
 - `metric_registry.json`, `evaluator_routes_v1.json`, `prompt_tag.json`:
   metric definitions and evaluator policies.
 
-Not tracked in git (download or generate separately):
+Not tracked in git (download from the ModelScope dataset, or generate yourself):
 
 - `image/<sample.image_path>`: TI2V reference images (PNG).
   Example: `data/image/VT/VT2_Scene_Motion_Ability_TI2V/VT2_001.png`
