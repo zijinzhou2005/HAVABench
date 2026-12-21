@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use HAVABench in your research, please cite the paper."
+title: "HAVABench: A Fine-Grained Benchmark for Human-Centric Joint Audio-Video Generation"
+authors:
+  - family-names: Zhou
+    given-names: Zijin
+  - family-names: Jin
+    given-names: Zihan
+  - family-names: Jiang
+    given-names: Yi
+  - family-names: Tu
+    given-names: Yitian
+  - family-names: Su
+    given-names: Jiadi
+  - family-names: Chern
+    given-names: Ethan
+  - family-names: Liu
+    given-names: Pengfei
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "HAVABench: A Fine-Grained Benchmark for Human-Centric Joint Audio-Video Generation"
+  authors:
+    - family-names: Zhou
+      given-names: Zijin
+    - family-names: Jin
+      given-names: Zihan
+    - family-names: Jiang
+      given-names: Yi
+    - family-names: Tu
+      given-names: Yitian
+    - family-names: Su
+      given-names: Jiadi
+    - family-names: Chern
+      given-names: Ethan
+    - family-names: Liu
+      given-names: Pengfei
+  conference:
+    name: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  year: 2027
