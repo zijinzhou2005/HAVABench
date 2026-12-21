@@ -300,16 +300,17 @@ environment (the vLLM / `requirements.txt` stack).
 ## Data Availability
 
 Prompt JSON files, metric definitions, evaluator routes, and result tables are
-tracked in this repository. Generated videos, reference images, model
-checkpoints, and evaluation outputs are not tracked (`data/videos/`,
-`data/image/`, `outputs/`, `models/` are ignored). The benchmark media are
-hosted separately because of their size:
+tracked in this repository. Model checkpoints and evaluation outputs are not
+tracked (`outputs/`, `models/` are ignored).
 
-- ModelScope dataset: `https://modelscope.cn/datasets/REPLACE_WITH_ORG/HAVABench`
-- Layout: `videos/<model>/...` and `image/...`, mirroring `data/videos/` and
-  `data/image/`. The release contains 1,328 videos for each of the four
-  open-source models (`ltx23`, `magi`, `nava`, `ovi`), the 280-video MOVA
-  subset (`mova720_selected280`), and the 664 reference images.
+The 664 TI2V reference images are hosted on ModelScope:
+
+- Dataset: `https://modelscope.cn/datasets/zijin2005/HAVABench`
+- Layout: `image/<dimension>/<MetricId>/<SampleId>.png`, mirroring
+  `data/image/` and the `image_path` field of the prompts.
+
+Generated videos (`data/videos/`) are not redistributed: generate them from the
+prompts with your own models and place them under `data/videos/<model>/...`.
 
 ## License
 

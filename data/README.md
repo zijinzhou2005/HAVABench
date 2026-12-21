@@ -8,11 +8,13 @@ Tracked in this repository:
 - `metric_registry.json`, `evaluator_routes_v1.json`, `prompt_tag.json`:
   metric definitions and evaluator policies.
 
-Not tracked in git (download from the ModelScope dataset, or generate yourself):
+Not tracked in git:
 
-- `image/<sample.image_path>`: TI2V reference images (PNG).
+- `image/<sample.image_path>`: TI2V reference images (PNG), hosted on ModelScope
+  (`https://modelscope.cn/datasets/zijin2005/HAVABench`, `image/` folder).
   Example: `data/image/VT/VT2_Scene_Motion_Ability_TI2V/VT2_001.png`
-- `videos/<video_model_name>/<sample.video_path>`: generated videos (MP4).
+- `videos/<video_model_name>/<sample.video_path>`: your generated videos (MP4);
+  generate them from the prompts and place them under this layout.
   Example: `data/videos/my_model/A/A1_Speech_Naturalness/A1_001.mp4`
 
 The evaluator resolves each sample's expected video as:
