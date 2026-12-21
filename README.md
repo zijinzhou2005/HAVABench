@@ -2,8 +2,9 @@
 
 **HAVABench: A Fine-Grained Benchmark for Human-Centric Joint Audio-Video Generation**
 
-[Code](https://github.com/zijinzhou2005/HAVABench) ·
-[Reference images (ModelScope)](https://modelscope.cn/datasets/zijin2005/HAVABench)
+[![AAAI 2027](https://img.shields.io/badge/AAAI-2027-blue.svg)](#)
+[![ModelScope Dataset](https://img.shields.io/badge/ModelScope-Dataset-orange.svg)](https://modelscope.cn/datasets/zijin2005/HAVABench)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Accepted at **AAAI 2027**. This repository provides the HAVABench prompt suite,
 metric registry, frozen evaluator routes, evaluation code, local expert
