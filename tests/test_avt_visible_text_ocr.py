@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+import pytest
+
+pytest.importorskip("transformers")
+
 import unittest
 
 from eval_lib.experts.avt_visible_text_ocr import best_candidate

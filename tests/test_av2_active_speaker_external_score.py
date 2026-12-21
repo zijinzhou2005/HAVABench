@@ -1,3 +1,7 @@
+import pytest
+
+pytest.importorskip("transformers")
+
 from eval_lib.experts.av2_active_speaker_external import normalize_score, resolve_score
 
 
