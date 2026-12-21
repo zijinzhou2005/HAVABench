@@ -27,6 +27,19 @@ human-centric joint audio-video generation:
 
 ## Quick Start (from scratch)
 
+At a glance — one Python environment, one model download, one vLLM judge
+server, then evaluate:
+
+```bash
+conda create -n havabench python=3.10 -y && conda activate havabench
+python -m pip install vllm && python -m pip install -r requirements.txt
+bash scripts/download_models.sh                 # Qwen3-Omni + expert assets
+bash scripts/serve_qwen3_omni_vllm.sh &         # judge server on :8901
+modelscope download --dataset zijinzhou2005/HAVABench \
+  --include "image/*" --local_dir data          # 664 reference images
+bash scripts/run_metric_eval.sh V1 my_model     # evaluate a metric
+```
+
 ### 1. Environment
 
 Requirements:
@@ -67,14 +80,19 @@ What the script downloads:
 
 | Asset | Default location | Used by |
 | --- | --- | --- |
-| `Qwen/Qwen3-Omni-30B-A3B-Instruct` | `models/MLLM/huggingface/hub/` | MLLM judge for all metrics |
-| InsightFace `buffalo_l` | `models/expert_model/insightface/models/buffalo_l/` | V1 face-consistency expert |
-| DNSMOS ONNX models | `models/expert_model/dnsmos/` | A1 speech-quality expert |
-| CLAP (`laion/clap-htsat-unfused`) | `models/expert_model/a2_clap/` | A2 / AV3 audio-semantic experts |
+| [`Qwen/Qwen3-Omni-30B-A3B-Instruct`](https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct) | `models/MLLM/huggingface/hub/` | MLLM judge for all metrics |
+| [InsightFace `buffalo_l`](https://github.com/deepinsight/insightface/tree/master/model_zoo) | `models/expert_model/insightface/models/buffalo_l/` | V1 face-consistency expert |
+| [DNSMOS ONNX models](https://github.com/microsoft/DNS-Challenge/tree/master/DNSMOS) | `models/expert_model/dnsmos/` | A1 speech-quality expert |
+| [CLAP `laion/clap-htsat-unfused`](https://huggingface.co/laion/clap-htsat-unfused) | `models/expert_model/a2_clap/` | A2 / AV3 audio-semantic experts |
+
+Optional experts (linked to their upstream projects):
+[OpenAI Whisper](https://github.com/openai/whisper) (`--whisper-model`),
+[NISQA](https://github.com/gabrielmittag/NISQA) (`--run-nisqa`).
 
 Useful options:
 
-- `--variant thinking` or `--variant both` for `Qwen3-Omni-30B-A3B-Thinking`.
+- `--variant thinking` or `--variant both` for
+  [`Qwen3-Omni-30B-A3B-Thinking`](https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Thinking).
 - `--qwen-only` / `--experts-only` to split downloads.
 - `HF_ENDPOINT=https://hf-mirror.com bash scripts/download_models.sh` to use a
   Hugging Face mirror.
@@ -252,6 +270,19 @@ assets.
 - `audit_per_metric.csv`, `bootstrap_macro.csv`, `bootstrap_pairs.csv`,
   `label_distributions.csv`, `premise_relation.csv`, `matched_subset.csv`:
   audit and analysis tables.
+
+### Evaluated generators
+
+The released result tables cover these open-source generators (bring your own
+checkpoints; this repository does not redistribute them):
+
+| Generator | Paper |
+| --- | --- |
+| LTX-Video 2.3 | https://arxiv.org/abs/2601.03233 |
+| MagiHuman | https://arxiv.org/abs/2603.21986 |
+| NAVA | https://arxiv.org/abs/2605.30073 |
+| Ovi | https://arxiv.org/abs/2510.01284 |
+| MOVA | https://arxiv.org/abs/2602.08794 |
 
 The frozen route registry is `data/evaluator_routes_v1.json`. The paper's
 frozen routes combine Qwen3-Omni perception with specialist evidence from
